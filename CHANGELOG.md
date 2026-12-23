@@ -1,11 +1,13 @@
 # Changelog
 
-## Next version
+## 0.2.2 – 2026-12-23
 
 - **An alarm when a prayer begins:** short, clear pips like a wristwatch. No bells and no melody. Turn it on or off in the settings with
   "Sound at each prayer", on Linux, Windows and macOS
 - **A reminder before each prayer:** choose how many minutes before, as many times as you like, for example 10 and 5
+- **Listen** to the alarm and the reminder in the settings before you choose
 - Windows: a real notification at each prayer too, with a switch of its own
+- Windows: lighter. The app wakes once a second instead of four times, and draws everything only once a minute
 
 ## 0.2.1 – 2026-12-23
 

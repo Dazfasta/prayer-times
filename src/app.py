@@ -6,7 +6,7 @@ import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk, Pango
-import core, times, updater
+import core, remind, times, updater
 
 CSS = """
 window.pt { background: linear-gradient(160deg, #1b2430, #0f1218 60%); color: #fff; }
@@ -337,6 +337,9 @@ class Window(Adw.ApplicationWindow):
             self.put("before", m)
             row.set_text(", ".join(map(str, m)))
         e.connect("apply", early)
+        s.add_prefix(self.listen(self.hear_alarm))
+        e.add_prefix(self.listen(self.hear_note))
+        dlg.connect("closed", lambda _d: self.playing and self.hear_alarm(None))
         k = Adw.SwitchRow(title=_("12-hour clock"), active=c["h12"])
         k.connect("notify::active", lambda r, _p: self.put("h12", r.get_active()))
         langs = ["auto"] + list(core.languages())
@@ -383,6 +386,35 @@ class Window(Adw.ApplicationWindow):
         dlg.add(pg)
         dlg.present(self)
         self.dlg = dlg
+
+    # ---------- hear what it sounds like ----------
+    playing = None
+
+    def listen(self, press):
+        b = Gtk.Button(icon_name="media-playback-start-symbolic", tooltip_text=self.w("Listen"), valign=Gtk.Align.CENTER, css_classes=["circular"])
+        b.connect("clicked", press)
+        return b
+
+    def hear_alarm(self, b):
+        """Plays the alarm. Press again, or close the settings, and it stops."""
+        if self.playing:
+            self.playing.force_exit()
+            return
+        p = self.playing = remind.alarm()
+        if p:
+            b.set_icon_name("media-playback-stop-symbolic")
+            b.add_css_class("suggested-action")
+
+            def done(p, res):
+                p.wait_finish(res)
+                self.playing = None
+                b.set_icon_name("media-playback-start-symbolic")
+                b.remove_css_class("suggested-action")
+            p.wait_async(None, done)
+
+    def hear_note(self, _b):
+        m = (self.c["before"] or [10])[0]
+        remind.show(Gio.bus_get_sync(Gio.BusType.SESSION), self.w("{0} in {1} min", self.w("Asr"), m), self.c["city"]["name"] if self.c["city"] else "", self.w)
 
     def put(self, key, value):
         self.c[key] = value

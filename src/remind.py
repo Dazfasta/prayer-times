@@ -6,6 +6,24 @@ import core, times
 from gi.repository import Gio, GLib
 
 
+def alarm():
+    f = os.path.join(os.path.dirname(core.SRC), "data", "alarm.wav")
+    for cmd in (["pw-play", f], ["paplay", f], ["aplay", "-q", f]):
+        if shutil.which(cmd[0]):
+            try:
+                return Gio.Subprocess.new(cmd, Gio.SubprocessFlags.STDOUT_SILENCE | Gio.SubprocessFlags.STDERR_SILENCE)
+            except GLib.Error:
+                pass
+
+
+def show(bus, title, body, w, silent=False):
+    hints = {"desktop-entry": GLib.Variant("s", core.APP_ID)}
+    hints.update({"suppress-sound": GLib.Variant("b", True)} if silent else {"sound-name": GLib.Variant("s", "message-new-instant")})
+    bus.call("org.freedesktop.Notifications", "/org/freedesktop/Notifications", "org.freedesktop.Notifications", "Notify",
+             GLib.Variant("(susssasa{sv}i)", (w("Prayer Times"), 0, core.APP_ID, title, body, [], hints, -1)),
+             None, Gio.DBusCallFlags.NONE, -1, None, None)
+
+
 class Reminder(Gio.Application):
     def __init__(self):
         super().__init__(application_id=core.APP_ID + ".Reminder", flags=Gio.ApplicationFlags.DEFAULT_FLAGS)
@@ -49,7 +67,7 @@ class Reminder(Gio.Application):
         for at, i, b in early:
             if self.done < at <= now and now - at < 120:
                 w = core.words(c)
-                self.show(w("{0} in {1} min", w(times.NAMES[i]), b), f"{c['city']['name']}, {n.clock(at + b * 60, c)}", w)
+                show(self.bus, w("{0} in {1} min", w(times.NAMES[i]), b), f"{c['city']['name']}, {n.clock(at + b * 60, c)}", w)
         self.done = now
         soon = min([at for at, _i, _b in early if at > now] + [n.next_at])
         if now - self.looked >= 86400:
@@ -78,32 +96,15 @@ class Reminder(Gio.Application):
                 c["told"] = v
                 core.save(c)
                 w = core.words(c)
-                self.show(w("Version {0} is ready", v), w("Open Prayer Times to update."), w)
+                show(self.bus, w("Version {0} is ready", v), w("Open Prayer Times to update."), w)
         p.communicate_utf8_async(None, None, answer)
 
     def tell(self, c, n, i, t):
         w = core.words(c)
         body = f"{c['city']['name']}, {n.clock(t, c)}"
-        self.show(w("It is time for {0}", w(times.NAMES[i])), body, w, silent=True)       # the alarm is a choice of its own
+        show(self.bus, w("It is time for {0}", w(times.NAMES[i])), body, w, silent=True)       # the alarm is a choice of its own
         if c["sound"]:
-            self.alarm()
-
-    def alarm(self):
-        f = os.path.join(os.path.dirname(core.SRC), "data", "alarm.wav")
-        for cmd in (["pw-play", f], ["paplay", f], ["aplay", "-q", f]):
-            if shutil.which(cmd[0]):
-                try:
-                    Gio.Subprocess.new(cmd, Gio.SubprocessFlags.STDOUT_SILENCE | Gio.SubprocessFlags.STDERR_SILENCE).wait_async(None, None)
-                    return
-                except GLib.Error:
-                    pass
-
-    def show(self, title, body, w, silent=False):
-        hints = {"desktop-entry": GLib.Variant("s", core.APP_ID)}
-        hints.update({"suppress-sound": GLib.Variant("b", True)} if silent else {"sound-name": GLib.Variant("s", "message-new-instant")})
-        self.bus.call("org.freedesktop.Notifications", "/org/freedesktop/Notifications", "org.freedesktop.Notifications", "Notify",
-                      GLib.Variant("(susssasa{sv}i)", (w("Prayer Times"), 0, core.APP_ID, title, body, [], hints, -1)),
-                      None, Gio.DBusCallFlags.NONE, -1, None, None)
+            alarm()
 
 
 if __name__ == "__main__":

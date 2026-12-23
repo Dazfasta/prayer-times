@@ -57,6 +57,7 @@ Reminder before each prayer
 Minutes before, for example 10, 5. Leave it empty for none.
 {0} in {1} min
 Save
+Listen
 @ar|العربية|rtl|ص|م|{0}، {1} {2}|الاثنين,الثلاثاء,الأربعاء,الخميس,الجمعة,السبت,الأحد|يناير,فبراير,مارس,أبريل,مايو,يونيو,يوليو,أغسطس,سبتمبر,أكتوبر,نوفمبر,ديسمبر
 مواقيت الصلاة
 الفجر
@@ -116,6 +117,7 @@ Save
 عدد الدقائق قبلها، مثل 10, 5. اتركه فارغًا لإيقافه.
 {0} بعد {1} دقيقة
 حفظ
+استماع
 @bn|বাংলা|ltr|AM|PM|{0}, {1} {2}|সোমবার,মঙ্গলবার,বুধবার,বৃহস্পতিবার,শুক্রবার,শনিবার,রবিবার|জানুয়ারি,ফেব্রুয়ারি,মার্চ,এপ্রিল,মে,জুন,জুলাই,আগস্ট,সেপ্টেম্বর,অক্টোবর,নভেম্বর,ডিসেম্বর
 নামাজের সময়
 ফজর
@@ -175,6 +177,7 @@ Save
 কত মিনিট আগে, যেমন 10, 5। না চাইলে খালি রাখুন।
 {1} মিনিট পর {0}
 সংরক্ষণ
+শুনুন
 @bs|Bosanski|ltr|a. m.|p. m.|{0}, {1}. {2}|ponedjeljak,utorak,srijeda,četvrtak,petak,subota,nedjelja|januar,februar,mart,april,maj,juni,juli,august,septembar,oktobar,novembar,decembar
 Vrijeme namaza
 Zora
@@ -234,6 +237,7 @@ Podsjetnik prije svakog namaza
 Koliko minuta prije, npr. 10, 5. Ostavite prazno ako ne želite.
 {0} za {1} min
 Sačuvaj
+Poslušaj
 @de|Deutsch|ltr|AM|PM|{0}, {1}. {2}|Montag,Dienstag,Mittwoch,Donnerstag,Freitag,Samstag,Sonntag|Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember
 Gebetszeiten
 Fadschr
@@ -293,6 +297,7 @@ Erinnerung vor jedem Gebet
 Minuten vorher, zum Beispiel 10, 5. Leer lassen für keine.
 {0} in {1} Min.
 Speichern
+Anhören
 @es|Español|ltr|a. m.|p. m.|{0}, {1} de {2}|lunes,martes,miércoles,jueves,viernes,sábado,domingo|enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre
 Horarios de oración
 Fayr
@@ -352,6 +357,7 @@ Recordatorio antes de cada oración
 Minutos antes, por ejemplo 10, 5. Déjalo vacío para no recibir ninguno.
 {0} en {1} min
 Guardar
+Escuchar
 @fa|فارسی|rtl|ق.ظ.|ب.ظ.|{0} {1} {2}|دوشنبه,سه‌شنبه,چهارشنبه,پنجشنبه,جمعه,شنبه,یکشنبه|ژانویه,فوریه,مارس,آوریل,مه,ژوئن,ژوئیه,اوت,سپتامبر,اکتبر,نوامبر,دسامبر
 اوقات نماز
 صبح
@@ -411,6 +417,7 @@ Guardar
 چند دقیقه پیش از نماز، مثلاً 10, 5. برای خاموش بودن خالی بگذارید.
 {0} تا {1} دقیقهٔ دیگر
 ذخیره
+شنیدن
 @fr|Français|ltr|AM|PM|{0} {1} {2}|lundi,mardi,mercredi,jeudi,vendredi,samedi,dimanche|janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre
 Heures de prière
 Fajr
@@ -470,6 +477,7 @@ Rappel avant chaque prière
 Minutes avant, par exemple 10, 5. Laissez vide pour aucun.
 {0} dans {1} min
 Enregistrer
+Écouter
 @hi|हिन्दी|ltr|am|pm|{0}, {1} {2}|सोमवार,मंगलवार,बुधवार,गुरुवार,शुक्रवार,शनिवार,रविवार|जनवरी,फ़रवरी,मार्च,अप्रैल,मई,जून,जुलाई,अगस्त,सितंबर,अक्टूबर,नवंबर,दिसंबर
 नमाज़ का समय
 फ़ज्र
@@ -529,6 +537,7 @@ Enregistrer
 कितने मिनट पहले, जैसे 10, 5। न चाहिए तो खाली छोड़ें।
 {1} मिनट में {0}
 सहेजें
+सुनें
 @id|Bahasa Indonesia|ltr|AM|PM|{0}, {1} {2}|Senin,Selasa,Rabu,Kamis,Jumat,Sabtu,Minggu|Januari,Februari,Maret,April,Mei,Juni,Juli,Agustus,September,Oktober,November,Desember
 Waktu Salat
 Subuh
@@ -588,6 +597,7 @@ Pengingat sebelum setiap salat
 Menit sebelumnya, misalnya 10, 5. Kosongkan jika tidak perlu.
 {0} dalam {1} menit
 Simpan
+Dengarkan
 @it|Italiano|ltr|AM|PM|{0} {1} {2}|lunedì,martedì,mercoledì,giovedì,venerdì,sabato,domenica|gennaio,febbraio,marzo,aprile,maggio,giugno,luglio,agosto,settembre,ottobre,novembre,dicembre
 Orari di preghiera
 Fajr
@@ -647,6 +657,7 @@ Promemoria prima di ogni preghiera
 Minuti prima, per esempio 10, 5. Lascia vuoto per nessuno.
 {0} tra {1} min
 Salva
+Ascolta
 @ms|Bahasa Melayu|ltr|PG|PTG|{0}, {1} {2}|Isnin,Selasa,Rabu,Khamis,Jumaat,Sabtu,Ahad|Januari,Februari,Mac,April,Mei,Jun,Julai,Ogos,September,Oktober,November,Disember
 Waktu Solat
 Subuh
@@ -706,6 +717,7 @@ Peringatan sebelum setiap solat
 Minit sebelumnya, contohnya 10, 5. Biarkan kosong jika tidak perlu.
 {0} dalam {1} minit
 Simpan
+Dengar
 @nl|Nederlands|ltr|a.m.|p.m.|{0} {1} {2}|maandag,dinsdag,woensdag,donderdag,vrijdag,zaterdag,zondag|januari,februari,maart,april,mei,juni,juli,augustus,september,oktober,november,december
 Gebedstijden
 Fajr
@@ -765,6 +777,7 @@ Herinnering vóór elk gebed
 Minuten ervoor, bijvoorbeeld 10, 5. Laat leeg voor geen.
 {0} over {1} min
 Opslaan
+Luisteren
 @pl|Polski|ltr|AM|PM|{0}, {1} {2}|poniedziałek,wtorek,środa,czwartek,piątek,sobota,niedziela|stycznia,lutego,marca,kwietnia,maja,czerwca,lipca,sierpnia,września,października,listopada,grudnia
 Godziny modlitw
 Fadżr
@@ -824,6 +837,7 @@ Przypomnienie przed każdą modlitwą
 Ile minut wcześniej, na przykład 10, 5. Puste pole wyłącza.
 {0} za {1} min
 Zapisz
+Posłuchaj
 @pt|Português|ltr|AM|PM|{0}, {1} de {2}|segunda-feira,terça-feira,quarta-feira,quinta-feira,sexta-feira,sábado,domingo|janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro
 Horários de oração
 Fajr
@@ -883,6 +897,7 @@ Lembrete antes de cada oração
 Minutos antes, por exemplo 10, 5. Deixe vazio para nenhum.
 {0} em {1} min
 Salvar
+Ouvir
 @ru|Русский|ltr|AM|PM|{0}, {1} {2}|понедельник,вторник,среда,четверг,пятница,суббота,воскресенье|января,февраля,марта,апреля,мая,июня,июля,августа,сентября,октября,ноября,декабря
 Время намаза
 Фаджр
@@ -942,6 +957,7 @@ Salvar
 За сколько минут, например 10, 5. Оставьте пустым, если не нужно.
 {0} через {1} мин
 Сохранить
+Прослушать
 @so|Soomaali|ltr|GH|GD|{0}, {2} {1}|Isniin,Talaado,Arbaco,Khamiis,Jimco,Sabti,Axad|Janaayo,Febraayo,Maarso,Abriil,Maayo,Juun,Luulyo,Agosto,Sebtembar,Oktoobar,Noofeembar,Diseembar
 Waqtiyada Salaadda
 Fajar
@@ -1001,6 +1017,7 @@ Xusuusin ka hor salaad kasta
 Daqiiqado ka hor, tusaale 10, 5. Ka tag madhan haddaadan rabin.
 {0} {1} daqiiqo kadib
 Kaydi
+Dhageyso
 @sq|Shqip|ltr|p.d.|m.d.|{0}, {1} {2}|e hënë,e martë,e mërkurë,e enjte,e premte,e shtunë,e diel|janar,shkurt,mars,prill,maj,qershor,korrik,gusht,shtator,tetor,nëntor,dhjetor
 Kohët e namazit
 Sabahu
@@ -1060,6 +1077,7 @@ Kujtesë para çdo namazi
 Minuta para, për shembull 10, 5. Lëre bosh për asnjë.
 {0} për {1} min
 Ruaj
+Dëgjo
 @sv|Svenska|ltr|fm|em|{0} {1} {2}|måndag,tisdag,onsdag,torsdag,fredag,lördag,söndag|januari,februari,mars,april,maj,juni,juli,augusti,september,oktober,november,december
 Bönetider
 Fajr
@@ -1119,6 +1137,7 @@ Påminnelse före varje bön
 Minuter före, till exempel 10, 5. Lämna tomt för ingen.
 {0} om {1} min
 Spara
+Lyssna
 @tr|Türkçe|ltr|ÖÖ|ÖS|{1} {2} {0}|Pazartesi,Salı,Çarşamba,Perşembe,Cuma,Cumartesi,Pazar|Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık
 Namaz Vakitleri
 İmsak
@@ -1178,6 +1197,7 @@ Her namazdan önce hatırlatma
 Kaç dakika önce, örneğin 10, 5. İstemiyorsan boş bırak.
 {1} dk sonra {0}
 Kaydet
+Dinle
 @ur|اردو|rtl|AM|PM|{0}، {1} {2}|پیر,منگل,بدھ,جمعرات,جمعہ,ہفتہ,اتوار|جنوری,فروری,مارچ,اپریل,مئی,جون,جولائی,اگست,ستمبر,اکتوبر,نومبر,دسمبر
 نماز کے اوقات
 فجر
@@ -1237,6 +1257,7 @@ Kaydet
 کتنے منٹ پہلے، مثلاً 10, 5۔ نہ چاہیے تو خالی چھوڑ دیں۔
 {1} منٹ میں {0}
 محفوظ کریں
+سنیں
 @zh|中文|ltr|上午|下午|{2}月{1}日{0}|星期一,星期二,星期三,星期四,星期五,星期六,星期日|1,2,3,4,5,6,7,8,9,10,11,12
 礼拜时间
 晨礼
@@ -1296,3 +1317,4 @@ Kaydet
 提前多少分钟，例如 10, 5。留空表示不提醒。
 {1} 分钟后{0}
 保存
+试听

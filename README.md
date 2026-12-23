@@ -23,7 +23,7 @@ The app is not signed, so the first time:
 - **Country first, then city**, with search. 246 countries and territories.
 - **The city's own time**, summer time included. If you follow a city far away, its clock is shown too.
 - **The usual method for each country** is chosen for you: Umm al-Qura, Diyanet, Karachi, Egypt, ISNA, Muslim World League and more. You can pick another one, and later Asr (Hanafi).
-- **A reminder** when it is time to pray.
+- **A reminder** when it is time to pray, with a short, plain alarm if you like. You can also be told a while before, for example 10 and 5 minutes.
 - **Small**: a widget on the desktop in Windows, the menu bar on Mac, a little window on Linux that folds to just the countdown.
 - **Private**: no account, no ads, no tracking. It only goes online to ask GitHub for a new version.
 - **22 languages**, with the names of countries and larger cities too: Arabic, Bengali, Bosnian, Chinese, Dutch, English, French, German, Hindi, Indonesian, Italian, Malay, Persian, Polish, Portuguese, Russian, Somali, Spanish, Swedish, Turkish, Albanian and Urdu. Arabic, Persian and Urdu are shown from right to left.

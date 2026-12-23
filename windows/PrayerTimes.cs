@@ -24,8 +24,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("Prayer Times")]
 [assembly: AssemblyProduct("Prayer Times")]
 [assembly: AssemblyDescription("Prayer times for cities all over the world")]
-[assembly: AssemblyVersion("0.2.1.0")]
-[assembly: AssemblyFileVersion("0.2.1.0")]
+[assembly: AssemblyVersion("0.2.2.0")]
+[assembly: AssemblyFileVersion("0.2.2.0")]
 
 static class Program
 {
@@ -493,6 +493,7 @@ class Widget : Window
             Val(L.T("Reminder at each prayer"), Store.Get("remind") != "0", delegate { Store.Set("remind", Store.Get("remind") == "0" ? "1" : "0"); }),
             Val(L.T("Reminder before each prayer") + (innan.Length > 0 ? "  (" + string.Join(", ", innan) + " min)" : "…"), innan.Length > 0, InnanRuta),
             Val(L.T("Sound at each prayer"), Store.Get("sound") != "0", delegate { Store.Set("sound", Store.Get("sound") == "0" ? "1" : "0"); }),
+            Val(L.T("Listen") + "…", false, LyssnaMeny),
             Val(L.T("Start at login"), Autostart(), delegate { SattAutostart(!Autostart()); }),
             Val(L.T("Language") + "…", false, SprakMeny),
             Val(L.T("Check for updates") + "  (" + Updater.Mine + ")", false, delegate { Leta(true); }),
@@ -502,6 +503,15 @@ class Widget : Window
     }
 
     // opened once the first menu has closed
+    void LyssnaMeny()
+    {
+        Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(delegate
+        {
+            Visa(box, new List<Tuple<string, bool, Action>> {
+                Val(L.T("Sound at each prayer"), false, Alarm),
+                Val(L.T("Reminder before each prayer"), false, delegate { Notice.Show(this, string.Format(L.T("{0} in {1} min"), names[3].Text, innan.Length > 0 ? innan[0] : 10), stad, true); }) }, PlacementMode.Bottom);
+        }));
+    }
     void MetodMeny()
     {
         Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(delegate

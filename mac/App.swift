@@ -223,6 +223,10 @@ struct Ruta: View {
                     Toggle(T("Reminder at each prayer"), isOn: Binding(get: { t.remind }, set: { t.remind = $0 }))
                     Button(T("Reminder before each prayer") + (t.innan.isEmpty ? "…" : ": " + t.innan.map(String.init).joined(separator: ", ") + " min")) { t.innanRuta() }.disabled(!t.remind)
                     Toggle(T("Sound at each prayer"), isOn: Binding(get: { t.sound }, set: { t.sound = $0 })).disabled(!t.remind)
+                    Menu(T("Listen")) {
+                        Button(T("Sound at each prayer")) { NSSound(named: "alarm")?.play() }
+                        Button(T("Reminder before each prayer")) { t.notis(T("{0} in {1} min", T("Asr"), String(t.innan.first ?? 10)), t.city?.name ?? "", .default) }
+                    }
                     Toggle(T("Start at login"), isOn: Binding(get: { Inlogg.pa }, set: { Inlogg.pa = $0; t.om() }))
                     Menu(T("Language")) {
                         val(T("Automatic"), store.string(forKey: "lang") == nil) { t.sprak(nil) }
