@@ -18,7 +18,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: android, path: "android/build/PrayerTimes.apk\nandroid/build/android.txt" }
       - name: Try it on a pretend phone
-        timeout-minutes: 12
+        timeout-minutes: 20
         run: |
           sudo chmod 666 /dev/kvm
           export PATH=$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH

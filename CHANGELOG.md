@@ -1,5 +1,12 @@
 # Changelog
 
+## Android, next version
+
+- **Choose which prayers** you want a notification for
+- **The Hijri date**, which can be moved a day if the month began earlier or later where you live
+- **Other days:** swipe, or press the arrows, up to 30 days ahead
+- **Ramadan:** a countdown to iftar and to the beginning of the fast, by itself during the month
+
 ## Android 0.2.7 – 2026-12-24
 
 - **Qibla:** a compass that turns green when you face the right way. It uses the city you chose: no location, no camera
