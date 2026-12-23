@@ -29,7 +29,7 @@ sh("input", "tap", str((sw[-1][2] + sw[-1][4]) // 2), str((sw[-1][3] + sw[-1][5]
 for t in ("Allow", "Tillåt"):
     if any(t == n[0] for n in nodes()): tap(t, 1.2); break
 shot("6-notis"); tap("10 minuter innan"); time.sleep(1); shot("7-val"); tap("Egen tid", 2); sh("input", "text", "7"); shot("7-val2"); sh("input", "keyevent", "66"); time.sleep(2); shot("7-val3"); tap("7 minuter innan"); sh("input", "keyevent", "4"); time.sleep(1)
-tap("Inställningar"); shot("8-meny"); tap("Visa klockan"); sh("input", "keyevent", "4"); time.sleep(1); shot("8-klocka"); tap("Inställningar"); tap("Lägg till widget", 3); shot("9-widgetfraga")
+tap("Inställningar"); shot("8-meny"); tap("Visa klockan"); sh("input", "keyevent", "4"); time.sleep(1); shot("8-klocka")
 for t in ("Add to home screen", "Add automatically", "Add"):
     if any(t == n[0] for n in nodes()): tap(t, 2); break
 print([n[0] or n[1] for n in nodes()]); sh("input", "keyevent", "3"); time.sleep(4); shot("10-hem"); sh("input", "swipe", "900", "1000", "100", "1000", "200"); time.sleep(3); shot("10-hem2")
@@ -53,17 +53,17 @@ W = 2076; k = 390 / 160
 sh("input", "tap", str(int(W - (14 + 72) * k)), str(int(66 * k))); time.sleep(2); shot("21-fold-notis"); sh("input", "keyevent", "4"); time.sleep(1)
 sh("input", "keyevent", "3"); time.sleep(4); shot("22-fold-hem"); sh("am", "start", "-n", PKG + "/.MainActivity"); time.sleep(2)
 sh("wm", "size", "1080x2424"); sh("wm", "density", "420"); time.sleep(4); shot("23-hopfalld")
-sh("wm", "size", "reset"); sh("wm", "density", "reset"); time.sleep(4); tap("Inställningar"); tap("Språk"); time.sleep(1); tap("العربية", 4); shot("13-arabiska"); sh("input", "keyevent", "3"); time.sleep(3); shot("14-hem-arabiska")
-sh("cmd", "locale", "set-app-locales", PKG, "--locales", "sv-SE")
-def dot(n): w = where["Inställningar"]; sh("input", "tap", str(int(w[0]) - n * 126), w[1]); time.sleep(1.5)       # the icons beside the menu
+sh("wm", "size", "reset"); sh("wm", "density", "reset"); time.sleep(4); 
 sh("am", "start", "-n", PKG + "/.MainActivity"); time.sleep(2); sh("cmd", "uimode", "night", "no"); time.sleep(3); shot("50-ljust")
 sh("input", "keyevent", "3"); time.sleep(3); shot("51-ljust-hem"); sh("am", "start", "-n", PKG + "/.MainActivity"); time.sleep(2)
 sh("wm", "size", "1080x2400"); time.sleep(2)
 subprocess.run(["adb", "emu", "sensor", "set", "acceleration", "0:0:9.81"]); subprocess.run(["adb", "emu", "sensor", "set", "magnetic-field", "0:22:-43"])
 where["Inställningar"] = ("978", where["Inställningar"][1]); shot("52-huvud")
-sh("input", "swipe", "540", "1500", "540", "1500", "60"); shot("53-tryck"); time.sleep(2); shot("54-tillbaka")
+rec = subprocess.Popen(["adb", "shell", "screenrecord", "--time-limit", "6", "/sdcard/r.mp4"]); time.sleep(2.5); sh("input", "tap", "540", "1660"); rec.wait(); time.sleep(1)
+subprocess.run(["adb", "pull", "/sdcard/r.mp4", OUT + "/tryck.mp4"], capture_output=True); shot("54-tillbaka")
 sh("input", "tap", str(int(where["Inställningar"][0]) - 252), where["Inställningar"][1]); time.sleep(3); shot("55-qibla")
-print("compass on:", PKG in sh("dumpsys", "sensorservice").split("active connections")[-1][:3000])
+print("compass on:", PKG in sh("dumpsys", "sensorservice"))
 subprocess.run(["adb", "emu", "sensor", "set", "magnetic-field", "-13:-17:-43"]); time.sleep(3); shot("56-qibla-vriden"); sh("input", "keyevent", "4"); time.sleep(1)
 sh("cmd", "uimode", "night", "yes"); time.sleep(3); sh("input", "tap", str(int(where["Inställningar"][0]) - 252), where["Inställningar"][1]); time.sleep(3); shot("57-qibla-mork")
+sh("input", "keyevent", "4"); time.sleep(1); tap("Inställningar"); tap("Språk"); time.sleep(1); tap("العربية", 4); shot("13-arabiska"); sh("input", "keyevent", "3"); time.sleep(3); shot("14-hem-arabiska")
 print(sh("logcat", "-d", "-b", "crash")[:3000]); print("bad:", bad); sys.exit(bool(bad))

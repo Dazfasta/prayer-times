@@ -65,7 +65,6 @@ Notify before the prayer
 {0} minutes before
 Your own time
 When it begins
-Add widget
 Show the clock
 Appearance
 Follow the system
@@ -140,7 +139,6 @@ Hold the phone flat. If it points wrong, move it in an 8.
 قبل {0} دقيقة
 وقت من اختيارك
 عند دخول الوقت
-إضافة أداة
 إظهار الساعة
 المظهر
 حسب النظام
@@ -215,7 +213,6 @@ Hold the phone flat. If it points wrong, move it in an 8.
 {0} মিনিট আগে
 নিজের সময়
 সময় শুরু হলে
-উইজেট যোগ করুন
 ঘড়ি দেখান
 চেহারা
 সিস্টেম অনুযায়ী
@@ -290,7 +287,6 @@ Obavijesti prije namaza
 {0} minuta prije
 Vlastito vrijeme
 Kad nastupi
-Dodaj widget
 Prikaži sat
 Izgled
 Kao sistem
@@ -365,7 +361,6 @@ Mitteilung vor dem Gebet
 {0} Minuten vorher
 Eigene Zeit
 Wenn es beginnt
-Widget hinzufügen
 Uhrzeit anzeigen
 Darstellung
 Wie das System
@@ -440,7 +435,6 @@ Avisar antes de la oración
 {0} minutos antes
 Tiempo propio
 Cuando empieza
-Añadir widget
 Mostrar la hora
 Apariencia
 Según el sistema
@@ -515,7 +509,6 @@ Mantén el móvil plano. Si apunta mal, muévelo en forma de 8.
 {0} دقیقه پیش
 زمان دلخواه
 هنگام فرا رسیدن
-افزودن ابزارک
 نمایش ساعت
 ظاهر
 مطابق سیستم
@@ -590,7 +583,6 @@ Prévenir avant la prière
 {0} minutes avant
 Autre durée
 Quand elle commence
-Ajouter un widget
 Afficher l'heure
 Apparence
 Comme le système
@@ -665,7 +657,6 @@ Tenez le téléphone à plat. S'il indique mal, bougez-le en forme de 8.
 {0} मिनट पहले
 अपना समय
 समय शुरू होने पर
-विजेट जोड़ें
 घड़ी दिखाएँ
 रूप
 सिस्टम के अनुसार
@@ -740,7 +731,6 @@ Beri tahu sebelum salat
 {0} menit sebelumnya
 Waktu sendiri
 Saat masuk waktu
-Tambah widget
 Tampilkan jam
 Tampilan
 Ikuti sistem
@@ -815,7 +805,6 @@ Avvisa prima della preghiera
 {0} minuti prima
 Tempo a scelta
 Quando inizia
-Aggiungi widget
 Mostra l'ora
 Aspetto
 Come il sistema
@@ -890,7 +879,6 @@ Beritahu sebelum solat
 {0} minit sebelumnya
 Masa sendiri
 Apabila masuk waktu
-Tambah widget
 Tunjukkan jam
 Penampilan
 Ikut sistem
@@ -965,7 +953,6 @@ Melding vóór het gebed
 {0} minuten ervoor
 Eigen tijd
 Als het begint
-Widget toevoegen
 Klok tonen
 Weergave
 Volg het systeem
@@ -1040,7 +1027,6 @@ Powiadom przed modlitwą
 {0} min wcześniej
 Własny czas
 Gdy się zacznie
-Dodaj widżet
 Pokaż zegar
 Wygląd
 Jak w systemie
@@ -1115,7 +1101,6 @@ Avisar antes da oração
 {0} minutos antes
 Tempo próprio
 Quando começa
-Adicionar widget
 Mostrar a hora
 Aparência
 Seguir o sistema
@@ -1190,7 +1175,6 @@ Segure o telemóvel na horizontal. Se apontar mal, mova-o em forma de 8.
 За {0} мин
 Своё время
 Когда наступит
-Добавить виджет
 Показывать часы
 Оформление
 Как в системе
@@ -1265,7 +1249,6 @@ Ogeysii salaadda ka hor
 {0} daqiiqo ka hor
 Waqti kuu gaar ah
 Marka uu galo
-Ku dar widget
 Muuji saacadda
 Muuqaalka
 Raac nidaamka
@@ -1340,7 +1323,6 @@ Njofto para namazit
 {0} minuta para
 Koha jote
 Kur hyn
-Shto widget
 Shfaq orën
 Pamja
 Ndiq sistemin
@@ -1415,7 +1397,6 @@ Notis före bönen
 {0} minuter innan
 Egen tid
 Går in
-Lägg till widget
 Visa klockan
 Utseende
 Följ systemet
@@ -1490,7 +1471,6 @@ Namazdan önce bildir
 {0} dakika önce
 Kendi süren
 Vakit girince
-Widget ekle
 Saati göster
 Görünüm
 Sistemi izle
@@ -1565,7 +1545,6 @@ Telefonu düz tut. Yanlış gösterirse 8 çizerek hareket ettir.
 {0} منٹ پہلے
 اپنا وقت
 وقت شروع ہونے پر
-ویجیٹ شامل کریں
 گھڑی دکھائیں
 ظاہری شکل
 سسٹم کے مطابق
@@ -1640,7 +1619,6 @@ Telefonu düz tut. Yanlış gösterirse 8 çizerek hareket ettir.
 提前 {0} 分钟
 自定时间
 到时
-添加小组件
 显示时钟
 外观
 跟随系统

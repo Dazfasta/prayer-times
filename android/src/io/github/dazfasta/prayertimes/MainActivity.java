@@ -3,8 +3,6 @@ package io.github.dazfasta.prayertimes;
 import android.Manifest;
 import android.app.Activity;
 import android.app.Dialog;
-import android.appwidget.AppWidgetManager;
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -69,7 +67,7 @@ public final class MainActivity extends Activity {
     private static java.lang.ref.WeakReference<MainActivity> me = new java.lang.ref.WeakReference<>(null);
     static MainActivity now() { return me.get(); }
     private boolean waiting; private TextView step, button;               // waiting: at Android's page for allowing it
-    @Override protected void onStart() { super.onStart(); me = new java.lang.ref.WeakReference<>(this); if (waiting) { waiting = false; if (getPackageManager().canRequestPackageInstalls()) fetch(); } else if (newer == null) look(null); }
+    @Override protected void onStart() { super.onStart(); me = new java.lang.ref.WeakReference<>(this); }
     @Override protected void onStop() { super.onStop(); if (me.get() == this) me.clear(); }
 
     /** Every time the app is opened, and from the menu (where it also says that there is nothing new). */
@@ -110,7 +108,12 @@ public final class MainActivity extends Activity {
     void failed() { busy = false; if (button != null) button.setAlpha(1); tell(s.w.t("The update failed. Nothing was changed.")); }
     private void tell(String t) { told = t; if (step != null) step.setText(t); }
 
-    @Override protected void onResume() { super.onResume(); changed(); }
+    @Override protected void onResume() {
+        super.onResume(); changed(); long t = android.os.SystemClock.elapsedRealtime();
+        if (waiting) { waiting = false; if (getPackageManager().canRequestPackageInstalls()) fetch(); }
+        else if (newer == null && t - looked > 5000) { looked = t; look(null); }
+    }
+    private long looked = -5000;
     @Override protected void onPause() { super.onPause(); clock.removeCallbacks(tick); }
 
     /** After every change, and each time the app is opened. */
@@ -261,8 +264,6 @@ public final class MainActivity extends Activity {
         box.addView(item(s.w.t("Appearance"), s.w.t(LOOKS[s.look().equals("light") ? 1 : s.look().equals("dark") ? 2 : 0]), v -> { d.dismiss();
             List<String[]> l = new ArrayList<>(); String[] id = {"auto", "light", "dark"}; for (int i = 0; i < 3; i++) l.add(new String[]{id[i], s.w.t(LOOKS[i])}); choose("look", l); }));
         box.addView(item(s.w.t("Language"), null, v -> { d.dismiss(); languages(); }));
-        AppWidgetManager w = getSystemService(AppWidgetManager.class);
-        if (w != null && w.isRequestPinAppWidgetSupported() && s.hasCity()) box.addView(item(s.w.t("Add widget"), null, v -> { d.dismiss(); w.requestPinAppWidget(new ComponentName(this, Widget.class), null, null); }));
         View up = item(s.w.t("Check for updates"), " ", null); up.setOnClickListener(v -> look((TextView) ((LinearLayout) v).getChildAt(1))); box.addView(up);
         box.addView(item(s.w.t("Donate") + "  ♥", s.w.t("The app is free. A gift helps it grow."), v -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://ko-fi.com/dazfasta")))));
         String version = ""; try { version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (PackageManager.NameNotFoundException e) { }

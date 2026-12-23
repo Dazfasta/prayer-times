@@ -17,7 +17,7 @@ offer("0.0.1"); print(subprocess.run(["adb", "install", "serve/0.0.1/PrayerTimes
 sh("cmd", "locale", "set-app-locales", PKG, "--locales", "sv-SE")
 go = lambda: (sh("am", "start", "-W", "-n", PKG + "/.MainActivity"), time.sleep(5))
 go(); tap("Sök stad"); sh("input", "text", "stockh"); time.sleep(2); tap("Stockholm", 2); shot("30-inget-nytt")
-tap("Notis", 1); sh("input", "keyevent", "4"); time.sleep(1); tap("Inställningar"); tap("Sök efter uppdateringar", 3); shot("31-senaste"); sh("input", "keyevent", "4"); sh("input", "keyevent", "3")
+tap("Notis", 1); sh("input", "keyevent", "4"); time.sleep(1); tap("Inställningar"); tap("Sök efter uppdateringar", 3); shot("31-senaste"); sh("input", "keyevent", "4"); sh("input", "keyevent", "3"); time.sleep(6)
 offer("0.0.2"); go(); shot("32-popup"); u = [n for n in nodes() if n[0] == "Uppdatera"]; print("button:", u); button = (str((u[0][2] + u[0][4]) // 2), str((u[0][3] + u[0][5]) // 2)) if u else ("920", "330"); sh("input", "tap", *button); time.sleep(3); shot("33-tillat")
 for n in nodes(): print("page:", n) if n[0] or n[1] else None
 tap("Allow from this source", 2) if any(n[0] == "Allow from this source" for n in nodes()) else sh("appops", "set", PKG, "REQUEST_INSTALL_PACKAGES", "allow")
