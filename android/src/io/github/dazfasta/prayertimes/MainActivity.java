@@ -135,15 +135,17 @@ public final class MainActivity extends Activity {
         TextView city = text(s.hasCity() ? s.city() : s.w.t("Choose a city"), 24, TEXT, true); city.setMaxLines(1); city.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout pick = row(); pick.addView(city, new LinearLayout.LayoutParams(0, -2, 0) {{ width = -2; }}); pick.addView(icon(R.drawable.down, 20), size(28, 28));
         pick.setMinimumHeight(dp(48)); pick.setContentDescription(s.w.t("Choose a city")); press(pick, v -> cities());
-        boolean wide = wide(); city.setMaxWidth(dp(getResources().getConfiguration().screenWidthDp - 238));
+        boolean wide = wide(); city.setMaxWidth(dp(getResources().getConfiguration().screenWidthDp - 190));
         FrameLayout grow = new FrameLayout(this); grow.addView(pick, new FrameLayout.LayoutParams(-2, -2)); head.addView(grow, new LinearLayout.LayoutParams(0, -2, 1));
-        if (s.hasCity()) head.addView(button(R.drawable.compass, "Qibla", v -> qibla()), size(48, 48));
         bell = button(R.drawable.bell, "Notification", v -> bell()); head.addView(bell, size(48, 48));
         head.addView(button(R.drawable.dots, "Settings", v -> menu()), size(48, 48));
-        page.addView(head);
+        if (tab < 2) page.addView(head);
         if (newer != null) line(page);
         paintBell();
-        if (s.hasCity()) {
+        if (s.hasCity()) now = s.now(System.currentTimeMillis() / 1000);
+        if (tab == 1 && s.hasCity()) qibla(page);
+        else if (tab == 2) donate(page);
+        else if (s.hasCity()) {
             now = s.now(System.currentTimeMillis() / 1000);
             LinearLayout top = column(); top.setPadding(dp(12), dp(26), dp(12), dp(20));
             top.addView(text(s.w.date(now.date), 16, SOFT, false));
@@ -169,8 +171,10 @@ public final class MainActivity extends Activity {
             }
             if (now.near) { TextView x = text(s.w.t("The sun does not rise or set there today, so the times follow the nearest place where it does."), 13, SOFT, false); x.setPadding(dp(16), dp(16), dp(16), 0); list.addView(x); }
         }
-        ScrollView all = scroll(page); setContentView(all);
-        if (s.hasCity()) tick();
+        LinearLayout all = column(); side(all); ScrollView v = new ScrollView(this); v.setFillViewport(true); v.setVerticalScrollBarEnabled(false); v.addView(page);
+        all.addView(v, new LinearLayout.LayoutParams(-1, 0, 1)); all.addView(tabs(), new LinearLayout.LayoutParams(-1, dp(68)));
+        all.setOnApplyWindowInsetsListener((x, i) -> { inset(x, i); return i; }); setContentView(all);
+        if (s.hasCity() && tab == 0) tick();
     }
     private boolean wide() { return getResources().getConfiguration().screenWidthDp >= 600; }
     private int sheetWidth() { return wide() ? dp(480) : -1; }
@@ -183,13 +187,34 @@ public final class MainActivity extends Activity {
         TextView v = text("", 60, color, true); v.setFontFeatureSettings("tnum"); v.setMaxLines(1); v.setIncludeFontPadding(false);
         v.setAutoSizeTextTypeUniformWithConfiguration(24, 60, 1, android.util.TypedValue.COMPLEX_UNIT_SP); v.setGravity(Gravity.CENTER_VERTICAL | Gravity.START); return v;
     }
-    private void qibla() {
-        LinearLayout box = column(); box.setGravity(Gravity.CENTER_HORIZONTAL); Dialog d = sheet(box);
+    // ---------------------------------------------------------------- the tabs
+    private int tab;
+    private View tabs() {
+        LinearLayout bar = row(); bar.setGravity(Gravity.CENTER); int[] icon = {R.drawable.moon, R.drawable.compass, R.drawable.heart}; String[] name = {"Prayer Times", "Qibla", "Donate"};
+        for (int i = 0; i < 3; i++) {
+            int which = i; boolean on = i == tab; LinearLayout t = column(); t.setGravity(Gravity.CENTER);
+            ImageView v = icon(icon[i], 22); v.setImageTintList(ColorStateList.valueOf(on ? ACCENT : SOFT)); if (on) v.setBackgroundResource(R.drawable.round); t.addView(v, size(56, 30));
+            TextView n = text(s.w.t(name[i]), 12, on ? ACCENT : SOFT, on); n.setMaxLines(1); n.setPadding(0, dp(3), 0, 0); n.setTextAlignment(View.TEXT_ALIGNMENT_CENTER); t.addView(n);
+            t.setOnClickListener(x -> { if (tab != which) { tab = which; draw(); } }); t.setSelected(on); t.setContentDescription(s.w.t(name[i])); bar.addView(t, new LinearLayout.LayoutParams(wide() ? dp(160) : 0, -1, wide() ? 0 : 1));
+        }
+        return bar;
+    }
+    @Override public void onBackPressed() { if (tab != 0) { tab = 0; draw(); } else super.onBackPressed(); }
+    private void qibla(LinearLayout page) {
+        LinearLayout box = column(); box.setGravity(Gravity.CENTER); page.addView(box, new LinearLayout.LayoutParams(-1, 0, 1));
         Compass c = new Compass(this, Double.parseDouble(s.p.getString("lat", "0")), Double.parseDouble(s.p.getString("lon", "0"))); c.setKeepScreenOn(true);
-        c.setContentDescription(s.w.t("Qibla") + " " + Math.round(s.qibla()) + "°");
-        box.addView(text(s.w.t("Qibla") + "  " + Math.round(s.qibla()) + "°", 22, TEXT, true)); LinearLayout.LayoutParams p = size(290, 290); p.topMargin = dp(14); p.bottomMargin = dp(14); box.addView(c, p);
-        TextView t = text(c.sensor == null ? s.city() : s.w.t("Hold the phone flat. If it points wrong, move it in an 8."), 14, SOFT, false); t.setTextAlignment(View.TEXT_ALIGNMENT_CENTER); box.addView(t);
-        d.show();
+        box.addView(text(s.w.t("Qibla") + "  " + Math.round(s.qibla()) + "°", 26, TEXT, true));
+        android.content.res.Configuration k = getResources().getConfiguration(); int w = Math.max(200, Math.min(Math.min(k.screenWidthDp - 60, k.screenHeightDp - 330), 420));
+        LinearLayout.LayoutParams p = size(w, w); p.topMargin = dp(18); p.bottomMargin = dp(18); box.addView(c, p);
+        TextView t = text(c.sensor == null ? "" : s.w.t("Hold the phone flat. If it points wrong, move it in an 8."), 14, SOFT, false); t.setTextAlignment(View.TEXT_ALIGNMENT_CENTER); t.setPadding(dp(20), 0, dp(20), 0); box.addView(t);
+    }
+    private void donate(LinearLayout page) {
+        LinearLayout box = column(); box.setGravity(Gravity.CENTER); page.addView(box, new LinearLayout.LayoutParams(-1, 0, 1));
+        ImageView h = icon(R.drawable.heart, 24); h.setScaleType(ImageView.ScaleType.FIT_CENTER); h.setImageTintList(ColorStateList.valueOf(ACCENT)); box.addView(h, size(64, 64));
+        TextView t = text(s.w.t("The app is free. A gift helps it grow."), 18, TEXT, false); t.setTextAlignment(View.TEXT_ALIGNMENT_CENTER); t.setPadding(dp(24), dp(18), dp(24), dp(26)); box.addView(t);
+        TextView b = text(s.w.t("Donate"), 18, getColor(R.color.on_accent), true); b.setGravity(Gravity.CENTER); b.setPadding(dp(44), 0, dp(44), 0);
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable(); g.setColor(ACCENT); g.setCornerRadius(dp(16)); b.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33000000), g, null));
+        b.setOnClickListener(v -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://ko-fi.com/dazfasta")))); box.addView(b, new LinearLayout.LayoutParams(-2, dp(54)));
     }
     /** A press on a prayer: how long until it, for half a second, and softly back to its time. */
     private void left(TextView v, int i) {
@@ -265,7 +290,6 @@ public final class MainActivity extends Activity {
             List<String[]> l = new ArrayList<>(); String[] id = {"auto", "light", "dark"}; for (int i = 0; i < 3; i++) l.add(new String[]{id[i], s.w.t(LOOKS[i])}); choose("look", l); }));
         box.addView(item(s.w.t("Language"), null, v -> { d.dismiss(); languages(); }));
         View up = item(s.w.t("Check for updates"), " ", null); up.setOnClickListener(v -> look((TextView) ((LinearLayout) v).getChildAt(1))); box.addView(up);
-        box.addView(item(s.w.t("Donate") + "  ♥", s.w.t("The app is free. A gift helps it grow."), v -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://ko-fi.com/dazfasta")))));
         String version = ""; try { version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (PackageManager.NameNotFoundException e) { }
         TextView foot = text(s.w.t("Times are calculated. Your mosque may differ by some minutes.") + "\n" + s.w.t("City list: GeoNames (CC BY 4.0)") + "\nPrayer Times " + version, 12, SOFT, false);
         foot.setPadding(dp(4), dp(14), dp(4), 0); box.addView(foot);
@@ -382,10 +406,6 @@ public final class MainActivity extends Activity {
     }
     private EditText field(String hint) {
         EditText e = new EditText(this); e.setHint(hint); e.setTextSize(17); e.setTextColor(TEXT); e.setHintTextColor(SOFT); e.setBackgroundResource(R.drawable.field); e.setPadding(dp(16), 0, dp(16), 0); e.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START); return e;
-    }
-    private ScrollView scroll(View in) {
-        ScrollView v = new ScrollView(this); v.setFillViewport(true); v.setVerticalScrollBarEnabled(false); v.setClipToPadding(false); v.addView(in); side(v);
-        v.setOnApplyWindowInsetsListener((x, i) -> { inset(x, i); return i; }); return v;
     }
     private Dialog sheet(LinearLayout box) {
         Dialog d = new Dialog(this, R.style.Sheet); box.setPadding(dp(22), dp(16), dp(22), dp(20));
