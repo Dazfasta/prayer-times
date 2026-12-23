@@ -624,8 +624,16 @@ class Widget : Window
         catch (Exception) { }
     }
 
-    // If the file has been moved, start it from where it is now.
-    static void UppdateraAutostart() { if (Autostart()) SattAutostart(true); }
+    // If the file has been moved, start it from where it is now. Otherwise nothing is written.
+    static void UppdateraAutostart()
+    {
+        using (var k = Registry.CurrentUser.OpenSubKey(RunKey))
+        {
+            var nu = k == null ? null : k.GetValue("PrayerTimes") as string;
+            if (nu == null || string.Equals(nu.Trim('"'), Assembly.GetExecutingAssembly().Location, StringComparison.OrdinalIgnoreCase)) return;
+        }
+        SattAutostart(true);
+    }
 
     void Avsluta()
     {
