@@ -2,7 +2,7 @@
 import datetime, functools, json, os, re, unicodedata
 import times
 
-VERSION = "0.2.3"
+VERSION = "0.2.4"
 APP_ID = "io.github.dazfasta.PrayerTimes"
 SRC = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(SRC, "..", "data")
@@ -10,7 +10,7 @@ CONF_DIR = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser(
 CONF = os.path.join(CONF_DIR, "settings.json")
 AUTOSTART = os.path.join(os.path.dirname(CONF_DIR), "autostart", APP_ID + ".Reminder.desktop")
 
-DEFAULTS = {"city": None, "method": "auto", "hanafi": None, "h12": False, "remind": True, "sound": True, "before": [], "lang": "auto", "small": False, "told": ""}
+DEFAULTS = {"city": None, "method": "auto", "hanafi": None, "h12": False, "remind": False, "sound": False, "before": [], "lang": "auto", "small": False, "told": ""}
 
 
 def load():

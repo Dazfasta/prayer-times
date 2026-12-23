@@ -24,8 +24,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("Prayer Times")]
 [assembly: AssemblyProduct("Prayer Times")]
 [assembly: AssemblyDescription("Prayer times for cities all over the world")]
-[assembly: AssemblyVersion("0.2.3.0")]
-[assembly: AssemblyFileVersion("0.2.3.0")]
+[assembly: AssemblyVersion("0.2.4.0")]
+[assembly: AssemblyFileVersion("0.2.4.0")]
 
 static class Program
 {
@@ -517,7 +517,7 @@ class Widget : Window
         Stroke = Vit(0.8), StrokeThickness = 1.35, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round, StrokeLineJoin = PenLineJoin.Round, Width = 16, Height = 16
     };
     Button klockKnapp;
-    static bool Pa(string val) { return Store.Get(val) != "0"; }
+    static bool Pa(string val) { return Store.Get(val) == "1"; }       // off until you turn it on
     void VisaKlocka()                                       // an alarm clock, a bell, or a faint bell
     {
         vackare.Visibility = Pa("sound") ? Visibility.Visible : Visibility.Collapsed;
@@ -858,8 +858,8 @@ class Widget : Window
     {
         aktuell = n;
         nowLabel.Text = string.Format(L.T("It is time for {0}"), names[n].Text);
-        if (Store.Get("remind") != "0") Notice.Show(this, nowLabel.Text, stad);
-        if (Store.Get("sound") != "0") Alarm();
+        if (Pa("remind")) Notice.Show(this, nowLabel.Text, stad);
+        if (Pa("sound")) Alarm();
         nowLabel.Visibility = Visibility.Visible;
         box.BorderBrush = new SolidColorBrush(Color.FromArgb(230, 126, 226, 176));
         var puls = new DoubleAnimation(1, 0.35, TimeSpan.FromMilliseconds(700))

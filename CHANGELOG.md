@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.4 – 2026-12-23
+
+- The alarm and the notification are **off until you turn them on** with the bell
+- Mac: the app asks for permission to show notifications only when you turn them on
+
 ## 0.2.3 – 2026-12-23
 
 - **A bell at the top, the same on Windows, macOS and Linux:** the alarm, the notification, how many minutes before you want to be told, and a

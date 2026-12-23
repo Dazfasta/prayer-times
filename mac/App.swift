@@ -64,8 +64,8 @@ final class Tider: ObservableObject {
     var imorgon: DayTimes?, minut = -1, sagt = Date().timeIntervalSince1970, fore = Date().timeIntervalSince1970, letat = Date.distantPast
     var tz: TimeZone { city.flatMap { TimeZone(identifier: $0.tz) } ?? .current }
     var h12: Bool { get { store.bool(forKey: "h12") } set { store.set(newValue, forKey: "h12"); om() } }
-    var remind: Bool { get { store.object(forKey: "remind") as? Bool ?? true } set { store.set(newValue, forKey: "remind"); om() } }
-    var sound: Bool { get { store.object(forKey: "sound") as? Bool ?? true } set { store.set(newValue, forKey: "sound"); om() } }
+    var remind: Bool { get { store.bool(forKey: "remind") } set { store.set(newValue, forKey: "remind"); om(); fraga() } }
+    var sound: Bool { get { store.bool(forKey: "sound") } set { store.set(newValue, forKey: "sound"); om() } }
     var metod: String { get { store.string(forKey: "method") ?? "auto" } set { store.set(newValue, forKey: "method"); om() } }
     var hanafi: Bool { get { store.object(forKey: "hanafi") as? Bool ?? city?.hanafi ?? false } set { store.set(newValue, forKey: "hanafi"); om() } }
     func om() { minut = -1; rev += 1; tick() }
@@ -152,7 +152,7 @@ final class Tider: ObservableObject {
         let d = String(s.map { c in c.wholeNumberValue.map { Character(String($0 % 10)) } ?? " " })
         return Array(Set(d.split(separator: " ").filter { $0.count < 4 }.compactMap { Int($0) }.filter { $0 > 0 && $0 <= 180 }).sorted(by: >).prefix(5))
     }
-    var innan: [Int] { get { store.array(forKey: "before") as? [Int] ?? [] } set { store.set(newValue, forKey: "before"); om(); plan() } }
+    var innan: [Int] { get { store.array(forKey: "before") as? [Int] ?? [] } set { store.set(newValue, forKey: "before"); om(); plan(); fraga() } }
     var framme: [(Int, Double)] {                            // the prayers ahead (sunrise is not one), and tomorrow's first
         guard let d = idag, let m = imorgon else { return [] }
         return (0..<6).filter { $0 != 1 }.map { ($0, d.t[$0]) } + [(0, m.t[0])]
@@ -178,6 +178,9 @@ final class Tider: ObservableObject {
             let n = s.authorizationStatus == .denied
             DispatchQueue.main.async { if Tider.shared.nekad != n { Tider.shared.nekad = n } }
         }
+    }
+    func fraga() {                                           // the Mac only asks once somebody wants notifications
+        if remind || !innan.isEmpty { UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in Tider.shared.kollaNotiser() } }
     }
     func slaPa() { NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension?id=io.github.dazfasta.PrayerTimes")!) }
     func notis(_ rubrik: String, _ text: String, _ ljud: UNNotificationSound?) {
@@ -236,7 +239,7 @@ struct LarmVy: View {
         VStack(alignment: .leading, spacing: 8) {
             rad("larm", T("Alarm"), Binding(get: { t.sound }, set: { t.sound = $0 }))
             rad("notis", T("Notification"), Binding(get: { t.remind }, set: { t.remind = $0 }))
-            if t.nekad { Button { t.slaPa() } label: { Label(T("Turn on notifications") + "…", systemImage: "exclamationmark.triangle.fill").font(.system(size: 13, weight: .medium)).foregroundStyle(.yellow) }.buttonStyle(.plain) }
+            if t.nekad && (t.remind || !t.innan.isEmpty) { Button { t.slaPa() } label: { Label(T("Turn on notifications") + "…", systemImage: "exclamationmark.triangle.fill").font(.system(size: 13, weight: .medium)).foregroundStyle(.yellow) }.buttonStyle(.plain) }
             HStack(spacing: 8) { Text(T("Notify before the prayer")).font(.system(size: 12)).foregroundStyle(.white.opacity(0.5)).fixedSize(); Rectangle().fill(.white.opacity(0.14)).frame(height: 1) }
             ForEach(Array(Set([5, 10, 15, 30] + t.innan)).sorted(), id: \.self) { m in
                 Button { t.innan = t.innan.contains(m) ? t.innan.filter { $0 != m } : Array((t.innan + [m]).sorted(by: >).prefix(5)) } label: {
@@ -576,7 +579,7 @@ final class Meny: NSObject, NSWindowDelegate {
 
 final class App: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ n: Notification) {
-        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in Tider.shared.kollaNotiser() }
+        Tider.shared.fraga()
         Meny.shared.setup()
         let t = Tider.shared; t.stadPaSprak(); t.tick()
         t.lyssna(); t.plan()
