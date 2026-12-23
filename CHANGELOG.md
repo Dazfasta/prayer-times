@@ -1,9 +1,9 @@
 # Changelog
 
-## Next version
+## 0.2.6 – 2026-12-23
 
 - **One notification instead of an alarm and a notification.** With the bell you choose when it comes: when the prayer begins, 5, 10, 15 or 30
-  minutes before, or your own time. The alarm is gone
+  minutes before, or your own time. The alarm is gone (Windows and Linux; the Mac follows)
 
 ## 0.2.5 – 2026-12-23
 
