@@ -244,7 +244,7 @@ class Widget : Window
     string hanafi;
     Zone zon;
     DayTimes dag, efter;
-    long raknad = -1;
+    long raknad = -1, nastaTid;
     bool compact, raised, egenPlats, stanger;
     int aktuell = -1;
     long annonserad;
@@ -299,8 +299,8 @@ class Widget : Window
         Loaded += delegate { Placera(); Tick(); timer.Start(); if (zon == null) Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(ValjStad)); };
         SizeChanged += delegate { if (!egenPlats) Placera(); };
         SystemEvents.DisplaySettingsChanged += SkarmAndrad;
-        timer.Interval = TimeSpan.FromMilliseconds(250);
-        timer.Tick += delegate { Tick(); };
+        // wakes once a second, just after the clock has changed
+        timer.Tick += delegate { Tick(); timer.Interval = TimeSpan.FromMilliseconds(1010 - DateTime.UtcNow.Millisecond); };
         UppdateraAutostart();
         try { File.Delete(Assembly.GetExecutingAssembly().Location + ".old"); } catch (Exception) { }      // left from an update
     }
@@ -814,7 +814,9 @@ class Widget : Window
             var t = Array.IndexOf(Times.Names, testAnim);
             if (t >= 0) Annonsera(t);
         }
-        if (raknad != nu / 60) { raknad = nu / 60; Rakna(nu); }            // the sums only once a minute
+        // everything is worked out and drawn once a minute and when a prayer begins; in between only the countdown changes
+        if (raknad == nu / 60 && nu < nastaTid && testAnim == null) { Nedrakning(nu); return; }
+        if (raknad != nu / 60) { raknad = nu / 60; Rakna(nu); }
         Snart(nu);
         int nasta = -1;
         for (int n = 0; n < 6; n++)
@@ -833,7 +835,13 @@ class Widget : Window
         bool iMorgon = nasta < 0;
         var nar = iMorgon ? efter.T[0] : dag.T[nasta];
         nextLabel.Text = string.Format(L.T(iMorgon ? "Next: {0} tomorrow at {1}" : "Next: {0} at {1}"), names[iMorgon ? 0 : nasta].Text, Klocka(nar));
-        var sek = Math.Max(0, nar - nu);
+        nastaTid = nar;
+        Nedrakning(nu);
+    }
+
+    void Nedrakning(long nu)
+    {
+        var sek = Math.Max(0, nastaTid - nu);
         count.Text = string.Format(CultureInfo.InvariantCulture, "{0:00}:{1:00}:{2:00}", sek / 3600, sek / 60 % 60, sek % 60);
     }
 
