@@ -75,7 +75,7 @@ public final class MainActivity extends Activity {
     private void draw() {
         clock.removeCallbacks(tick);
         LinearLayout page = column(); page.setPadding(dp(14), dp(12), dp(14), dp(24));
-        LinearLayout head = row(); head.setPadding(dp(12), 0, 0, 0);
+        LinearLayout head = row(); head.setPaddingRelative(dp(12), 0, 0, 0);
         TextView city = text(s.hasCity() ? s.city() : s.w.t("Choose a city"), 24, WHITE, true); city.setMaxLines(1); city.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout pick = row(); pick.addView(city, new LinearLayout.LayoutParams(0, -2, 0) {{ width = -2; }}); pick.addView(icon(R.drawable.down, 20), size(28, 28));
         pick.setMinimumHeight(dp(48)); pick.setContentDescription(s.w.t("Choose a city")); press(pick, v -> cities());
@@ -96,7 +96,7 @@ public final class MainActivity extends Activity {
             top.addView(left, new LinearLayout.LayoutParams(-1, dp(76)));
             LinearLayout list = page;
             if (wide) {                                         // an unfolded phone, a tablet, or on its side: two halves with the fold between them
-                LinearLayout both = row(); list = column(); top.setPadding(dp(12), 0, dp(20), 0); list.setPadding(dp(20), 0, 0, 0); both.setBaselineAligned(false);
+                LinearLayout both = row(); list = column(); top.setPaddingRelative(dp(12), 0, dp(20), 0); list.setPaddingRelative(dp(20), 0, 0, 0); both.setBaselineAligned(false);
                 both.addView(top, new LinearLayout.LayoutParams(0, -2, 1)); both.addView(list, new LinearLayout.LayoutParams(0, -2, 1)); page.addView(both, new LinearLayout.LayoutParams(-1, 0, 1));
             } else page.addView(top);
             long t = System.currentTimeMillis() / 1000;
@@ -303,13 +303,15 @@ public final class MainActivity extends Activity {
     }
     private ScrollView scroll(View in) {
         ScrollView v = new ScrollView(this); v.setFillViewport(true); v.setVerticalScrollBarEnabled(false); v.setClipToPadding(false); v.addView(in); side(v);
-        v.setOnApplyWindowInsetsListener((x, i) -> { inset(x, i, true); return i; }); return v;
+        v.setOnApplyWindowInsetsListener((x, i) -> { inset(x, i); return i; }); return v;
     }
     private Dialog sheet(LinearLayout box) {
         Dialog d = new Dialog(this, R.style.Sheet); box.setPadding(dp(22), dp(16), dp(22), dp(20));
-        ScrollView v = new ScrollView(this); v.setVerticalScrollBarEnabled(false); v.addView(box); side(v); v.setOnApplyWindowInsetsListener((x, i) -> { inset(x, i, false); return i; });
+        ScrollView v = new ScrollView(this); v.setVerticalScrollBarEnabled(false); v.addView(box); side(v);
+        WindowInsets page = getWindow().getDecorView().getRootWindowInsets();
+        if (Build.VERSION.SDK_INT >= 30 && page != null) box.setPadding(dp(22), dp(16), dp(22), dp(16) + page.getInsets(WindowInsets.Type.navigationBars()).bottom);
         d.setContentView(v); Window w = d.getWindow(); w.setGravity(Gravity.BOTTOM); w.setLayout(sheetWidth(), -2); open = d;
-        if (Build.VERSION.SDK_INT >= 30) { w.setDecorFitsSystemWindows(false); WindowManager.LayoutParams a = w.getAttributes(); a.setFitInsetsTypes(0); w.setAttributes(a); }       // down to the edge
+        if (Build.VERSION.SDK_INT >= 30) { w.setDecorFitsSystemWindows(false); WindowManager.LayoutParams a = w.getAttributes(); a.setFitInsetsTypes(WindowInsets.Type.ime()); w.setAttributes(a); }       // down to the edge
         w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         return d;
     }
@@ -318,8 +320,8 @@ public final class MainActivity extends Activity {
         int l = box.getPaddingLeft(), t = box.getPaddingTop(), r = box.getPaddingRight();
         box.setOnApplyWindowInsetsListener((x, i) -> { android.graphics.Insets b = i.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime()); x.setPadding(l + b.left, t + b.top, r + b.right, b.bottom); return i; });
     }
-    private static void inset(View v, WindowInsets i, boolean top) {
-        if (Build.VERSION.SDK_INT >= 30) { android.graphics.Insets b = i.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime()); v.setPadding(b.left, top ? b.top : 0, b.right, b.bottom); }
-        else v.setPadding(i.getSystemWindowInsetLeft(), top ? i.getSystemWindowInsetTop() : 0, i.getSystemWindowInsetRight(), i.getSystemWindowInsetBottom());
+    private static void inset(View v, WindowInsets i) {
+        if (Build.VERSION.SDK_INT >= 30) { android.graphics.Insets b = i.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime()); v.setPadding(b.left, b.top, b.right, b.bottom); }
+        else v.setPadding(i.getSystemWindowInsetLeft(), i.getSystemWindowInsetTop(), i.getSystemWindowInsetRight(), i.getSystemWindowInsetBottom());
     }
 }

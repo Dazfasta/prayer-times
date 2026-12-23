@@ -32,7 +32,7 @@ public class Widget extends AppWidgetProvider {
         v.setInt(R.id.card, "setLayoutDirection", s.w.rtl ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         long ms = System.currentTimeMillis(); Store.Now n = s.now(ms / 1000);
         v.setTextViewText(R.id.city, s.city());
-        v.setTextViewText(R.id.next, small ? s.w.t(Times.NAMES[n.next]) + " " + s.clock(n.at) : s.next(n));
+        v.setTextViewText(R.id.next, s.w.t(Times.NAMES[n.next]) + " " + s.clock(n.at));
         v.setChronometer(R.id.left, SystemClock.elapsedRealtime() + n.at * 1000 - ms, null, true);
         v.setChronometerCountDown(R.id.left, true);
         v.setViewVisibility(R.id.watch, s.watch() ? View.VISIBLE : View.GONE);
