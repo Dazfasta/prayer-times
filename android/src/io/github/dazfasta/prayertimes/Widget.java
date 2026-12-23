@@ -35,6 +35,8 @@ public class Widget extends AppWidgetProvider {
         v.setTextViewText(R.id.next, small ? s.w.t(Times.NAMES[n.next]) + " " + s.clock(n.at) : s.next(n));
         v.setChronometer(R.id.left, SystemClock.elapsedRealtime() + n.at * 1000 - ms, null, true);
         v.setChronometerCountDown(R.id.left, true);
+        v.setViewVisibility(R.id.watch, s.watch() ? View.VISIBLE : View.GONE);
+        if (s.watch()) { String f = s.h12() ? "h:mm" : "HH:mm"; v.setString(R.id.watch, "setTimeZone", s.tz().getId()); v.setCharSequence(R.id.watch, "setFormat24Hour", f); v.setCharSequence(R.id.watch, "setFormat12Hour", f); }
         if (!small) for (int i = 0; i < 6; i++) {
             boolean next = !n.tomorrow && i == n.next; int color = next || n.six[i] * 1000 > ms ? 0xFFFFFFFF : 0x80FFFFFF;
             v.setInt(ROW[i], "setBackgroundResource", next ? R.drawable.next_small : 0);

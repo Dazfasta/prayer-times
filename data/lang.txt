@@ -66,6 +66,7 @@ Notify before the prayer
 Your own time
 When it begins
 Add widget
+Show the clock
 @ar|العربية|rtl|ص|م|{0}، {1} {2}|الاثنين,الثلاثاء,الأربعاء,الخميس,الجمعة,السبت,الأحد|يناير,فبراير,مارس,أبريل,مايو,يونيو,يوليو,أغسطس,سبتمبر,أكتوبر,نوفمبر,ديسمبر
 مواقيت الصلاة
 الفجر
@@ -134,6 +135,7 @@ Add widget
 وقت من اختيارك
 عند دخول الوقت
 إضافة أداة
+إظهار الساعة
 @bn|বাংলা|ltr|AM|PM|{0}, {1} {2}|সোমবার,মঙ্গলবার,বুধবার,বৃহস্পতিবার,শুক্রবার,শনিবার,রবিবার|জানুয়ারি,ফেব্রুয়ারি,মার্চ,এপ্রিল,মে,জুন,জুলাই,আগস্ট,সেপ্টেম্বর,অক্টোবর,নভেম্বর,ডিসেম্বর
 নামাজের সময়
 ফজর
@@ -202,6 +204,7 @@ Add widget
 নিজের সময়
 সময় শুরু হলে
 উইজেট যোগ করুন
+ঘড়ি দেখান
 @bs|Bosanski|ltr|a. m.|p. m.|{0}, {1}. {2}|ponedjeljak,utorak,srijeda,četvrtak,petak,subota,nedjelja|januar,februar,mart,april,maj,juni,juli,august,septembar,oktobar,novembar,decembar
 Vrijeme namaza
 Zora
@@ -270,6 +273,7 @@ Obavijesti prije namaza
 Vlastito vrijeme
 Kad nastupi
 Dodaj widget
+Prikaži sat
 @de|Deutsch|ltr|AM|PM|{0}, {1}. {2}|Montag,Dienstag,Mittwoch,Donnerstag,Freitag,Samstag,Sonntag|Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember
 Gebetszeiten
 Fadschr
@@ -338,6 +342,7 @@ Mitteilung vor dem Gebet
 Eigene Zeit
 Wenn es beginnt
 Widget hinzufügen
+Uhrzeit anzeigen
 @es|Español|ltr|a. m.|p. m.|{0}, {1} de {2}|lunes,martes,miércoles,jueves,viernes,sábado,domingo|enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre
 Horarios de oración
 Fayr
@@ -406,6 +411,7 @@ Avisar antes de la oración
 Tiempo propio
 Cuando empieza
 Añadir widget
+Mostrar la hora
 @fa|فارسی|rtl|ق.ظ.|ب.ظ.|{0} {1} {2}|دوشنبه,سه‌شنبه,چهارشنبه,پنجشنبه,جمعه,شنبه,یکشنبه|ژانویه,فوریه,مارس,آوریل,مه,ژوئن,ژوئیه,اوت,سپتامبر,اکتبر,نوامبر,دسامبر
 اوقات نماز
 صبح
@@ -474,6 +480,7 @@ Añadir widget
 زمان دلخواه
 هنگام فرا رسیدن
 افزودن ابزارک
+نمایش ساعت
 @fr|Français|ltr|AM|PM|{0} {1} {2}|lundi,mardi,mercredi,jeudi,vendredi,samedi,dimanche|janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre
 Heures de prière
 Fajr
@@ -542,6 +549,7 @@ Prévenir avant la prière
 Autre durée
 Quand elle commence
 Ajouter un widget
+Afficher l'heure
 @hi|हिन्दी|ltr|am|pm|{0}, {1} {2}|सोमवार,मंगलवार,बुधवार,गुरुवार,शुक्रवार,शनिवार,रविवार|जनवरी,फ़रवरी,मार्च,अप्रैल,मई,जून,जुलाई,अगस्त,सितंबर,अक्टूबर,नवंबर,दिसंबर
 नमाज़ का समय
 फ़ज्र
@@ -610,6 +618,7 @@ Ajouter un widget
 अपना समय
 समय शुरू होने पर
 विजेट जोड़ें
+घड़ी दिखाएँ
 @id|Bahasa Indonesia|ltr|AM|PM|{0}, {1} {2}|Senin,Selasa,Rabu,Kamis,Jumat,Sabtu,Minggu|Januari,Februari,Maret,April,Mei,Juni,Juli,Agustus,September,Oktober,November,Desember
 Waktu Salat
 Subuh
@@ -678,6 +687,7 @@ Beri tahu sebelum salat
 Waktu sendiri
 Saat masuk waktu
 Tambah widget
+Tampilkan jam
 @it|Italiano|ltr|AM|PM|{0} {1} {2}|lunedì,martedì,mercoledì,giovedì,venerdì,sabato,domenica|gennaio,febbraio,marzo,aprile,maggio,giugno,luglio,agosto,settembre,ottobre,novembre,dicembre
 Orari di preghiera
 Fajr
@@ -746,6 +756,7 @@ Avvisa prima della preghiera
 Tempo a scelta
 Quando inizia
 Aggiungi widget
+Mostra l'ora
 @ms|Bahasa Melayu|ltr|PG|PTG|{0}, {1} {2}|Isnin,Selasa,Rabu,Khamis,Jumaat,Sabtu,Ahad|Januari,Februari,Mac,April,Mei,Jun,Julai,Ogos,September,Oktober,November,Disember
 Waktu Solat
 Subuh
@@ -814,6 +825,7 @@ Beritahu sebelum solat
 Masa sendiri
 Apabila masuk waktu
 Tambah widget
+Tunjukkan jam
 @nl|Nederlands|ltr|a.m.|p.m.|{0} {1} {2}|maandag,dinsdag,woensdag,donderdag,vrijdag,zaterdag,zondag|januari,februari,maart,april,mei,juni,juli,augustus,september,oktober,november,december
 Gebedstijden
 Fajr
@@ -882,6 +894,7 @@ Melding vóór het gebed
 Eigen tijd
 Als het begint
 Widget toevoegen
+Klok tonen
 @pl|Polski|ltr|AM|PM|{0}, {1} {2}|poniedziałek,wtorek,środa,czwartek,piątek,sobota,niedziela|stycznia,lutego,marca,kwietnia,maja,czerwca,lipca,sierpnia,września,października,listopada,grudnia
 Godziny modlitw
 Fadżr
@@ -950,6 +963,7 @@ Powiadom przed modlitwą
 Własny czas
 Gdy się zacznie
 Dodaj widżet
+Pokaż zegar
 @pt|Português|ltr|AM|PM|{0}, {1} de {2}|segunda-feira,terça-feira,quarta-feira,quinta-feira,sexta-feira,sábado,domingo|janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro
 Horários de oração
 Fajr
@@ -1018,6 +1032,7 @@ Avisar antes da oração
 Tempo próprio
 Quando começa
 Adicionar widget
+Mostrar a hora
 @ru|Русский|ltr|AM|PM|{0}, {1} {2}|понедельник,вторник,среда,четверг,пятница,суббота,воскресенье|января,февраля,марта,апреля,мая,июня,июля,августа,сентября,октября,ноября,декабря
 Время намаза
 Фаджр
@@ -1086,6 +1101,7 @@ Adicionar widget
 Своё время
 Когда наступит
 Добавить виджет
+Показывать часы
 @so|Soomaali|ltr|GH|GD|{0}, {2} {1}|Isniin,Talaado,Arbaco,Khamiis,Jimco,Sabti,Axad|Janaayo,Febraayo,Maarso,Abriil,Maayo,Juun,Luulyo,Agosto,Sebtembar,Oktoobar,Noofeembar,Diseembar
 Waqtiyada Salaadda
 Fajar
@@ -1154,6 +1170,7 @@ Ogeysii salaadda ka hor
 Waqti kuu gaar ah
 Marka uu galo
 Ku dar widget
+Muuji saacadda
 @sq|Shqip|ltr|p.d.|m.d.|{0}, {1} {2}|e hënë,e martë,e mërkurë,e enjte,e premte,e shtunë,e diel|janar,shkurt,mars,prill,maj,qershor,korrik,gusht,shtator,tetor,nëntor,dhjetor
 Kohët e namazit
 Sabahu
@@ -1222,6 +1239,7 @@ Njofto para namazit
 Koha jote
 Kur hyn
 Shto widget
+Shfaq orën
 @sv|Svenska|ltr|fm|em|{0} {1} {2}|måndag,tisdag,onsdag,torsdag,fredag,lördag,söndag|januari,februari,mars,april,maj,juni,juli,augusti,september,oktober,november,december
 Bönetider
 Fajr
@@ -1290,6 +1308,7 @@ Notis före bönen
 Egen tid
 Går in
 Lägg till widget
+Visa klockan
 @tr|Türkçe|ltr|ÖÖ|ÖS|{1} {2} {0}|Pazartesi,Salı,Çarşamba,Perşembe,Cuma,Cumartesi,Pazar|Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık
 Namaz Vakitleri
 İmsak
@@ -1358,6 +1377,7 @@ Namazdan önce bildir
 Kendi süren
 Vakit girince
 Widget ekle
+Saati göster
 @ur|اردو|rtl|AM|PM|{0}، {1} {2}|پیر,منگل,بدھ,جمعرات,جمعہ,ہفتہ,اتوار|جنوری,فروری,مارچ,اپریل,مئی,جون,جولائی,اگست,ستمبر,اکتوبر,نومبر,دسمبر
 نماز کے اوقات
 فجر
@@ -1426,6 +1446,7 @@ Widget ekle
 اپنا وقت
 وقت شروع ہونے پر
 ویجیٹ شامل کریں
+گھڑی دکھائیں
 @zh|中文|ltr|上午|下午|{2}月{1}日{0}|星期一,星期二,星期三,星期四,星期五,星期六,星期日|1,2,3,4,5,6,7,8,9,10,11,12
 礼拜时间
 晨礼
@@ -1494,3 +1515,4 @@ Widget ekle
 自定时间
 到时
 添加小组件
+显示时钟

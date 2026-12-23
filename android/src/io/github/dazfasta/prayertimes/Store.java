@@ -34,6 +34,7 @@ final class Store {
     boolean hanafi() { return p.contains("hanafi") ? p.getBoolean("hanafi", false) : p.getBoolean("land_hanafi", false); }
     Times.Method landMethod() { return Times.method(p.getString("land_method", "mwl")); }
     Times.Method method() { String m = p.getString("method", "auto"); return m.equals("auto") ? landMethod() : Times.method(m); }
+    boolean watch() { return p.getBoolean("watch", false); }
     boolean remind() { return p.getBoolean("remind", false); }
     boolean start() { return p.getBoolean("start", true); }
     TreeSet<Integer> before() {

@@ -48,7 +48,7 @@ public final class MainActivity extends Activity {
     private final Handler clock = new Handler(Looper.getMainLooper());
     private final Runnable tick = this::tick;
     private Store s; private Store.Now now;
-    private TextView left; private ImageView bell; private Switch remind;
+    private TextView left, watch; private ImageView bell; private Switch remind;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -67,6 +67,7 @@ public final class MainActivity extends Activity {
         long ms = System.currentTimeMillis(), rest = now.at - ms / 1000;
         if (rest <= 0 || ms / 1000 >= now.midnight) { draw(); return; }
         left.setText(String.format(Locale.ROOT, "%02d:%02d:%02d", rest / 3600, rest / 60 % 60, rest % 60));
+        if (watch != null) { java.time.LocalTime t = java.time.Instant.ofEpochMilli(ms).atZone(s.tz()).toLocalTime(); int h = s.h12() ? (t.getHour() + 11) % 12 + 1 : t.getHour(); watch.setText(String.format(Locale.ROOT, s.h12() ? "%d:%02d:%02d" : "%02d:%02d:%02d", h, t.getMinute(), t.getSecond())); }
         clock.postDelayed(tick, 1000 - ms % 1000);
     }
 
@@ -88,9 +89,10 @@ public final class MainActivity extends Activity {
             now = s.now(System.currentTimeMillis() / 1000);
             LinearLayout top = column(); top.setPadding(dp(12), dp(26), dp(12), dp(20));
             top.addView(text(s.w.date(now.date), 16, SOFT, false));
-            TextView next = text(s.next(now), 18, WHITE, false); next.setPadding(0, dp(18), 0, 0); top.addView(next);
-            left = text("", 60, GREEN, true); left.setFontFeatureSettings("tnum"); left.setMaxLines(1); left.setIncludeFontPadding(false);
-            left.setAutoSizeTextTypeUniformWithConfiguration(24, 60, 1, android.util.TypedValue.COMPLEX_UNIT_SP); left.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+            watch = null;
+            if (s.watch()) { watch = big(WHITE); LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, dp(76)); p.topMargin = dp(6); top.addView(watch, p); }
+            TextView next = text(s.next(now), 18, WHITE, false); next.setPadding(0, dp(s.watch() ? 4 : 18), 0, 0); top.addView(next);
+            left = big(GREEN);
             top.addView(left, new LinearLayout.LayoutParams(-1, dp(76))); page.addView(top);
             long t = System.currentTimeMillis() / 1000;
             for (int i = 0; i < 6; i++) {
@@ -105,6 +107,10 @@ public final class MainActivity extends Activity {
         }
         ScrollView all = scroll(page); setContentView(all);
         if (s.hasCity()) tick();
+    }
+    private TextView big(int color) {
+        TextView v = text("", 60, color, true); v.setFontFeatureSettings("tnum"); v.setMaxLines(1); v.setIncludeFontPadding(false);
+        v.setAutoSizeTextTypeUniformWithConfiguration(24, 60, 1, android.util.TypedValue.COMPLEX_UNIT_SP); v.setGravity(Gravity.CENTER_VERTICAL | Gravity.START); return v;
     }
     private void paintBell() { bell.setAlpha(s.remind() && (s.start() || !s.before().isEmpty()) ? 1f : 0.45f); }
 
@@ -160,6 +166,7 @@ public final class MainActivity extends Activity {
         String m = s.p.getString("method", "auto");
         box.addView(item(s.w.t("Method"), m.equals("auto") ? s.w.t("Automatic ({0})", s.landMethod().name) : s.method().name, v -> { d.dismiss(); methods(); }));
         box.addView(check(s.w.t("Later Asr (Hanafi)"), s.hanafi(), on -> { s.set("hanafi", on); changed(); }));
+        box.addView(check(s.w.t("Show the clock"), s.watch(), on -> { s.set("watch", on); changed(); }));
         box.addView(check(s.w.t("12-hour clock"), s.h12(), on -> { s.set("h12", on); changed(); }));
         box.addView(item(s.w.t("Language"), null, v -> { d.dismiss(); languages(); }));
         AppWidgetManager w = getSystemService(AppWidgetManager.class);

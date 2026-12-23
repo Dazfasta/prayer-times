@@ -26,7 +26,7 @@ sh("input", "tap", str((sw[-1][2] + sw[-1][4]) // 2), str((sw[-1][3] + sw[-1][5]
 for t in ("Allow", "Tillåt"):
     if any(t == n[0] for n in nodes()): tap(t, 1.2); break
 shot("6-notis"); tap("10 minuter innan"); time.sleep(1); shot("7-val"); sh("input", "keyevent", "4"); time.sleep(1)
-tap("Inställningar"); shot("8-meny"); tap("Lägg till widget", 3); shot("9-widgetfraga")
+tap("Inställningar"); shot("8-meny"); tap("Visa klockan"); sh("input", "keyevent", "4"); time.sleep(1); shot("8-klocka"); tap("Inställningar"); tap("Lägg till widget", 3); shot("9-widgetfraga")
 for t in ("Add to home screen", "Add automatically", "Add"):
     if any(t == n[0] for n in nodes()): tap(t, 2); break
 sh("input", "keyevent", "3"); time.sleep(3); shot("10-hem")
