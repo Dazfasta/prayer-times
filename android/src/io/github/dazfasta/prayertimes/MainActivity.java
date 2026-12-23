@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
@@ -44,24 +45,31 @@ import java.util.Locale;
 import java.util.TreeSet;
 
 public final class MainActivity extends Activity {
-    private static final int WHITE = Color.WHITE, SOFT = 0xA8FFFFFF, GREEN = 0xFF7EE2B0;
+    private int TEXT, SOFT, PAST, ACCENT;
     private final Handler clock = new Handler(Looper.getMainLooper());
     private final Runnable tick = this::tick;
     private Store s; private Store.Now now;
     private TextView left, watch; private ImageView bell; private Switch remind; private Dialog open;
 
+    @Override protected void attachBaseContext(Context b) {               // light, dark, or as the phone
+        super.attachBaseContext(b); String look = b.getSharedPreferences("settings", MODE_PRIVATE).getString("look", "auto");
+        if (look.equals("auto")) return;
+        android.content.res.Configuration k = new android.content.res.Configuration(); k.fontScale = 0;
+        k.uiMode = look.equals("dark") ? android.content.res.Configuration.UI_MODE_NIGHT_YES : android.content.res.Configuration.UI_MODE_NIGHT_NO; applyOverrideConfiguration(k);
+    }
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
         else getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+        TEXT = getColor(R.color.text); SOFT = getColor(R.color.soft); PAST = getColor(R.color.past); ACCENT = getColor(R.color.accent);
         s = new Store(this);
         if (!s.hasCity()) cities();
     }
     // ---------------------------------------------------------------- a new version
     private static java.lang.ref.WeakReference<MainActivity> me = new java.lang.ref.WeakReference<>(null);
     static MainActivity now() { return me.get(); }
-    private boolean asked, waiting; private TextView step;                 // asked: "close" was pressed; waiting: at Android's page for allowing it
-    @Override protected void onStart() { super.onStart(); me = new java.lang.ref.WeakReference<>(this); if (waiting) { waiting = false; if (getPackageManager().canRequestPackageInstalls()) fetch(); } else if (!asked && step == null) look(null); }
+    private boolean waiting; private TextView step, button;               // waiting: at Android's page for allowing it
+    @Override protected void onStart() { super.onStart(); me = new java.lang.ref.WeakReference<>(this); if (waiting) { waiting = false; if (getPackageManager().canRequestPackageInstalls()) fetch(); } else if (newer == null) look(null); }
     @Override protected void onStop() { super.onStop(); if (me.get() == this) me.clear(); }
 
     /** Every time the app is opened, and from the menu (where it also says that there is nothing new). */
@@ -73,35 +81,34 @@ public final class MainActivity extends Activity {
             String n = name; boolean k = ok;
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
-                if (n != null) { if (say != null && open != null) open.dismiss(); if (step == null && s.hasCity() && (say != null || open == null || !open.isShowing())) ready(n); }
+                if (n != null) { if (say != null && open != null) open.dismiss(); newer = n; draw(); }
                 else if (say != null) say.setText(s.w.t(k ? "You have the latest version" : "No answer. Check your internet."));
             });
         }).start();
     }
-    private void ready(String name) {
-        LinearLayout box = column(); Dialog d = sheet(box);
-        LinearLayout r = row(); r.addView(icon(R.drawable.moon, 24), size(40, 48)); TextView t = text(s.w.t("Version {0} is ready", name), 19, WHITE, true); t.setPaddingRelative(dp(10), 0, 0, 0); r.addView(t); box.addView(r);
-        step = text("", 15, SOFT, false); step.setGravity(Gravity.CENTER_VERTICAL | Gravity.START); step.setPadding(dp(4), dp(4), dp(4), dp(4)); box.addView(step, new LinearLayout.LayoutParams(-1, dp(40)));
-        LinearLayout b = row();
-        b.addView(wideButton(s.w.t("Close"), 0x1FFFFFFF, WHITE, v -> d.dismiss()), new LinearLayout.LayoutParams(0, dp(52), 1));
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, dp(52), 1); p.setMarginStart(dp(12)); b.addView(wideButton(s.w.t("Update"), GREEN, 0xFF0F2A1D, v -> { if (busy) return; if (getPackageManager().canRequestPackageInstalls()) fetch(); else { waiting = true; startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))); } }), p);
-        box.addView(b); d.setOnDismissListener(x -> { asked = true; step = null; }); d.show();
+    /** The line at the top of the page. */
+    private void line(LinearLayout page) {
+        LinearLayout r = row(); r.setBackgroundResource(R.drawable.field); r.setPaddingRelative(dp(16), dp(6), dp(6), dp(6));
+        step = text(busy ? told : s.w.t("Version {0} is ready", newer), 16, TEXT, false); r.addView(step, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView b = text(s.w.t("Update"), 16, getColor(R.color.on_accent), true); b.setGravity(Gravity.CENTER); b.setPadding(dp(18), 0, dp(18), 0); b.setMinHeight(dp(44));
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable(); g.setColor(ACCENT); g.setCornerRadius(dp(12)); b.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33000000), g, null));
+        b.setAlpha(busy ? 0.45f : 1); button = b;
+        b.setOnClickListener(v -> { if (busy) return; if (getPackageManager().canRequestPackageInstalls()) fetch(); else { waiting = true; startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))); } });
+        r.addView(b, new LinearLayout.LayoutParams(-2, dp(44)));
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(sheetWidth(), -2); p.gravity = Gravity.CENTER_HORIZONTAL; p.topMargin = dp(10); page.addView(r, p);
     }
+    private String newer, told = "";
     private boolean busy;
     private void fetch() {
         if (busy) return;
-        busy = true; tell(s.w.t("Downloading… {0} %", 0));
+        busy = true; if (button != null) button.setAlpha(0.45f); tell(s.w.t("Downloading… {0} %", 0));
         new Thread(() -> {
             try { Update.install(getApplicationContext(), pc -> runOnUiThread(() -> tell(pc < 100 ? s.w.t("Downloading… {0} %", pc) : s.w.t("Installing…")))); }
             catch (java.io.IOException | RuntimeException e) { runOnUiThread(this::failed); }
         }).start();
     }
-    void failed() { busy = false; tell(s.w.t("The update failed. Nothing was changed.")); }
-    private void tell(String t) { if (step != null) step.setText(t); }
-    private TextView wideButton(String name, int back, int color, View.OnClickListener on) {
-        TextView v = text(name, 17, color, true); v.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY); v.setGravity(Gravity.CENTER); v.setOnClickListener(on);
-        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable(); g.setColor(back); g.setCornerRadius(dp(14)); v.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), g, null)); return v;
-    }
+    void failed() { busy = false; if (button != null) button.setAlpha(1); tell(s.w.t("The update failed. Nothing was changed.")); }
+    private void tell(String t) { told = t; if (step != null) step.setText(t); }
 
     @Override protected void onResume() { super.onResume(); changed(); }
     @Override protected void onPause() { super.onPause(); clock.removeCallbacks(tick); }
@@ -122,23 +129,25 @@ public final class MainActivity extends Activity {
         clock.removeCallbacks(tick);
         LinearLayout page = column(); page.setPadding(dp(14), dp(12), dp(14), dp(24));
         LinearLayout head = row(); head.setPaddingRelative(dp(12), 0, 0, 0);
-        TextView city = text(s.hasCity() ? s.city() : s.w.t("Choose a city"), 24, WHITE, true); city.setMaxLines(1); city.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        TextView city = text(s.hasCity() ? s.city() : s.w.t("Choose a city"), 24, TEXT, true); city.setMaxLines(1); city.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout pick = row(); pick.addView(city, new LinearLayout.LayoutParams(0, -2, 0) {{ width = -2; }}); pick.addView(icon(R.drawable.down, 20), size(28, 28));
         pick.setMinimumHeight(dp(48)); pick.setContentDescription(s.w.t("Choose a city")); press(pick, v -> cities());
-        boolean wide = wide(); city.setMaxWidth(dp(getResources().getConfiguration().screenWidthDp - 190));
+        boolean wide = wide(); city.setMaxWidth(dp(getResources().getConfiguration().screenWidthDp - 238));
         FrameLayout grow = new FrameLayout(this); grow.addView(pick, new FrameLayout.LayoutParams(-2, -2)); head.addView(grow, new LinearLayout.LayoutParams(0, -2, 1));
+        if (s.hasCity()) head.addView(button(R.drawable.compass, "Qibla", v -> qibla()), size(48, 48));
         bell = button(R.drawable.bell, "Notification", v -> bell()); head.addView(bell, size(48, 48));
         head.addView(button(R.drawable.dots, "Settings", v -> menu()), size(48, 48));
         page.addView(head);
+        if (newer != null) line(page);
         paintBell();
         if (s.hasCity()) {
             now = s.now(System.currentTimeMillis() / 1000);
             LinearLayout top = column(); top.setPadding(dp(12), dp(26), dp(12), dp(20));
             top.addView(text(s.w.date(now.date), 16, SOFT, false));
             watch = null;
-            if (s.watch()) { watch = big(WHITE); LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, dp(76)); p.topMargin = dp(6); top.addView(watch, p); }
-            TextView next = text(s.next(now), 18, WHITE, false); next.setPadding(0, dp(s.watch() ? 4 : 18), 0, 0); top.addView(next);
-            left = big(GREEN);
+            if (s.watch()) { watch = big(TEXT); LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, dp(76)); p.topMargin = dp(6); top.addView(watch, p); }
+            TextView next = text(s.next(now), 18, TEXT, false); next.setPadding(0, dp(s.watch() ? 4 : 18), 0, 0); top.addView(next);
+            left = big(ACCENT);
             top.addView(left, new LinearLayout.LayoutParams(-1, dp(76)));
             LinearLayout list = page;
             if (wide) {                                         // an unfolded phone, a tablet, or on its side: two halves with the fold between them
@@ -147,11 +156,12 @@ public final class MainActivity extends Activity {
             } else page.addView(top);
             long t = System.currentTimeMillis() / 1000;
             for (int i = 0; i < 6; i++) {
-                boolean on = !now.tomorrow && i == now.next, past = now.six[i] <= t; int color = past ? 0x70FFFFFF : WHITE;
+                boolean on = !now.tomorrow && i == now.next, past = now.six[i] <= t; int color = on ? Color.WHITE : past ? PAST : TEXT;
                 LinearLayout r = row(); r.setMinimumHeight(dp(56)); r.setPadding(dp(16), 0, dp(16), 0);
                 r.addView(text(s.w.t(Times.NAMES[i]), 19, color, on), new LinearLayout.LayoutParams(0, -2, 1));
                 TextView at = text(s.clock(now.six[i]), 19, color, true); at.setFontFeatureSettings("tnum"); r.addView(at);
-                if (on) r.setBackgroundResource(R.drawable.next);
+                r.setBackground(new RippleDrawable(ColorStateList.valueOf(getColor(R.color.field)), on ? getDrawable(R.drawable.next) : null, getDrawable(R.drawable.next)));
+                int which = i; r.setOnClickListener(v -> left(at, which));
                 list.addView(r);
             }
             if (now.near) { TextView x = text(s.w.t("The sun does not rise or set there today, so the times follow the nearest place where it does."), 13, SOFT, false); x.setPadding(dp(16), dp(16), dp(16), 0); list.addView(x); }
@@ -170,6 +180,27 @@ public final class MainActivity extends Activity {
         TextView v = text("", 60, color, true); v.setFontFeatureSettings("tnum"); v.setMaxLines(1); v.setIncludeFontPadding(false);
         v.setAutoSizeTextTypeUniformWithConfiguration(24, 60, 1, android.util.TypedValue.COMPLEX_UNIT_SP); v.setGravity(Gravity.CENTER_VERTICAL | Gravity.START); return v;
     }
+    private void qibla() {
+        LinearLayout box = column(); box.setGravity(Gravity.CENTER_HORIZONTAL); Dialog d = sheet(box);
+        Compass c = new Compass(this, Double.parseDouble(s.p.getString("lat", "0")), Double.parseDouble(s.p.getString("lon", "0"))); c.setKeepScreenOn(true);
+        c.setContentDescription(s.w.t("Qibla") + " " + Math.round(s.qibla()) + "°");
+        box.addView(text(s.w.t("Qibla") + "  " + Math.round(s.qibla()) + "°", 22, TEXT, true)); LinearLayout.LayoutParams p = size(290, 290); p.topMargin = dp(14); p.bottomMargin = dp(14); box.addView(c, p);
+        TextView t = text(c.sensor == null ? s.city() : s.w.t("Hold the phone flat. If it points wrong, move it in an 8."), 14, SOFT, false); t.setTextAlignment(View.TEXT_ALIGNMENT_CENTER); box.addView(t);
+        d.show();
+    }
+    /** A press on a prayer: how long until it, for half a second, and softly back to its time. */
+    private void left(TextView v, int i) {
+        if (v.getTag() != null) return;
+        long t = System.currentTimeMillis() / 1000, at = now.six[i] > t ? now.six[i] : s.day(now.date.plusDays(1)).t[i], rest = at - t; int color = v.getCurrentTextColor(); String time = v.getText().toString();
+        v.setTag(time);
+        slide(v, String.format(Locale.ROOT, "%02d:%02d:%02d", rest / 3600, rest / 60 % 60, rest % 60), i == now.next && !now.tomorrow ? color : ACCENT, 0, () -> slide(v, time, color, 500, () -> v.setTag(null)));
+    }
+    private void slide(TextView v, String text, int color, int wait, Runnable then) {
+        v.animate().setStartDelay(wait).setDuration(170).alpha(0).translationY(-dp(9)).withEndAction(() -> {
+            v.setText(text); v.setTextColor(color); v.setTranslationY(dp(9));
+            v.animate().setStartDelay(0).setDuration(220).alpha(1).translationY(0).withEndAction(then).start();
+        }).start();
+    }
     private void paintBell() { bell.setAlpha(s.remind() && (s.start() || !s.before().isEmpty()) ? 1f : 0.45f); }
 
     // ---------------------------------------------------------------- the bell
@@ -177,9 +208,9 @@ public final class MainActivity extends Activity {
         LinearLayout box = column(); Dialog d = sheet(box);
         LinearLayout r = row(); r.setMinimumHeight(dp(56));
         ImageView play = button(R.drawable.play, "Listen", v -> { if (allowed(false)) example(); }); play.setBackground(ripple(R.drawable.round)); r.addView(play, size(40, 40));
-        TextView name = text(s.w.t("Notification"), 19, WHITE, true); name.setPadding(dp(16), 0, dp(16), 0); r.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView name = text(s.w.t("Notification"), 19, TEXT, true); name.setPadding(dp(16), 0, dp(16), 0); r.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
         remind = new Switch(this); remind.setChecked(s.remind()); remind.setContentDescription(s.w.t("Notification")); r.addView(remind); box.addView(r);
-        View line = new View(this); line.setBackgroundColor(0x20FFFFFF); LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(1)); lp.setMargins(0, dp(8), 0, dp(6)); box.addView(line, lp);
+        View line = new View(this); line.setBackgroundColor(getColor(R.color.field)); LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(1)); lp.setMargins(0, dp(8), 0, dp(6)); box.addView(line, lp);
         LinearLayout val = column(); val.setAlpha(s.remind() ? 1 : 0.45f); box.addView(val);
         remind.setOnCheckedChangeListener((x, on) -> {
             s.set("remind", on); val.animate().alpha(on ? 1 : 0.45f).setDuration(180); told();
@@ -219,6 +250,7 @@ public final class MainActivity extends Activity {
     }
 
     // ---------------------------------------------------------------- the menu
+    private static final String[] LOOKS = {"Follow the system", "Light", "Dark"};
     private void menu() {
         LinearLayout box = column(); Dialog d = sheet(box);
         String m = s.p.getString("method", "auto");
@@ -226,13 +258,15 @@ public final class MainActivity extends Activity {
         box.addView(check(s.w.t("Later Asr (Hanafi)"), s.hanafi(), on -> { s.set("hanafi", on); changed(); }));
         box.addView(check(s.w.t("Show the clock"), s.watch(), on -> { s.set("watch", on); changed(); }));
         box.addView(check(s.w.t("12-hour clock"), s.h12(), on -> { s.set("h12", on); changed(); }));
+        box.addView(item(s.w.t("Appearance"), s.w.t(LOOKS[s.look().equals("light") ? 1 : s.look().equals("dark") ? 2 : 0]), v -> { d.dismiss();
+            List<String[]> l = new ArrayList<>(); String[] id = {"auto", "light", "dark"}; for (int i = 0; i < 3; i++) l.add(new String[]{id[i], s.w.t(LOOKS[i])}); choose("look", l); }));
         box.addView(item(s.w.t("Language"), null, v -> { d.dismiss(); languages(); }));
         AppWidgetManager w = getSystemService(AppWidgetManager.class);
         if (w != null && w.isRequestPinAppWidgetSupported() && s.hasCity()) box.addView(item(s.w.t("Add widget"), null, v -> { d.dismiss(); w.requestPinAppWidget(new ComponentName(this, Widget.class), null, null); }));
         View up = item(s.w.t("Check for updates"), " ", null); up.setOnClickListener(v -> look((TextView) ((LinearLayout) v).getChildAt(1))); box.addView(up);
         box.addView(item(s.w.t("Donate") + "  ♥", s.w.t("The app is free. A gift helps it grow."), v -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://ko-fi.com/dazfasta")))));
         String version = ""; try { version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (PackageManager.NameNotFoundException e) { }
-        TextView foot = text(s.w.t("Times are calculated. Your mosque may differ by some minutes.") + "\n" + s.w.t("City list: GeoNames (CC BY 4.0)") + "\nPrayer Times " + version, 12, 0x80FFFFFF, false);
+        TextView foot = text(s.w.t("Times are calculated. Your mosque may differ by some minutes.") + "\n" + s.w.t("City list: GeoNames (CC BY 4.0)") + "\nPrayer Times " + version, 12, SOFT, false);
         foot.setPadding(dp(4), dp(14), dp(4), 0); box.addView(foot);
         d.show();
     }
@@ -248,8 +282,8 @@ public final class MainActivity extends Activity {
     private void choose(String key, List<String[]> all) {
         LinearLayout box = column(); Dialog d = sheet(box); String mine = s.p.getString(key, "auto");
         for (String[] a : all) {
-            TextView t = text(a[1], 17, a[0].equals(mine) ? GREEN : WHITE, a[0].equals(mine)); t.setMinHeight(dp(48)); t.setGravity(Gravity.CENTER_VERTICAL | Gravity.START); t.setPadding(dp(8), 0, dp(8), 0);
-            press(t, v -> { s.set(key, a[0]); d.dismiss(); changed(); if (key.equals("lang")) rename(); }); box.addView(t, new LinearLayout.LayoutParams(-1, -2));
+            TextView t = text(a[1], 17, a[0].equals(mine) ? ACCENT : TEXT, a[0].equals(mine)); t.setMinHeight(dp(48)); t.setGravity(Gravity.CENTER_VERTICAL | Gravity.START); t.setPadding(dp(8), 0, dp(8), 0);
+            press(t, v -> { s.set(key, a[0]); d.dismiss(); if (key.equals("look")) { recreate(); return; } changed(); if (key.equals("lang")) rename(); }); box.addView(t, new LinearLayout.LayoutParams(-1, -2));
         }
         d.show();
     }
@@ -266,7 +300,7 @@ public final class MainActivity extends Activity {
     private void cities() {
         Dialog d = new Dialog(this, R.style.Full); Window win = d.getWindow();
         LinearLayout box = column(); box.setPadding(dp(16), dp(12), dp(16), 0); side(box);
-        TextView title = text(s.w.t("Choose a country"), 24, WHITE, true); title.setPadding(dp(8), dp(8), dp(8), dp(12)); box.addView(title);
+        TextView title = text(s.w.t("Choose a country"), 24, TEXT, true); title.setPadding(dp(8), dp(8), dp(8), dp(12)); box.addView(title);
         EditText find = field(s.w.t("Search city")); find.setSingleLine(); find.setImeOptions(EditorInfo.IME_ACTION_SEARCH); box.addView(find, new LinearLayout.LayoutParams(-1, dp(52)));
         ListView list = new ListView(this); list.setDivider(null); list.setClipToPadding(false); list.setPadding(0, dp(8), 0, dp(24)); box.addView(list, new LinearLayout.LayoutParams(-1, 0, 1));
         List<Object> show = new ArrayList<>(); List<World.Country> all = new ArrayList<>(); World.Country[] in = {null}; String home = home();
@@ -276,7 +310,7 @@ public final class MainActivity extends Activity {
             @Override public long getItemId(int i) { return i; }
             @Override public View getView(int i, View old, ViewGroup g) {
                 LinearLayout r = (LinearLayout) old;
-                if (r == null) { r = column(); r.setGravity(Gravity.CENTER_VERTICAL); r.setMinimumHeight(dp(54)); r.setPadding(dp(8), dp(4), dp(8), dp(4)); r.addView(text("", 18, WHITE, false)); r.addView(text("", 13, SOFT, false)); }
+                if (r == null) { r = column(); r.setGravity(Gravity.CENTER_VERTICAL); r.setMinimumHeight(dp(54)); r.setPadding(dp(8), dp(4), dp(8), dp(4)); r.addView(text("", 18, TEXT, false)); r.addView(text("", 13, SOFT, false)); }
                 Object o = show.get(i); World.City x = o instanceof World.City ? (World.City) o : null;
                 ((TextView) r.getChildAt(0)).setText(x != null ? x.name : o instanceof World.Country ? ((World.Country) o).name : (String) o);
                 String under = x != null && in[0] == null ? x.land.name : i == 0 && o instanceof World.Country && ((World.Country) o).code.equals(home) ? s.w.t("Near you") : o instanceof String ? s.w.t("Try another spelling, or a larger town nearby.") : "";
@@ -335,18 +369,18 @@ public final class MainActivity extends Activity {
     }
     private ImageView icon(int id, int s) { ImageView v = new ImageView(this); v.setImageResource(id); v.setScaleType(ImageView.ScaleType.CENTER); return v; }
     private ImageView button(int id, String name, View.OnClickListener on) { ImageView v = icon(id, 24); v.setContentDescription(s.w.t(name)); press(v, on); v.setBackground(ripple(0)); return v; }
-    private RippleDrawable ripple(int shape) { return new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), shape == 0 ? null : getDrawable(shape), getDrawable(shape == 0 ? R.drawable.round : shape)); }
-    private void press(View v, View.OnClickListener on) { v.setOnClickListener(on); v.setBackground(new RippleDrawable(ColorStateList.valueOf(0x22FFFFFF), null, getDrawable(R.drawable.field))); }
+    private RippleDrawable ripple(int shape) { return new RippleDrawable(ColorStateList.valueOf(getColor(R.color.round)), shape == 0 ? null : getDrawable(shape), getDrawable(shape == 0 ? R.drawable.round : shape)); }
+    private void press(View v, View.OnClickListener on) { v.setOnClickListener(on); v.setBackground(new RippleDrawable(ColorStateList.valueOf(getColor(R.color.field)), null, getDrawable(R.drawable.field))); }
     private View item(String name, String under, View.OnClickListener on) {
         LinearLayout r = column(); r.setGravity(Gravity.CENTER_VERTICAL); r.setMinimumHeight(dp(54)); r.setPadding(dp(4), dp(4), dp(4), dp(4));
-        r.addView(text(name, 17, WHITE, false)); if (under != null) r.addView(text(under, 13, SOFT, false)); press(r, on); return r;
+        r.addView(text(name, 17, TEXT, false)); if (under != null) r.addView(text(under, 13, SOFT, false)); press(r, on); return r;
     }
     private View check(String name, boolean on, Set set) {
-        CheckBox c = new CheckBox(this); c.setText(name); c.setTextSize(17); c.setTextColor(WHITE); c.setChecked(on); c.setMinHeight(dp(50)); c.setPaddingRelative(dp(12), 0, 0, 0);
+        CheckBox c = new CheckBox(this); c.setText(name); c.setTextSize(17); c.setTextColor(TEXT); c.setChecked(on); c.setMinHeight(dp(50)); c.setPaddingRelative(dp(12), 0, 0, 0);
         c.setOnCheckedChangeListener((x, v) -> set.to(v)); c.setLayoutParams(new LinearLayout.LayoutParams(-1, -2)); return c;
     }
     private EditText field(String hint) {
-        EditText e = new EditText(this); e.setHint(hint); e.setTextSize(17); e.setTextColor(WHITE); e.setHintTextColor(0x90FFFFFF); e.setBackgroundResource(R.drawable.field); e.setPadding(dp(16), 0, dp(16), 0); e.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START); return e;
+        EditText e = new EditText(this); e.setHint(hint); e.setTextSize(17); e.setTextColor(TEXT); e.setHintTextColor(SOFT); e.setBackgroundResource(R.drawable.field); e.setPadding(dp(16), 0, dp(16), 0); e.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START); return e;
     }
     private ScrollView scroll(View in) {
         ScrollView v = new ScrollView(this); v.setFillViewport(true); v.setVerticalScrollBarEnabled(false); v.setClipToPadding(false); v.addView(in); side(v);

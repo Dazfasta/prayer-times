@@ -97,5 +97,11 @@ final class Times {
         return out;
     }
 
+    /** The direction to the Kaaba, in degrees from true north. */
+    static double qibla(double lat, double lon) {
+        double d = 39.8262 - lon, a = Math.toDegrees(Math.atan2(sin(d), cos(lat) * Math.tan(Math.toRadians(21.4225)) - sin(lat) * cos(d)));
+        return (a + 360) % 360;
+    }
+
     static ZoneId zone(String name) { try { return ZoneId.of(name); } catch (Exception e) { return ZoneOffset.UTC; } }
 }

@@ -2,6 +2,7 @@ package io.github.dazfasta.prayertimes;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
 import android.os.LocaleList;
 import android.text.format.DateFormat;
 import java.time.Instant;
@@ -35,6 +36,15 @@ final class Store {
     Times.Method landMethod() { return Times.method(p.getString("land_method", "mwl")); }
     Times.Method method() { String m = p.getString("method", "auto"); return m.equals("auto") ? landMethod() : Times.method(m); }
     boolean watch() { return p.getBoolean("watch", false); }
+    /** This phone's colours, or the light or dark ones that were chosen. */
+    static Context look(Context c, String look) {
+        if (look.equals("auto")) return c;
+        Configuration k = new Configuration(c.getResources().getConfiguration());
+        k.uiMode = k.uiMode & ~Configuration.UI_MODE_NIGHT_MASK | (look.equals("dark") ? Configuration.UI_MODE_NIGHT_YES : Configuration.UI_MODE_NIGHT_NO);
+        return c.createConfigurationContext(k);
+    }
+    String look() { return p.getString("look", "auto"); }
+    double qibla() { return Times.qibla(Double.parseDouble(p.getString("lat", "0")), Double.parseDouble(p.getString("lon", "0"))); }
     boolean remind() { return p.getBoolean("remind", false); }
     boolean start() { return p.getBoolean("start", true); }
     TreeSet<Integer> before() {

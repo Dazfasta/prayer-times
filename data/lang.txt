@@ -67,6 +67,12 @@ Your own time
 When it begins
 Add widget
 Show the clock
+Appearance
+Follow the system
+Light
+Dark
+Qibla
+Hold the phone flat. If it points wrong, move it in an 8.
 @ar|العربية|rtl|ص|م|{0}، {1} {2}|الاثنين,الثلاثاء,الأربعاء,الخميس,الجمعة,السبت,الأحد|يناير,فبراير,مارس,أبريل,مايو,يونيو,يوليو,أغسطس,سبتمبر,أكتوبر,نوفمبر,ديسمبر
 مواقيت الصلاة
 الفجر
@@ -136,6 +142,12 @@ Show the clock
 عند دخول الوقت
 إضافة أداة
 إظهار الساعة
+المظهر
+حسب النظام
+فاتح
+داكن
+القبلة
+أمسك الهاتف بشكل مستوٍ. إذا أشار خطأً، حرّكه على شكل 8.
 @bn|বাংলা|ltr|AM|PM|{0}, {1} {2}|সোমবার,মঙ্গলবার,বুধবার,বৃহস্পতিবার,শুক্রবার,শনিবার,রবিবার|জানুয়ারি,ফেব্রুয়ারি,মার্চ,এপ্রিল,মে,জুন,জুলাই,আগস্ট,সেপ্টেম্বর,অক্টোবর,নভেম্বর,ডিসেম্বর
 নামাজের সময়
 ফজর
@@ -205,6 +217,12 @@ Show the clock
 সময় শুরু হলে
 উইজেট যোগ করুন
 ঘড়ি দেখান
+চেহারা
+সিস্টেম অনুযায়ী
+হালকা
+গাঢ়
+কিবলা
+ফোনটি সমতল রাখুন। ভুল দিক দেখালে ৮ আকারে নাড়ান।
 @bs|Bosanski|ltr|a. m.|p. m.|{0}, {1}. {2}|ponedjeljak,utorak,srijeda,četvrtak,petak,subota,nedjelja|januar,februar,mart,april,maj,juni,juli,august,septembar,oktobar,novembar,decembar
 Vrijeme namaza
 Zora
@@ -274,6 +292,12 @@ Vlastito vrijeme
 Kad nastupi
 Dodaj widget
 Prikaži sat
+Izgled
+Kao sistem
+Svijetlo
+Tamno
+Kibla
+Drži telefon vodoravno. Ako pokazuje pogrešno, pomjeraj ga u obliku broja 8.
 @de|Deutsch|ltr|AM|PM|{0}, {1}. {2}|Montag,Dienstag,Mittwoch,Donnerstag,Freitag,Samstag,Sonntag|Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember
 Gebetszeiten
 Fadschr
@@ -343,6 +367,12 @@ Eigene Zeit
 Wenn es beginnt
 Widget hinzufügen
 Uhrzeit anzeigen
+Darstellung
+Wie das System
+Hell
+Dunkel
+Qibla
+Halte das Handy flach. Zeigt es falsch, bewege es in einer 8.
 @es|Español|ltr|a. m.|p. m.|{0}, {1} de {2}|lunes,martes,miércoles,jueves,viernes,sábado,domingo|enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre
 Horarios de oración
 Fayr
@@ -412,6 +442,12 @@ Tiempo propio
 Cuando empieza
 Añadir widget
 Mostrar la hora
+Apariencia
+Según el sistema
+Claro
+Oscuro
+Qibla
+Mantén el móvil plano. Si apunta mal, muévelo en forma de 8.
 @fa|فارسی|rtl|ق.ظ.|ب.ظ.|{0} {1} {2}|دوشنبه,سه‌شنبه,چهارشنبه,پنجشنبه,جمعه,شنبه,یکشنبه|ژانویه,فوریه,مارس,آوریل,مه,ژوئن,ژوئیه,اوت,سپتامبر,اکتبر,نوامبر,دسامبر
 اوقات نماز
 صبح
@@ -481,6 +517,12 @@ Mostrar la hora
 هنگام فرا رسیدن
 افزودن ابزارک
 نمایش ساعت
+ظاهر
+مطابق سیستم
+روشن
+تیره
+قبله
+گوشی را صاف نگه دارید. اگر اشتباه نشان داد، آن را به شکل 8 حرکت دهید.
 @fr|Français|ltr|AM|PM|{0} {1} {2}|lundi,mardi,mercredi,jeudi,vendredi,samedi,dimanche|janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre
 Heures de prière
 Fajr
@@ -550,6 +592,12 @@ Autre durée
 Quand elle commence
 Ajouter un widget
 Afficher l'heure
+Apparence
+Comme le système
+Clair
+Sombre
+Qibla
+Tenez le téléphone à plat. S'il indique mal, bougez-le en forme de 8.
 @hi|हिन्दी|ltr|am|pm|{0}, {1} {2}|सोमवार,मंगलवार,बुधवार,गुरुवार,शुक्रवार,शनिवार,रविवार|जनवरी,फ़रवरी,मार्च,अप्रैल,मई,जून,जुलाई,अगस्त,सितंबर,अक्टूबर,नवंबर,दिसंबर
 नमाज़ का समय
 फ़ज्र
@@ -619,6 +667,12 @@ Afficher l'heure
 समय शुरू होने पर
 विजेट जोड़ें
 घड़ी दिखाएँ
+रूप
+सिस्टम के अनुसार
+हल्का
+गहरा
+क़िबला
+फ़ोन को सपाट रखें। गलत दिशा दिखे तो उसे 8 के आकार में घुमाएँ।
 @id|Bahasa Indonesia|ltr|AM|PM|{0}, {1} {2}|Senin,Selasa,Rabu,Kamis,Jumat,Sabtu,Minggu|Januari,Februari,Maret,April,Mei,Juni,Juli,Agustus,September,Oktober,November,Desember
 Waktu Salat
 Subuh
@@ -688,6 +742,12 @@ Waktu sendiri
 Saat masuk waktu
 Tambah widget
 Tampilkan jam
+Tampilan
+Ikuti sistem
+Terang
+Gelap
+Kiblat
+Pegang ponsel mendatar. Jika arahnya salah, gerakkan membentuk angka 8.
 @it|Italiano|ltr|AM|PM|{0} {1} {2}|lunedì,martedì,mercoledì,giovedì,venerdì,sabato,domenica|gennaio,febbraio,marzo,aprile,maggio,giugno,luglio,agosto,settembre,ottobre,novembre,dicembre
 Orari di preghiera
 Fajr
@@ -757,6 +817,12 @@ Tempo a scelta
 Quando inizia
 Aggiungi widget
 Mostra l'ora
+Aspetto
+Come il sistema
+Chiaro
+Scuro
+Qibla
+Tieni il telefono in piano. Se indica male, muovilo a forma di 8.
 @ms|Bahasa Melayu|ltr|PG|PTG|{0}, {1} {2}|Isnin,Selasa,Rabu,Khamis,Jumaat,Sabtu,Ahad|Januari,Februari,Mac,April,Mei,Jun,Julai,Ogos,September,Oktober,November,Disember
 Waktu Solat
 Subuh
@@ -826,6 +892,12 @@ Masa sendiri
 Apabila masuk waktu
 Tambah widget
 Tunjukkan jam
+Penampilan
+Ikut sistem
+Cerah
+Gelap
+Kiblat
+Pegang telefon mendatar. Jika arahnya salah, gerakkan dalam bentuk 8.
 @nl|Nederlands|ltr|a.m.|p.m.|{0} {1} {2}|maandag,dinsdag,woensdag,donderdag,vrijdag,zaterdag,zondag|januari,februari,maart,april,mei,juni,juli,augustus,september,oktober,november,december
 Gebedstijden
 Fajr
@@ -895,6 +967,12 @@ Eigen tijd
 Als het begint
 Widget toevoegen
 Klok tonen
+Weergave
+Volg het systeem
+Licht
+Donker
+Qibla
+Houd de telefoon plat. Wijst hij verkeerd, beweeg hem dan in een 8.
 @pl|Polski|ltr|AM|PM|{0}, {1} {2}|poniedziałek,wtorek,środa,czwartek,piątek,sobota,niedziela|stycznia,lutego,marca,kwietnia,maja,czerwca,lipca,sierpnia,września,października,listopada,grudnia
 Godziny modlitw
 Fadżr
@@ -964,6 +1042,12 @@ Własny czas
 Gdy się zacznie
 Dodaj widżet
 Pokaż zegar
+Wygląd
+Jak w systemie
+Jasny
+Ciemny
+Kibla
+Trzymaj telefon poziomo. Jeśli wskazuje źle, zatocz nim ósemkę.
 @pt|Português|ltr|AM|PM|{0}, {1} de {2}|segunda-feira,terça-feira,quarta-feira,quinta-feira,sexta-feira,sábado,domingo|janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro
 Horários de oração
 Fajr
@@ -1033,6 +1117,12 @@ Tempo próprio
 Quando começa
 Adicionar widget
 Mostrar a hora
+Aparência
+Seguir o sistema
+Claro
+Escuro
+Qibla
+Segure o telemóvel na horizontal. Se apontar mal, mova-o em forma de 8.
 @ru|Русский|ltr|AM|PM|{0}, {1} {2}|понедельник,вторник,среда,четверг,пятница,суббота,воскресенье|января,февраля,марта,апреля,мая,июня,июля,августа,сентября,октября,ноября,декабря
 Время намаза
 Фаджр
@@ -1102,6 +1192,12 @@ Mostrar a hora
 Когда наступит
 Добавить виджет
 Показывать часы
+Оформление
+Как в системе
+Светлое
+Тёмное
+Кибла
+Держите телефон горизонтально. Если показывает неверно, опишите им восьмёрку.
 @so|Soomaali|ltr|GH|GD|{0}, {2} {1}|Isniin,Talaado,Arbaco,Khamiis,Jimco,Sabti,Axad|Janaayo,Febraayo,Maarso,Abriil,Maayo,Juun,Luulyo,Agosto,Sebtembar,Oktoobar,Noofeembar,Diseembar
 Waqtiyada Salaadda
 Fajar
@@ -1171,6 +1267,12 @@ Waqti kuu gaar ah
 Marka uu galo
 Ku dar widget
 Muuji saacadda
+Muuqaalka
+Raac nidaamka
+Iftiin
+Mugdi
+Qiblada
+Taleefanka si siman u hay. Haddii uu khaldan yahay, u dhaqaaji sida 8.
 @sq|Shqip|ltr|p.d.|m.d.|{0}, {1} {2}|e hënë,e martë,e mërkurë,e enjte,e premte,e shtunë,e diel|janar,shkurt,mars,prill,maj,qershor,korrik,gusht,shtator,tetor,nëntor,dhjetor
 Kohët e namazit
 Sabahu
@@ -1240,6 +1342,12 @@ Koha jote
 Kur hyn
 Shto widget
 Shfaq orën
+Pamja
+Ndiq sistemin
+E çelët
+E errët
+Kibla
+Mbaje telefonin rrafsh. Nëse tregon gabim, lëvize në formë 8.
 @sv|Svenska|ltr|fm|em|{0} {1} {2}|måndag,tisdag,onsdag,torsdag,fredag,lördag,söndag|januari,februari,mars,april,maj,juni,juli,augusti,september,oktober,november,december
 Bönetider
 Fajr
@@ -1309,6 +1417,12 @@ Egen tid
 Går in
 Lägg till widget
 Visa klockan
+Utseende
+Följ systemet
+Ljust
+Mörkt
+Qibla
+Håll mobilen platt. Pekar den fel, rör den som en åtta.
 @tr|Türkçe|ltr|ÖÖ|ÖS|{1} {2} {0}|Pazartesi,Salı,Çarşamba,Perşembe,Cuma,Cumartesi,Pazar|Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık
 Namaz Vakitleri
 İmsak
@@ -1378,6 +1492,12 @@ Kendi süren
 Vakit girince
 Widget ekle
 Saati göster
+Görünüm
+Sistemi izle
+Açık
+Koyu
+Kıble
+Telefonu düz tut. Yanlış gösterirse 8 çizerek hareket ettir.
 @ur|اردو|rtl|AM|PM|{0}، {1} {2}|پیر,منگل,بدھ,جمعرات,جمعہ,ہفتہ,اتوار|جنوری,فروری,مارچ,اپریل,مئی,جون,جولائی,اگست,ستمبر,اکتوبر,نومبر,دسمبر
 نماز کے اوقات
 فجر
@@ -1447,6 +1567,12 @@ Saati göster
 وقت شروع ہونے پر
 ویجیٹ شامل کریں
 گھڑی دکھائیں
+ظاہری شکل
+سسٹم کے مطابق
+ہلکا
+گہرا
+قبلہ
+فون سیدھا رکھیں۔ غلط سمت دکھائے تو اسے 8 کی شکل میں گھمائیں۔
 @zh|中文|ltr|上午|下午|{2}月{1}日{0}|星期一,星期二,星期三,星期四,星期五,星期六,星期日|1,2,3,4,5,6,7,8,9,10,11,12
 礼拜时间
 晨礼
@@ -1516,3 +1642,9 @@ Saati göster
 到时
 添加小组件
 显示时钟
+外观
+跟随系统
+浅色
+深色
+朝向（基卜拉）
+请平放手机。若指向不准，请以8字形晃动。

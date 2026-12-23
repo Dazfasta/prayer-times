@@ -4,6 +4,7 @@ import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
 import android.content.ComponentName;
 import android.content.Context;
+import android.os.Build;
 import android.os.SystemClock;
 import android.view.View;
 import android.widget.RemoteViews;
@@ -26,22 +27,30 @@ public class Widget extends AppWidgetProvider {
         return a || b;
     }
 
+    /** When it follows the system, the home screen itself changes the colour together with the phone. */
+    private static void paint(RemoteViews v, Store s, int id, int color) {
+        if (s.look().equals("auto") && Build.VERSION.SDK_INT >= 31) v.setColor(id, "setTextColor", color);
+        else v.setTextColor(id, Store.look(s.c, s.look()).getColor(color));
+    }
+
     static RemoteViews views(Store s, boolean small) {
         RemoteViews v = new RemoteViews(s.c.getPackageName(), small ? R.layout.widget_small : R.layout.widget);
         v.setOnClickPendingIntent(R.id.card, Events.open(s.c));
         v.setInt(R.id.card, "setLayoutDirection", s.w.rtl ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         long ms = System.currentTimeMillis(); Store.Now n = s.now(ms / 1000);
         v.setTextViewText(R.id.city, s.city());
+        v.setInt(R.id.card, "setBackgroundResource", s.look().equals("light") ? R.drawable.card_light : s.look().equals("dark") ? R.drawable.card_dark : R.drawable.card);
+        paint(v, s, R.id.city, small ? R.color.soft : R.color.text); paint(v, s, R.id.next, small ? R.color.text : R.color.soft); paint(v, s, R.id.watch, R.color.text); paint(v, s, R.id.left, R.color.accent);
         v.setTextViewText(R.id.next, s.w.t(Times.NAMES[n.next]) + " " + s.clock(n.at));
         v.setChronometer(R.id.left, SystemClock.elapsedRealtime() + n.at * 1000 - ms, null, true);
         v.setChronometerCountDown(R.id.left, true);
         v.setViewVisibility(R.id.watch, s.watch() ? View.VISIBLE : View.GONE);
         if (s.watch()) { String f = s.h12() ? "h:mm" : "HH:mm"; v.setString(R.id.watch, "setTimeZone", s.tz().getId()); v.setCharSequence(R.id.watch, "setFormat24Hour", f); v.setCharSequence(R.id.watch, "setFormat12Hour", f); }
         if (!small) for (int i = 0; i < 6; i++) {
-            boolean next = !n.tomorrow && i == n.next; int color = next || n.six[i] * 1000 > ms ? 0xFFFFFFFF : 0x80FFFFFF;
+            boolean next = !n.tomorrow && i == n.next; int color = next ? R.color.white : n.six[i] * 1000 > ms ? R.color.text : R.color.past;
             v.setInt(ROW[i], "setBackgroundResource", next ? R.drawable.next_small : 0);
-            v.setTextViewText(NAME[i], s.w.t(Times.NAMES[i])); v.setTextColor(NAME[i], color);
-            v.setTextViewText(TIME[i], s.clock(n.six[i])); v.setTextColor(TIME[i], color);
+            v.setTextViewText(NAME[i], s.w.t(Times.NAMES[i])); paint(v, s, NAME[i], color);
+            v.setTextViewText(TIME[i], s.clock(n.six[i])); paint(v, s, TIME[i], color);
         }
         return v;
     }

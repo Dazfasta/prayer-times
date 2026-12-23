@@ -21,6 +21,9 @@ final class Check {
             if (c != cities || !l[0].equals("en") && w.t("When it begins").equals("When it begins") || World.search(all, null, "stockholm").isEmpty()) { wrong++; System.out.println("language " + l[0]); }
             if ("sv en ar".contains(l[0])) System.out.println(w.date(LocalDate.of(2026, 12, 23)) + " | " + w.clock(17, 5, true) + " | " + w.t("Next: {0} at {1}", w.t("Asr"), "12:43") + " | " + World.search(all, null, "goteb").get(0).name);
         }
+        double[][] q = {{40.7128, -74.006, 58.48}, {51.5074, -0.1278, 118.99}, {-6.2088, 106.8456, 295.15}};       // New York, London, Jakarta
+        for (double[] x : q) if (Math.abs(Times.qibla(x[0], x[1]) - x[2]) > 0.1) { wrong++; System.out.println("qibla " + Times.qibla(x[0], x[1])); }
+        System.out.println("Stockholm qibla " + Times.qibla(59.33, 18.07));
         System.out.println(n + " checked, " + wrong + " wrong, " + cities + " cities");
         if (n != 3000 || wrong > 0) System.exit(1);
     }

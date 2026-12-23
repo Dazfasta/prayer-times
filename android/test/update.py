@@ -18,7 +18,7 @@ sh("cmd", "locale", "set-app-locales", PKG, "--locales", "sv-SE")
 go = lambda: (sh("am", "start", "-W", "-n", PKG + "/.MainActivity"), time.sleep(5))
 go(); tap("Sök stad"); sh("input", "text", "stockh"); time.sleep(2); tap("Stockholm", 2); shot("30-inget-nytt")
 tap("Notis", 1); sh("input", "keyevent", "4"); time.sleep(1); tap("Inställningar"); tap("Sök efter uppdateringar", 3); shot("31-senaste"); sh("input", "keyevent", "4"); sh("input", "keyevent", "3")
-offer("0.0.2"); go(); shot("32-popup"); tap("Uppdatera", 3); shot("33-tillat")
+offer("0.0.2"); go(); shot("32-popup"); u = [n for n in nodes() if n[0] == "Uppdatera"]; print("button:", u); button = (str((u[0][2] + u[0][4]) // 2), str((u[0][3] + u[0][5]) // 2)) if u else ("920", "330"); sh("input", "tap", *button); time.sleep(3); shot("33-tillat")
 for n in nodes(): print("page:", n) if n[0] or n[1] else None
 tap("Allow from this source", 2) if any(n[0] == "Allow from this source" for n in nodes()) else sh("appops", "set", PKG, "REQUEST_INSTALL_PACKAGES", "allow")
 shot("34-tillatet"); sh("input", "keyevent", "4"); time.sleep(1); shot("35-laddar"); time.sleep(12); shot("36-efter"); print("first update:", version())
@@ -26,6 +26,6 @@ if version() != "0.0.2":
     for t in ("Update", "Uppdatera"):
         if any(n[0] == t for n in nodes()): tap(t, 10); print("after Android's own question:", version()); break
 if version() != "0.0.2": bad.append("first update")
-offer("0.0.3"); go(); shot("37-popup2"); tap("Uppdatera", 12); shot("38-efter2"); print("second update:", version())
+offer("0.0.3"); go(); shot("37-popup2"); sh("wm", "size", "2076x2152"); sh("wm", "density", "390"); time.sleep(5); shot("40-fold-uppdatera"); sh("wm", "size", "reset"); sh("wm", "density", "reset"); time.sleep(4); sh("input", "tap", *button); time.sleep(12); shot("38-efter2"); print("second update:", version())
 if version() != "0.0.3": bad.append("second update")
 go(); shot("39-klar"); print(sh("logcat", "-d", "-b", "crash")[:3000]); print("bad:", bad); sys.exit(bool(bad))
