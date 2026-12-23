@@ -57,6 +57,52 @@ public final class MainActivity extends Activity {
         s = new Store(this);
         if (!s.hasCity()) cities();
     }
+    // ---------------------------------------------------------------- a new version
+    private static java.lang.ref.WeakReference<MainActivity> me = new java.lang.ref.WeakReference<>(null);
+    static MainActivity now() { return me.get(); }
+    private boolean asked, waiting; private TextView step;                 // asked: "close" was pressed; waiting: at Android's page for allowing it
+    @Override protected void onStart() { super.onStart(); me = new java.lang.ref.WeakReference<>(this); if (waiting) { waiting = false; if (getPackageManager().canRequestPackageInstalls()) fetch(); } else if (!asked && step == null) look(null); }
+    @Override protected void onStop() { super.onStop(); if (me.get() == this) me.clear(); }
+
+    /** Every time the app is opened, and from the menu (where it also says that there is nothing new). */
+    private void look(TextView say) {
+        if (say != null) say.setText(s.w.t("Looking…"));
+        new Thread(() -> {
+            String name = null; boolean ok = true;
+            try { name = Update.look(this); } catch (java.io.IOException e) { ok = false; }
+            String n = name; boolean k = ok;
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                if (n != null) { if (say != null && open != null) open.dismiss(); if (step == null && s.hasCity() && (say != null || open == null || !open.isShowing())) ready(n); }
+                else if (say != null) say.setText(s.w.t(k ? "You have the latest version" : "No answer. Check your internet."));
+            });
+        }).start();
+    }
+    private void ready(String name) {
+        LinearLayout box = column(); Dialog d = sheet(box);
+        LinearLayout r = row(); r.addView(icon(R.drawable.moon, 24), size(40, 48)); TextView t = text(s.w.t("Version {0} is ready", name), 19, WHITE, true); t.setPaddingRelative(dp(10), 0, 0, 0); r.addView(t); box.addView(r);
+        step = text("", 15, SOFT, false); step.setGravity(Gravity.CENTER_VERTICAL | Gravity.START); step.setPadding(dp(4), dp(4), dp(4), dp(4)); box.addView(step, new LinearLayout.LayoutParams(-1, dp(40)));
+        LinearLayout b = row();
+        b.addView(wideButton(s.w.t("Close"), 0x1FFFFFFF, WHITE, v -> d.dismiss()), new LinearLayout.LayoutParams(0, dp(52), 1));
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, dp(52), 1); p.setMarginStart(dp(12)); b.addView(wideButton(s.w.t("Update"), GREEN, 0xFF0F2A1D, v -> { if (busy) return; if (getPackageManager().canRequestPackageInstalls()) fetch(); else { waiting = true; startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))); } }), p);
+        box.addView(b); d.setOnDismissListener(x -> { asked = true; step = null; }); d.show();
+    }
+    private boolean busy;
+    private void fetch() {
+        if (busy) return;
+        busy = true; tell(s.w.t("Downloading… {0} %", 0));
+        new Thread(() -> {
+            try { Update.install(getApplicationContext(), pc -> runOnUiThread(() -> tell(pc < 100 ? s.w.t("Downloading… {0} %", pc) : s.w.t("Installing…")))); }
+            catch (java.io.IOException | RuntimeException e) { runOnUiThread(this::failed); }
+        }).start();
+    }
+    void failed() { busy = false; tell(s.w.t("The update failed. Nothing was changed.")); }
+    private void tell(String t) { if (step != null) step.setText(t); }
+    private TextView wideButton(String name, int back, int color, View.OnClickListener on) {
+        TextView v = text(name, 17, color, true); v.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY); v.setGravity(Gravity.CENTER); v.setOnClickListener(on);
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable(); g.setColor(back); g.setCornerRadius(dp(14)); v.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), g, null)); return v;
+    }
+
     @Override protected void onResume() { super.onResume(); changed(); }
     @Override protected void onPause() { super.onPause(); clock.removeCallbacks(tick); }
 
@@ -183,6 +229,7 @@ public final class MainActivity extends Activity {
         box.addView(item(s.w.t("Language"), null, v -> { d.dismiss(); languages(); }));
         AppWidgetManager w = getSystemService(AppWidgetManager.class);
         if (w != null && w.isRequestPinAppWidgetSupported() && s.hasCity()) box.addView(item(s.w.t("Add widget"), null, v -> { d.dismiss(); w.requestPinAppWidget(new ComponentName(this, Widget.class), null, null); }));
+        View up = item(s.w.t("Check for updates"), " ", null); up.setOnClickListener(v -> look((TextView) ((LinearLayout) v).getChildAt(1))); box.addView(up);
         box.addView(item(s.w.t("Donate") + "  ♥", s.w.t("The app is free. A gift helps it grow."), v -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://ko-fi.com/dazfasta")))));
         String version = ""; try { version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (PackageManager.NameNotFoundException e) { }
         TextView foot = text(s.w.t("Times are calculated. Your mosque may differ by some minutes.") + "\n" + s.w.t("City list: GeoNames (CC BY 4.0)") + "\nPrayer Times " + version, 12, 0x80FFFFFF, false);

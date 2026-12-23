@@ -16,7 +16,7 @@ jobs:
           KEY: ${{ secrets.ANDROID_KEY }}
           KEYPASS: ${{ secrets.ANDROID_KEYPASS }}
       - uses: actions/upload-artifact@v4
-        with: { name: android, path: android/build/PrayerTimes.apk }
+        with: { name: android, path: "android/build/PrayerTimes.apk\nandroid/build/android.txt" }
       - name: Try it on a pretend phone
         timeout-minutes: 12
         run: |
@@ -29,7 +29,7 @@ jobs:
           (emulator -avd p -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 > emulator.txt 2>&1 &)
           sleep 5; timeout 240 adb wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 2; done' || { tail -30 emulator.txt; exit 1; }
           adb root; sleep 8; adb wait-for-device; adb shell input keyevent 82
-          python3 android/test/phone.py
+          python3 android/test/phone.py && adb uninstall io.github.dazfasta.prayertimes && JAVA_HOME=$JAVA_HOME_17_X64 PATH=$JAVA_HOME_17_X64/bin:$PATH python3 android/test/update.py
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: pictures, path: pictures }

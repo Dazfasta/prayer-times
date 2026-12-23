@@ -8,6 +8,7 @@ import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageInstaller;
 import android.os.Build;
 import java.util.List;
 
@@ -16,6 +17,12 @@ public final class Events extends BroadcastReceiver {
     private static final String TELL = "tell", DRAW = "draw", CHANNEL = "prayer";
 
     @Override public void onReceive(Context c, Intent i) {
+        if (Update.DONE.equals(i.getAction())) {
+            int r = i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE); MainActivity m = MainActivity.now();
+            if (r == PackageInstaller.STATUS_PENDING_USER_ACTION && m != null) { Intent ask = i.getParcelableExtra(Intent.EXTRA_INTENT); if (ask != null) m.startActivity(ask); }
+            else if (r != PackageInstaller.STATUS_SUCCESS && m != null) m.failed();
+            return;
+        }
         Store s = new Store(c); long now = System.currentTimeMillis() / 1000;
         if (TELL.equals(i.getAction())) {
             for (Store.Tell t : s.tells(Math.max(s.p.getLong("told", 0), now - 900))) if (t.when <= now) show(s, t);
