@@ -33,7 +33,7 @@ fi
 rm -rf "$DEST"
 mkdir -p "$DEST/data" "$(dirname "$BIN")" "$(dirname "$DESKTOP")" "$(dirname "$ICON")"
 cp -r "$HERE/src" "$DEST/"
-cp -r "$HERE/data/cities.txt" "$HERE/data/lang.txt" "$HERE/data/names" "$DEST/data/"
+cp -r "$HERE/data/cities.txt" "$HERE/data/lang.txt" "$HERE/data/alarm.wav" "$HERE/data/names" "$DEST/data/"
 find "$DEST" -name __pycache__ -prune -exec rm -rf {} +
 printf '#!/bin/sh\nexec python3 -I "%s/src/app.py" "$@"\n' "$DEST" > "$BIN"
 chmod +x "$BIN"

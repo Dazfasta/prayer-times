@@ -65,6 +65,7 @@ final class Tider: ObservableObject {
     var tz: TimeZone { city.flatMap { TimeZone(identifier: $0.tz) } ?? .current }
     var h12: Bool { get { store.bool(forKey: "h12") } set { store.set(newValue, forKey: "h12"); om() } }
     var remind: Bool { get { store.object(forKey: "remind") as? Bool ?? true } set { store.set(newValue, forKey: "remind"); om() } }
+    var sound: Bool { get { store.object(forKey: "sound") as? Bool ?? true } set { store.set(newValue, forKey: "sound"); om() } }
     var metod: String { get { store.string(forKey: "method") ?? "auto" } set { store.set(newValue, forKey: "method"); om() } }
     var hanafi: Bool { get { store.object(forKey: "hanafi") as? Bool ?? city?.hanafi ?? false } set { store.set(newValue, forKey: "hanafi"); om() } }
     func om() { minut = -1; rev += 1; tick() }
@@ -148,7 +149,7 @@ final class Tider: ObservableObject {
     func annonsera(_ n: Int) {
         puls = n
         if !remind { return }
-        let c = UNMutableNotificationContent(); c.title = T("It is time for {0}", T(PRAYERS[n])); c.body = city?.name ?? ""; c.sound = .default
+        let c = UNMutableNotificationContent(); c.title = T("It is time for {0}", T(PRAYERS[n])); c.body = city?.name ?? ""; c.sound = sound ? UNNotificationSound(named: UNNotificationSoundName("alarm.wav")) : nil
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: UUID().uuidString, content: c, trigger: nil))
     }
 
@@ -192,6 +193,7 @@ struct Ruta: View {
                     Toggle(T("Later Asr (Hanafi)"), isOn: Binding(get: { t.hanafi }, set: { t.hanafi = $0 }))
                     Toggle(T("12-hour clock"), isOn: Binding(get: { t.h12 }, set: { t.h12 = $0 }))
                     Toggle(T("Reminder at each prayer"), isOn: Binding(get: { t.remind }, set: { t.remind = $0 }))
+                    Toggle(T("Sound at each prayer"), isOn: Binding(get: { t.sound }, set: { t.sound = $0 })).disabled(!t.remind)
                     Toggle(T("Start at login"), isOn: Binding(get: { Inlogg.pa }, set: { Inlogg.pa = $0; t.om() }))
                     Menu(T("Language")) {
                         val(T("Automatic"), store.string(forKey: "lang") == nil) { t.sprak(nil) }

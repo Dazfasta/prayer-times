@@ -490,6 +490,7 @@ class Widget : Window
             Val(L.T("Method") + "…", false, MetodMeny),
             Val(L.T("Later Asr (Hanafi)"), Hanafi, delegate { hanafi = Hanafi ? "0" : "1"; Store.Set("hanafi", hanafi); RaknaOm(); }),
             Val(L.T("12-hour clock"), h12, delegate { h12 = !h12; Store.Set("h12", h12 ? "1" : "0"); RaknaOm(); }),
+            Val(L.T("Reminder at each prayer"), Store.Get("remind") != "0", delegate { Store.Set("remind", Store.Get("remind") == "0" ? "1" : "0"); }),
             Val(L.T("Sound at each prayer"), Store.Get("sound") != "0", delegate { Store.Set("sound", Store.Get("sound") == "0" ? "1" : "0"); }),
             Val(L.T("Start at login"), Autostart(), delegate { SattAutostart(!Autostart()); }),
             Val(L.T("Language") + "…", false, SprakMeny),
@@ -711,11 +712,23 @@ class Widget : Window
         details.BeginAnimation(OpacityProperty, new DoubleAnimation(compact ? 0 : 1, tid) { EasingFunction = ease });
     }
 
+    static System.Media.SoundPlayer alarm;
+    static void Alarm()
+    {
+        try
+        {
+            if (alarm == null) alarm = new System.Media.SoundPlayer(Assembly.GetExecutingAssembly().GetManifestResourceStream("alarm.wav"));
+            alarm.Play();
+        }
+        catch (Exception) { }                               // no sound card
+    }
+
     void Annonsera(int n)
     {
         aktuell = n;
         nowLabel.Text = string.Format(L.T("It is time for {0}"), names[n].Text);
-        if (Store.Get("sound") != "0") System.Media.SystemSounds.Asterisk.Play();
+        if (Store.Get("remind") != "0") Notice.Show(this, nowLabel.Text, stad);
+        if (Store.Get("sound") != "0") Alarm();
         nowLabel.Visibility = Visibility.Visible;
         box.BorderBrush = new SolidColorBrush(Color.FromArgb(230, 126, 226, 176));
         var puls = new DoubleAnimation(1, 0.35, TimeSpan.FromMilliseconds(700))
@@ -872,6 +885,38 @@ class Widget : Window
 }
 
 // Country first, then city. An ordinary window, so that it can take the keyboard for the search box.
+/// <summary>A normal Windows notification. Silent: "Sound at each prayer" is a choice of its own.</summary>
+static class Notice
+{
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    struct Data
+    {
+        public int Size; public IntPtr Wnd; public uint Id, Flags, Message; public IntPtr Icon;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string Tip;
+        public uint State, Mask;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 256)] public string Text;
+        public uint Version;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 64)] public string Title;
+        public uint InfoFlags; public Guid Item; public IntPtr BalloonIcon;
+    }
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode)] static extern bool Shell_NotifyIconW(uint what, ref Data d);
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode)] static extern IntPtr ExtractIconW(IntPtr inst, string file, int n);
+    static DispatcherTimer gone; static IntPtr icon;
+
+    public static void Show(Window w, string title, string text)
+    {
+        if (icon == IntPtr.Zero) icon = ExtractIconW(IntPtr.Zero, System.Reflection.Assembly.GetExecutingAssembly().Location, 0);
+        var d = new Data { Wnd = new System.Windows.Interop.WindowInteropHelper(w).Handle, Id = 1, Flags = 2 | 4 | 16, Icon = icon, BalloonIcon = icon,
+                           Tip = "Prayer Times", Title = title, Text = text == "" ? " " : text, InfoFlags = 4 | 16 | 32 };      // our icon, large, no sound
+        d.Size = Marshal.SizeOf(d);
+        if (gone != null) { gone.Stop(); Shell_NotifyIconW(2, ref d); }
+        Shell_NotifyIconW(0, ref d);
+        gone = new DispatcherTimer { Interval = TimeSpan.FromSeconds(30) };                 // the small icon by the clock only lives as long as the notification
+        gone.Tick += delegate { gone.Stop(); gone = null; Shell_NotifyIconW(2, ref d); };
+        gone.Start();
+    }
+}
+
 class Chooser : Window
 {
     class Rad { public string Text { get; set; } public string Sub { get; set; } public string Find; public object Value; }

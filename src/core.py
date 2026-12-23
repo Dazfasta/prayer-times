@@ -10,7 +10,7 @@ CONF_DIR = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser(
 CONF = os.path.join(CONF_DIR, "settings.json")
 AUTOSTART = os.path.join(os.path.dirname(CONF_DIR), "autostart", APP_ID + ".Reminder.desktop")
 
-DEFAULTS = {"city": None, "method": "auto", "hanafi": None, "h12": False, "remind": True, "lang": "auto", "small": False, "told": ""}
+DEFAULTS = {"city": None, "method": "auto", "hanafi": None, "h12": False, "remind": True, "sound": True, "lang": "auto", "small": False, "told": ""}
 
 
 def load():
