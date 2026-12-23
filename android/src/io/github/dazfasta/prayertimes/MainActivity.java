@@ -48,7 +48,7 @@ public final class MainActivity extends Activity {
     private final Handler clock = new Handler(Looper.getMainLooper());
     private final Runnable tick = this::tick;
     private Store s; private Store.Now now;
-    private TextView left, watch; private ImageView bell; private Switch remind;
+    private TextView left, watch; private ImageView bell; private Switch remind; private Dialog open;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -67,7 +67,7 @@ public final class MainActivity extends Activity {
         long ms = System.currentTimeMillis(), rest = now.at - ms / 1000;
         if (rest <= 0 || ms / 1000 >= now.midnight) { draw(); return; }
         left.setText(String.format(Locale.ROOT, "%02d:%02d:%02d", rest / 3600, rest / 60 % 60, rest % 60));
-        if (watch != null) { java.time.LocalTime t = java.time.Instant.ofEpochMilli(ms).atZone(s.tz()).toLocalTime(); int h = s.h12() ? (t.getHour() + 11) % 12 + 1 : t.getHour(); watch.setText(String.format(Locale.ROOT, s.h12() ? "%d:%02d:%02d" : "%02d:%02d:%02d", h, t.getMinute(), t.getSecond())); }
+        if (watch != null) { java.time.LocalTime t = java.time.Instant.ofEpochMilli(ms).atZone(s.tz()).toLocalTime(); watch.setText(s.w.clock(t.getHour(), t.getMinute(), s.h12())); }
         clock.postDelayed(tick, 1000 - ms % 1000);
     }
 
@@ -79,7 +79,7 @@ public final class MainActivity extends Activity {
         TextView city = text(s.hasCity() ? s.city() : s.w.t("Choose a city"), 24, WHITE, true); city.setMaxLines(1); city.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout pick = row(); pick.addView(city, new LinearLayout.LayoutParams(0, -2, 0) {{ width = -2; }}); pick.addView(icon(R.drawable.down, 20), size(28, 28));
         pick.setMinimumHeight(dp(48)); pick.setContentDescription(s.w.t("Choose a city")); press(pick, v -> cities());
-        city.setMaxWidth(getResources().getDisplayMetrics().widthPixels - dp(190));
+        boolean wide = wide(); city.setMaxWidth(dp(getResources().getConfiguration().screenWidthDp - 190));
         FrameLayout grow = new FrameLayout(this); grow.addView(pick, new FrameLayout.LayoutParams(-2, -2)); head.addView(grow, new LinearLayout.LayoutParams(0, -2, 1));
         bell = button(R.drawable.bell, "Notification", v -> bell()); head.addView(bell, size(48, 48));
         head.addView(button(R.drawable.dots, "Settings", v -> menu()), size(48, 48));
@@ -93,7 +93,12 @@ public final class MainActivity extends Activity {
             if (s.watch()) { watch = big(WHITE); LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, dp(76)); p.topMargin = dp(6); top.addView(watch, p); }
             TextView next = text(s.next(now), 18, WHITE, false); next.setPadding(0, dp(s.watch() ? 4 : 18), 0, 0); top.addView(next);
             left = big(GREEN);
-            top.addView(left, new LinearLayout.LayoutParams(-1, dp(76))); page.addView(top);
+            top.addView(left, new LinearLayout.LayoutParams(-1, dp(76)));
+            LinearLayout list = page;
+            if (wide) {                                         // an unfolded phone, a tablet, or on its side: two halves with the fold between them
+                LinearLayout both = row(); list = column(); top.setPadding(dp(12), 0, dp(20), 0); list.setPadding(dp(20), 0, 0, 0); both.setBaselineAligned(false);
+                both.addView(top, new LinearLayout.LayoutParams(0, -2, 1)); both.addView(list, new LinearLayout.LayoutParams(0, -2, 1)); page.addView(both, new LinearLayout.LayoutParams(-1, 0, 1));
+            } else page.addView(top);
             long t = System.currentTimeMillis() / 1000;
             for (int i = 0; i < 6; i++) {
                 boolean on = !now.tomorrow && i == now.next, past = now.six[i] <= t; int color = past ? 0x70FFFFFF : WHITE;
@@ -101,12 +106,19 @@ public final class MainActivity extends Activity {
                 r.addView(text(s.w.t(Times.NAMES[i]), 19, color, on), new LinearLayout.LayoutParams(0, -2, 1));
                 TextView at = text(s.clock(now.six[i]), 19, color, true); at.setFontFeatureSettings("tnum"); r.addView(at);
                 if (on) r.setBackgroundResource(R.drawable.next);
-                page.addView(r);
+                list.addView(r);
             }
-            if (now.near) { TextView x = text(s.w.t("The sun does not rise or set there today, so the times follow the nearest place where it does."), 13, SOFT, false); x.setPadding(dp(16), dp(16), dp(16), 0); page.addView(x); }
+            if (now.near) { TextView x = text(s.w.t("The sun does not rise or set there today, so the times follow the nearest place where it does."), 13, SOFT, false); x.setPadding(dp(16), dp(16), dp(16), 0); list.addView(x); }
         }
         ScrollView all = scroll(page); setContentView(all);
         if (s.hasCity()) tick();
+    }
+    private boolean wide() { return getResources().getConfiguration().screenWidthDp >= 600; }
+    private int sheetWidth() { return wide() ? dp(480) : -1; }
+    @Override public void onConfigurationChanged(android.content.res.Configuration c) {     // folded, unfolded or turned while open
+        super.onConfigurationChanged(c);
+        if (open != null && open.isShowing()) open.getWindow().setLayout(sheetWidth(), -2);
+        changed();
     }
     private TextView big(int color) {
         TextView v = text("", 60, color, true); v.setFontFeatureSettings("tnum"); v.setMaxLines(1); v.setIncludeFontPadding(false);
@@ -296,7 +308,7 @@ public final class MainActivity extends Activity {
     private Dialog sheet(LinearLayout box) {
         Dialog d = new Dialog(this, R.style.Sheet); box.setPadding(dp(22), dp(16), dp(22), dp(20));
         ScrollView v = new ScrollView(this); v.setVerticalScrollBarEnabled(false); v.addView(box); side(v); v.setOnApplyWindowInsetsListener((x, i) -> { inset(x, i, false); return i; });
-        d.setContentView(v); Window w = d.getWindow(); w.setGravity(Gravity.BOTTOM); w.setLayout(-1, -2);
+        d.setContentView(v); Window w = d.getWindow(); w.setGravity(Gravity.BOTTOM); w.setLayout(sheetWidth(), -2); open = d;
         if (Build.VERSION.SDK_INT >= 30) { w.setDecorFitsSystemWindows(false); WindowManager.LayoutParams a = w.getAttributes(); a.setFitInsetsTypes(0); w.setAttributes(a); }       // down to the edge
         w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         return d;

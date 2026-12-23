@@ -47,5 +47,11 @@ if pid:
     stat = lambda: sum(map(int, sh("cat", f"/proc/{pid}/stat").rsplit(")", 1)[1].split()[11:13]))
     x = stat(); time.sleep(30); print("CPU in the background, 30 s:", stat() - x, "ticks of 3000"); print(sh("dumpsys", "meminfo", PKG)[-900:])
 print(sh("logcat", "-d", "-b", "crash")[:3000])
-sh("am", "start", "-n", PKG + "/.MainActivity"); time.sleep(2); tap("Inställningar"); tap("Språk"); time.sleep(1); tap("العربية", 4); shot("13-arabiska"); sh("input", "keyevent", "3"); time.sleep(3); shot("14-hem-arabiska")
+sh("am", "start", "-n", PKG + "/.MainActivity"); time.sleep(2)
+sh("wm", "size", "2076x2152"); sh("wm", "density", "390"); time.sleep(5); shot("20-fold-appen")       # unfolded while the app is open
+W = 2076; k = 390 / 160
+sh("input", "tap", str(int(W - (14 + 72) * k)), str(int(66 * k))); time.sleep(2); shot("21-fold-notis"); sh("input", "keyevent", "4"); time.sleep(1)
+sh("input", "keyevent", "3"); time.sleep(4); shot("22-fold-hem"); sh("am", "start", "-n", PKG + "/.MainActivity"); time.sleep(2)
+sh("wm", "size", "1080x2424"); sh("wm", "density", "420"); time.sleep(4); shot("23-hopfalld")
+sh("wm", "size", "reset"); sh("wm", "density", "reset"); time.sleep(4); tap("Inställningar"); tap("Språk"); time.sleep(1); tap("العربية", 4); shot("13-arabiska"); sh("input", "keyevent", "3"); time.sleep(3); shot("14-hem-arabiska")
 print("bad:", bad); sys.exit(bool(bad))
