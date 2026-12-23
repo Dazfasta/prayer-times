@@ -1,5 +1,13 @@
 # Changelog
 
+## Android 0.2.7 – 2026-12-24
+
+- **Qibla:** a compass that turns green when you face the right way. It uses the city you chose: no location, no camera
+- Three tabs at the bottom: Prayer Times, Qibla and Donate
+- **Press a prayer** to see how long it is until it begins
+- **Light and dark**, or the same as the phone, for the app and the widgets
+- The app looks for a new version each time you open it, and updates itself when you press *Update*. That is the only thing it uses the internet for
+
 ## Android, first version – 2026-12-23
 
 - The app, two home screen widgets with a countdown, and the same notification choices as on the computer. Made for folding phones too

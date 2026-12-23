@@ -203,7 +203,7 @@ public final class MainActivity extends Activity {
     private void qibla(LinearLayout page) {
         LinearLayout box = column(); box.setGravity(Gravity.CENTER); page.addView(box, new LinearLayout.LayoutParams(-1, 0, 1));
         Compass c = new Compass(this, Double.parseDouble(s.p.getString("lat", "0")), Double.parseDouble(s.p.getString("lon", "0"))); c.setKeepScreenOn(true);
-        box.addView(text(s.w.t("Qibla") + "  " + Math.round(s.qibla()) + "°", 26, TEXT, true));
+        TextView q = text(s.w.t("Qibla") + "  " + Math.round(s.qibla()) + "°", 26, TEXT, true); q.setTextAlignment(View.TEXT_ALIGNMENT_CENTER); box.addView(q);
         android.content.res.Configuration k = getResources().getConfiguration(); int w = Math.max(200, Math.min(Math.min(k.screenWidthDp - 60, k.screenHeightDp - 330), 420));
         LinearLayout.LayoutParams p = size(w, w); p.topMargin = dp(18); p.bottomMargin = dp(18); box.addView(c, p);
         TextView t = text(c.sensor == null ? "" : s.w.t("Hold the phone flat. If it points wrong, move it in an 8."), 14, SOFT, false); t.setTextAlignment(View.TEXT_ALIGNMENT_CENTER); t.setPadding(dp(20), 0, dp(20), 0); box.addView(t);

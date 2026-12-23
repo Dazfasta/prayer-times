@@ -32,7 +32,7 @@ The app is not signed, so the first time:
 <p align="center"><img src="docs/languages.png" alt="The app in Arabic, Turkish, Russian and French"></p>
 
 <p align="center"><img src="docs/windows.png" width="46%" alt="On the Windows desktop"> <img src="docs/mac.png" width="46%" alt="On Mac"></p>
-<p align="center"><img src="docs/android.png" alt="On Android: the app, the home screen widget, the notifications, and an unfolded phone"></p>
+<p align="center"><img src="docs/android.png" alt="On Android: the times, light and dark, the Qibla, the notifications"></p>
 
 ## About the times
 
