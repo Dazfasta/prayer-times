@@ -1,5 +1,10 @@
 # Changelog
 
+## Next version
+
+- Mac: **the city button and the settings menu work again.** A thin frame on top of the panel took every click
+- Mac: much lighter. The app sleeps between the minutes while the panel is closed, and only the countdown is redrawn while it is open
+
 ## 0.2.0 – 2026-12-23
 
 - 22 languages. The app follows the computer's language, or you choose one yourself

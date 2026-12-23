@@ -101,7 +101,7 @@ final class Tider: ObservableObject {
     }
     var kvar: String {
         guard let n = nasta else { return "--:--:--" }
-        let s = max(0, Int(n.1 - nu.timeIntervalSince1970))
+        let s = max(0, Int(n.1 - Date().timeIntervalSince1970))
         return String(format: "%02d:%02d:%02d", s / 3600, s / 60 % 60, s % 60)
     }
     var datum: String {
@@ -121,6 +121,30 @@ final class Tider: ObservableObject {
         if nu.timeIntervalSince(letat) > 6 * 3600 { leta(false) }
         Meny.shared.uppdatera()
     }
+
+    // the clock: closed, the app sleeps until the next whole minute (or prayer). Open, it wakes once a second for the countdown
+    private var timer: Timer?
+    func plan() {
+        timer?.invalidate()
+        let s = Date().timeIntervalSince1970, open = Meny.shared.visas
+        var at = open ? floor(s) + 1 : (floor(s / 60) + 1) * 60
+        if let n = nasta { let b = n.1; if b > s { at = min(at, b) } }
+        let t = Timer(fire: Date(timeIntervalSince1970: at + 0.02), interval: 0, repeats: false) { _ in Tider.shared.slag() }
+        t.tolerance = open ? 0.05 : 0.5
+        RunLoop.main.add(t, forMode: .default); timer = t
+    }
+    func slag() {
+        let s = Date().timeIntervalSince1970
+        if Int(s / 60) != Int(nu.timeIntervalSince1970 / 60) || nasta.map({ $0.1 <= s }) ?? false { tick() }
+        if Meny.shared.visas { Sekund.shared.n += 1; Meny.shared.storlek() }
+        plan()
+    }
+    /// Sleep, a new time or a new time zone: look at the clock again at once.
+    func lyssna() {
+        NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { _ in Tider.shared.om_() }
+        for n in [Notification.Name.NSSystemClockDidChange, .NSSystemTimeZoneDidChange] { NotificationCenter.default.addObserver(forName: n, object: nil, queue: .main) { _ in Tider.shared.om_() } }
+    }
+    func om_() { minut = -1; tick(); plan() }
     func annonsera(_ n: Int) {
         puls = n
         if !remind { return }
@@ -141,6 +165,13 @@ final class Tider: ObservableObject {
         step = 0; svar = ""
         Updater.install(v, { self.step = $0 }) { e in if let e = e { self.step = nil; self.svar = e } else { NSApp.terminate(nil) } }
     }
+}
+
+/// The countdown is a view of its own: once a second only these digits are drawn again, not the whole panel.
+final class Sekund: ObservableObject { static let shared = Sekund(); @Published var n = 0 }
+struct Nedrakning: View {
+    @ObservedObject var s = Sekund.shared
+    var body: some View { Text(Tider.shared.kvar).font(.system(size: 32, weight: .bold)).monospacedDigit().foregroundStyle(gron) }
 }
 
 struct Ruta: View {
@@ -194,7 +225,7 @@ struct Ruta: View {
             }
             if t.idag?.near == true { Text(T("The sun does not rise or set there today, so the times follow the nearest place where it does.")).font(.system(size: 11)).foregroundStyle(.white.opacity(0.6)).fixedSize(horizontal: false, vertical: true) }
             if let n = nasta { Text(T(n.2 ? "Next: {0} tomorrow at {1}" : "Next: {0} at {1}", T(PRAYERS[n.0]), t.klocka(n.1))).font(.system(size: 14)).foregroundStyle(.white.opacity(0.7)) }
-            Text(t.kvar).font(.system(size: 32, weight: .bold)).monospacedDigit().foregroundStyle(gron)
+            Nedrakning()
             if let f = t.step { ProgressView(value: f) { Text(T("Downloading… {0} %", String(Int(f * 100)))).font(.system(size: 12)) }.tint(gron) }
             else if let v = t.fresh { HStack { Text(T("Version {0} is ready", v)).font(.system(size: 13, weight: .semibold)); Spacer(); Button(T("Update")) { t.uppdatera() }.buttonStyle(.borderedProminent).tint(Color(red: 46/255, green: 160/255, blue: 110/255)) } }
             if !t.svar.isEmpty { Text(t.svar).font(.system(size: 12)).foregroundStyle(.white.opacity(0.7)).fixedSize(horizontal: false, vertical: true) }
@@ -341,6 +372,8 @@ enum Inlogg {
     }
 }
 
+/// the thin rim lies on top of everything, so it must let every click through to the buttons under it
+final class Ram: NSView { override func hitTest(_ p: NSPoint) -> NSView? { nil } }
 final class Panel: NSPanel { override var canBecomeKey: Bool { true } }
 
 final class Meny: NSObject, NSWindowDelegate {
@@ -354,6 +387,8 @@ final class Meny: NSObject, NSWindowDelegate {
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         item.button?.target = self; item.button?.action = #selector(klick)
         item.button?.sendAction(on: [.leftMouseDown, .rightMouseDown])
+        let img = NSImage(systemSymbolName: "moon.stars.fill", accessibilityDescription: "Prayer Times"); img?.isTemplate = true
+        item.button?.image = img; item.button?.imagePosition = .imageLeading
         item.button?.font = NSFont.monospacedDigitSystemFont(ofSize: NSFont.systemFontSize, weight: .regular)
         let host = NSHostingView(rootView: Ruta())
         host.translatesAutoresizingMaskIntoConstraints = true
@@ -371,7 +406,7 @@ final class Meny: NSObject, NSWindowDelegate {
             bakgrund = v
         }
         // container: glass + a hairline light rim on top (like notifications) that covers the glass's dark corner fringe
-        let ram = NSView(); ram.wantsLayer = true
+        let ram = Ram(); ram.wantsLayer = true
         ram.layer?.cornerRadius = 16; ram.layer?.cornerCurve = .circular
         ram.layer?.borderWidth = 1; ram.layer?.borderColor = NSColor.white.withAlphaComponent(0.16).cgColor
         let host_ = NSView(frame: NSRect(origin: .zero, size: host.fittingSize))
@@ -390,6 +425,7 @@ final class Meny: NSObject, NSWindowDelegate {
     func visa() {
         guard let b = item.button, let w = b.window else { return }
         visas = true
+        Tider.shared.tick(); Tider.shared.plan()
         let r = w.convertToScreen(b.convert(b.bounds, to: nil))
         let size = ruta.fittingSize
         let skarm = w.screen?.visibleFrame ?? NSScreen.main!.visibleFrame
@@ -420,6 +456,7 @@ final class Meny: NSObject, NSWindowDelegate {
         guard visas else { return }
         visas = false
         item.button?.highlight(false)
+        Pulsar.shared.stoppa(); Tider.shared.plan()
         if let m = monitor { NSEvent.removeMonitor(m); monitor = nil }
         let fran = panel.frame
         NSAnimationContext.runAnimationGroup({ c in
@@ -430,17 +467,19 @@ final class Meny: NSObject, NSWindowDelegate {
             if !Meny.shared.visas { Meny.shared.panel.orderOut(nil); Meny.shared.panel.setFrame(fran, display: false) }
         })
     }
-    func uppdatera() {
-        let t = Tider.shared
+    func storlek() {
         if visas && panel.alphaValue == 1, let v = ruta, abs(v.fittingSize.height - panel.frame.height) > 1 {
             var f = panel.frame; f.origin.y += f.height - v.fittingSize.height; f.size = v.fittingSize; panel.setFrame(f, display: true)
         }
-        if t.puls >= 0 { item.button?.title = " " + T("{0} now", T(PRAYERS[t.puls])); Pulsar.shared.starta() }
-        else if let n = t.nasta { item.button?.title = " \(T(PRAYERS[n.0])) \(String(t.kvar.dropLast(3)))"; Pulsar.shared.stoppa() }
-        else { item.button?.title = " " + T("Prayer Times") }
-        let img = NSImage(systemSymbolName: "moon.stars.fill", accessibilityDescription: "Prayer Times"); img?.isTemplate = true
-        item.button?.image = img; item.button?.imagePosition = .imageLeading
-        item.button?.contentTintColor = t.puls >= 0 ? NSColor(red: 126/255, green: 226/255, blue: 176/255, alpha: 1) : nil
+    }
+    func uppdatera() {
+        let t = Tider.shared
+        let text = t.puls >= 0 ? " " + T("{0} now", T(PRAYERS[t.puls])) : t.nasta.map { " \(T(PRAYERS[$0.0])) \(String(t.kvar.dropLast(3)))" } ?? " " + T("Prayer Times")
+        if item.button?.title != text { item.button?.title = text }
+        let farg = t.puls >= 0 ? NSColor(red: 126/255, green: 226/255, blue: 176/255, alpha: 1) : nil
+        if item.button?.contentTintColor != farg { item.button?.contentTintColor = farg }
+        if t.puls >= 0 && visas { Pulsar.shared.starta() } else { Pulsar.shared.stoppa() }
+        storlek()
     }
 }
 
@@ -449,7 +488,7 @@ final class App: NSObject, NSApplicationDelegate {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
         Meny.shared.setup()
         let t = Tider.shared; t.stadPaSprak(); t.tick()
-        Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in Tider.shared.tick() }.tolerance = 0.1
+        t.lyssna(); t.plan()
         if store.object(forKey: "started") == nil { store.set(true, forKey: "started"); Inlogg.pa = true }
         else if Inlogg.pa { Inlogg.pa = true }                 // the app may have been moved
         if t.city == nil { Valjare.shared.visa() }
