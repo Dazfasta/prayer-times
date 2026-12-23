@@ -37,6 +37,7 @@ final class World {
         String date(LocalDate d) {
             return head[5].replace("{0}", head[6].split(",")[d.getDayOfWeek().getValue() - 1]).replace("{1}", "" + d.getDayOfMonth()).replace("{2}", head[7].split(",")[d.getMonthValue() - 1]);
         }
+        String weekday(LocalDate d) { return head[6].split(",")[d.getDayOfWeek().getValue() - 1]; }
         String clock(int h, int m, boolean h12) {
             if (!h12) return (h < 10 ? "0" : "") + h + (m < 10 ? ":0" : ":") + m;
             String half = head[h < 12 ? 3 : 4], t = (h + 11) % 12 + 1 + (m < 10 ? ":0" : ":") + m;

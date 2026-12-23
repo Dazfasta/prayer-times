@@ -23,6 +23,7 @@ final class Check {
         }
         double[][] q = {{40.7128, -74.006, 58.48}, {51.5074, -0.1278, 118.99}, {-6.2088, 106.8456, 295.15}};       // New York, London, Jakarta
         for (double[] x : q) if (Math.abs(Times.qibla(x[0], x[1]) - x[2]) > 0.1) { wrong++; System.out.println("qibla " + Times.qibla(x[0], x[1])); }
+        java.time.chrono.HijrahDate h = java.time.chrono.HijrahDate.from(LocalDate.of(2027, 2, 8)); System.out.println("8 Feb 2027 = " + h);
         System.out.println("Stockholm qibla " + Times.qibla(59.33, 18.07));
         System.out.println(n + " checked, " + wrong + " wrong, " + cities + " cities");
         if (n != 3000 || wrong > 0) System.exit(1);

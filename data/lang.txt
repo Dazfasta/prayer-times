@@ -72,6 +72,9 @@ Light
 Dark
 Qibla
 Hold the phone flat. If it points wrong, move it in an 8.
+Hijri date
+Iftar
+The fast begins
 @ar|العربية|rtl|ص|م|{0}، {1} {2}|الاثنين,الثلاثاء,الأربعاء,الخميس,الجمعة,السبت,الأحد|يناير,فبراير,مارس,أبريل,مايو,يونيو,يوليو,أغسطس,سبتمبر,أكتوبر,نوفمبر,ديسمبر
 مواقيت الصلاة
 الفجر
@@ -146,6 +149,9 @@ Hold the phone flat. If it points wrong, move it in an 8.
 داكن
 القبلة
 أمسك الهاتف بشكل مستوٍ. إذا أشار خطأً، حرّكه على شكل 8.
+التاريخ الهجري
+الإفطار
+يبدأ الصيام
 @bn|বাংলা|ltr|AM|PM|{0}, {1} {2}|সোমবার,মঙ্গলবার,বুধবার,বৃহস্পতিবার,শুক্রবার,শনিবার,রবিবার|জানুয়ারি,ফেব্রুয়ারি,মার্চ,এপ্রিল,মে,জুন,জুলাই,আগস্ট,সেপ্টেম্বর,অক্টোবর,নভেম্বর,ডিসেম্বর
 নামাজের সময়
 ফজর
@@ -220,6 +226,9 @@ Hold the phone flat. If it points wrong, move it in an 8.
 গাঢ়
 কিবলা
 ফোনটি সমতল রাখুন। ভুল দিক দেখালে ৮ আকারে নাড়ান।
+হিজরি তারিখ
+ইফতার
+রোজা শুরু
 @bs|Bosanski|ltr|a. m.|p. m.|{0}, {1}. {2}|ponedjeljak,utorak,srijeda,četvrtak,petak,subota,nedjelja|januar,februar,mart,april,maj,juni,juli,august,septembar,oktobar,novembar,decembar
 Vrijeme namaza
 Zora
@@ -294,6 +303,9 @@ Svijetlo
 Tamno
 Kibla
 Drži telefon vodoravno. Ako pokazuje pogrešno, pomjeraj ga u obliku broja 8.
+Hidžretski datum
+Iftar
+Post počinje
 @de|Deutsch|ltr|AM|PM|{0}, {1}. {2}|Montag,Dienstag,Mittwoch,Donnerstag,Freitag,Samstag,Sonntag|Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember
 Gebetszeiten
 Fadschr
@@ -368,6 +380,9 @@ Hell
 Dunkel
 Qibla
 Halte das Handy flach. Zeigt es falsch, bewege es in einer 8.
+Hidschri-Datum
+Iftar
+Das Fasten beginnt
 @es|Español|ltr|a. m.|p. m.|{0}, {1} de {2}|lunes,martes,miércoles,jueves,viernes,sábado,domingo|enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre
 Horarios de oración
 Fayr
@@ -442,6 +457,9 @@ Claro
 Oscuro
 Qibla
 Mantén el móvil plano. Si apunta mal, muévelo en forma de 8.
+Fecha hégira
+Iftar
+Empieza el ayuno
 @fa|فارسی|rtl|ق.ظ.|ب.ظ.|{0} {1} {2}|دوشنبه,سه‌شنبه,چهارشنبه,پنجشنبه,جمعه,شنبه,یکشنبه|ژانویه,فوریه,مارس,آوریل,مه,ژوئن,ژوئیه,اوت,سپتامبر,اکتبر,نوامبر,دسامبر
 اوقات نماز
 صبح
@@ -516,6 +534,9 @@ Mantén el móvil plano. Si apunta mal, muévelo en forma de 8.
 تیره
 قبله
 گوشی را صاف نگه دارید. اگر اشتباه نشان داد، آن را به شکل 8 حرکت دهید.
+تاریخ هجری قمری
+افطار
+آغاز روزه
 @fr|Français|ltr|AM|PM|{0} {1} {2}|lundi,mardi,mercredi,jeudi,vendredi,samedi,dimanche|janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre
 Heures de prière
 Fajr
@@ -590,6 +611,9 @@ Clair
 Sombre
 Qibla
 Tenez le téléphone à plat. S'il indique mal, bougez-le en forme de 8.
+Date hégirienne
+Iftar
+Le jeûne commence
 @hi|हिन्दी|ltr|am|pm|{0}, {1} {2}|सोमवार,मंगलवार,बुधवार,गुरुवार,शुक्रवार,शनिवार,रविवार|जनवरी,फ़रवरी,मार्च,अप्रैल,मई,जून,जुलाई,अगस्त,सितंबर,अक्टूबर,नवंबर,दिसंबर
 नमाज़ का समय
 फ़ज्र
@@ -664,6 +688,9 @@ Tenez le téléphone à plat. S'il indique mal, bougez-le en forme de 8.
 गहरा
 क़िबला
 फ़ोन को सपाट रखें। गलत दिशा दिखे तो उसे 8 के आकार में घुमाएँ।
+हिजरी तारीख़
+इफ़्तार
+रोज़ा शुरू
 @id|Bahasa Indonesia|ltr|AM|PM|{0}, {1} {2}|Senin,Selasa,Rabu,Kamis,Jumat,Sabtu,Minggu|Januari,Februari,Maret,April,Mei,Juni,Juli,Agustus,September,Oktober,November,Desember
 Waktu Salat
 Subuh
@@ -738,6 +765,9 @@ Terang
 Gelap
 Kiblat
 Pegang ponsel mendatar. Jika arahnya salah, gerakkan membentuk angka 8.
+Tanggal Hijriah
+Buka puasa
+Puasa dimulai
 @it|Italiano|ltr|AM|PM|{0} {1} {2}|lunedì,martedì,mercoledì,giovedì,venerdì,sabato,domenica|gennaio,febbraio,marzo,aprile,maggio,giugno,luglio,agosto,settembre,ottobre,novembre,dicembre
 Orari di preghiera
 Fajr
@@ -812,6 +842,9 @@ Chiaro
 Scuro
 Qibla
 Tieni il telefono in piano. Se indica male, muovilo a forma di 8.
+Data islamica
+Iftar
+Inizia il digiuno
 @ms|Bahasa Melayu|ltr|PG|PTG|{0}, {1} {2}|Isnin,Selasa,Rabu,Khamis,Jumaat,Sabtu,Ahad|Januari,Februari,Mac,April,Mei,Jun,Julai,Ogos,September,Oktober,November,Disember
 Waktu Solat
 Subuh
@@ -886,6 +919,9 @@ Cerah
 Gelap
 Kiblat
 Pegang telefon mendatar. Jika arahnya salah, gerakkan dalam bentuk 8.
+Tarikh Hijrah
+Berbuka puasa
+Puasa bermula
 @nl|Nederlands|ltr|a.m.|p.m.|{0} {1} {2}|maandag,dinsdag,woensdag,donderdag,vrijdag,zaterdag,zondag|januari,februari,maart,april,mei,juni,juli,augustus,september,oktober,november,december
 Gebedstijden
 Fajr
@@ -960,6 +996,9 @@ Licht
 Donker
 Qibla
 Houd de telefoon plat. Wijst hij verkeerd, beweeg hem dan in een 8.
+Hijri-datum
+Iftar
+Het vasten begint
 @pl|Polski|ltr|AM|PM|{0}, {1} {2}|poniedziałek,wtorek,środa,czwartek,piątek,sobota,niedziela|stycznia,lutego,marca,kwietnia,maja,czerwca,lipca,sierpnia,września,października,listopada,grudnia
 Godziny modlitw
 Fadżr
@@ -1034,6 +1073,9 @@ Jasny
 Ciemny
 Kibla
 Trzymaj telefon poziomo. Jeśli wskazuje źle, zatocz nim ósemkę.
+Data hidżry
+Iftar
+Początek postu
 @pt|Português|ltr|AM|PM|{0}, {1} de {2}|segunda-feira,terça-feira,quarta-feira,quinta-feira,sexta-feira,sábado,domingo|janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro
 Horários de oração
 Fajr
@@ -1108,6 +1150,9 @@ Claro
 Escuro
 Qibla
 Segure o telemóvel na horizontal. Se apontar mal, mova-o em forma de 8.
+Data hegírica
+Iftar
+O jejum começa
 @ru|Русский|ltr|AM|PM|{0}, {1} {2}|понедельник,вторник,среда,четверг,пятница,суббота,воскресенье|января,февраля,марта,апреля,мая,июня,июля,августа,сентября,октября,ноября,декабря
 Время намаза
 Фаджр
@@ -1182,6 +1227,9 @@ Segure o telemóvel na horizontal. Se apontar mal, mova-o em forma de 8.
 Тёмное
 Кибла
 Держите телефон горизонтально. Если показывает неверно, опишите им восьмёрку.
+Дата по хиджре
+Ифтар
+Начало поста
 @so|Soomaali|ltr|GH|GD|{0}, {2} {1}|Isniin,Talaado,Arbaco,Khamiis,Jimco,Sabti,Axad|Janaayo,Febraayo,Maarso,Abriil,Maayo,Juun,Luulyo,Agosto,Sebtembar,Oktoobar,Noofeembar,Diseembar
 Waqtiyada Salaadda
 Fajar
@@ -1256,6 +1304,9 @@ Iftiin
 Mugdi
 Qiblada
 Taleefanka si siman u hay. Haddii uu khaldan yahay, u dhaqaaji sida 8.
+Taariikhda Hijriga
+Afurka
+Soonku wuxuu bilaabmayaa
 @sq|Shqip|ltr|p.d.|m.d.|{0}, {1} {2}|e hënë,e martë,e mërkurë,e enjte,e premte,e shtunë,e diel|janar,shkurt,mars,prill,maj,qershor,korrik,gusht,shtator,tetor,nëntor,dhjetor
 Kohët e namazit
 Sabahu
@@ -1330,6 +1381,9 @@ E çelët
 E errët
 Kibla
 Mbaje telefonin rrafsh. Nëse tregon gabim, lëvize në formë 8.
+Data hixhri
+Iftari
+Fillon agjërimi
 @sv|Svenska|ltr|fm|em|{0} {1} {2}|måndag,tisdag,onsdag,torsdag,fredag,lördag,söndag|januari,februari,mars,april,maj,juni,juli,augusti,september,oktober,november,december
 Bönetider
 Fajr
@@ -1404,6 +1458,9 @@ Ljust
 Mörkt
 Qibla
 Håll mobilen platt. Pekar den fel, rör den som en åtta.
+Hijri-datum
+Iftar
+Fastan börjar
 @tr|Türkçe|ltr|ÖÖ|ÖS|{1} {2} {0}|Pazartesi,Salı,Çarşamba,Perşembe,Cuma,Cumartesi,Pazar|Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık
 Namaz Vakitleri
 İmsak
@@ -1478,6 +1535,9 @@ Açık
 Koyu
 Kıble
 Telefonu düz tut. Yanlış gösterirse 8 çizerek hareket ettir.
+Hicri tarih
+İftar
+Oruç başlıyor
 @ur|اردو|rtl|AM|PM|{0}، {1} {2}|پیر,منگل,بدھ,جمعرات,جمعہ,ہفتہ,اتوار|جنوری,فروری,مارچ,اپریل,مئی,جون,جولائی,اگست,ستمبر,اکتوبر,نومبر,دسمبر
 نماز کے اوقات
 فجر
@@ -1552,6 +1612,9 @@ Telefonu düz tut. Yanlış gösterirse 8 çizerek hareket ettir.
 گہرا
 قبلہ
 فون سیدھا رکھیں۔ غلط سمت دکھائے تو اسے 8 کی شکل میں گھمائیں۔
+ہجری تاریخ
+افطار
+روزہ شروع
 @zh|中文|ltr|上午|下午|{2}月{1}日{0}|星期一,星期二,星期三,星期四,星期五,星期六,星期日|1,2,3,4,5,6,7,8,9,10,11,12
 礼拜时间
 晨礼
@@ -1626,3 +1689,6 @@ Telefonu düz tut. Yanlış gösterirse 8 çizerek hareket ettir.
 深色
 朝向（基卜拉）
 请平放手机。若指向不准，请以8字形晃动。
+伊斯兰历日期
+开斋
+斋戒开始

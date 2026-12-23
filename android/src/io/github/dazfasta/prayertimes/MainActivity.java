@@ -21,6 +21,7 @@ import android.text.Editable;
 import android.text.InputType;
 import android.text.TextWatcher;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -37,6 +38,7 @@ import android.widget.ListView;
 import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -67,7 +69,7 @@ public final class MainActivity extends Activity {
     private static java.lang.ref.WeakReference<MainActivity> me = new java.lang.ref.WeakReference<>(null);
     static MainActivity now() { return me.get(); }
     private boolean waiting; private TextView step, button;               // waiting: at Android's page for allowing it
-    @Override protected void onStart() { super.onStart(); me = new java.lang.ref.WeakReference<>(this); }
+    @Override protected void onStart() { super.onStart(); day = 0; me = new java.lang.ref.WeakReference<>(this); }
     @Override protected void onStop() { super.onStop(); if (me.get() == this) me.clear(); }
 
     /** Every time the app is opened, and from the menu (where it also says that there is nothing new). */
@@ -124,6 +126,7 @@ public final class MainActivity extends Activity {
         if (rest <= 0 || ms / 1000 >= now.midnight) { draw(); return; }
         left.setText(String.format(Locale.ROOT, "%02d:%02d:%02d", rest / 3600, rest / 60 % 60, rest % 60));
         if (watch != null) { java.time.LocalTime t = java.time.Instant.ofEpochMilli(ms).atZone(s.tz()).toLocalTime(); watch.setText(s.w.clock(t.getHour(), t.getMinute(), s.h12())); }
+        if (fast != null) { long f = fastAt - ms / 1000; if (f <= 0) { draw(); return; } fast.setText(String.format(Locale.ROOT, "%02d:%02d:%02d", f / 3600, f / 60 % 60, f % 60)); }
         clock.postDelayed(tick, 1000 - ms % 1000);
     }
 
@@ -148,33 +151,64 @@ public final class MainActivity extends Activity {
         else if (s.hasCity()) {
             now = s.now(System.currentTimeMillis() / 1000);
             LinearLayout top = column(); top.setPadding(dp(12), dp(26), dp(12), dp(20));
-            top.addView(text(s.w.date(now.date), 16, SOFT, false));
-            watch = null;
+            LocalDate date = now.date.plusDays(day); LinearLayout dates = row(), two = column();
+            two.addView(text(s.w.date(date), 16, SOFT, false)); String h = s.hijri(date); if (!h.isEmpty()) { TextView x = text(h, 14, SOFT, false); x.setPadding(0, dp(2), 0, 0); two.addView(x); }
+            dates.addView(two, new LinearLayout.LayoutParams(0, -2, 1));
+            ImageView back = button(R.drawable.down, "Back", v -> go(-1)), on1 = button(R.drawable.down, "Show more", v -> go(1)); back.setRotation(s.w.rtl ? -90 : 90); on1.setRotation(s.w.rtl ? 90 : -90);
+            back.setVisibility(day > 0 ? View.VISIBLE : View.INVISIBLE); on1.setVisibility(day < LAST ? View.VISIBLE : View.INVISIBLE); dates.addView(back, size(44, 44)); dates.addView(on1, size(44, 44)); top.addView(dates);
+            watch = null; fast = null;
+            if (day > 0) {                                      // another day: its name, and a press goes back to today
+                String n = day == 1 ? android.icu.text.RelativeDateTimeFormatter.getInstance(new android.icu.util.ULocale(s.w.code)).format(android.icu.text.RelativeDateTimeFormatter.Direction.NEXT, android.icu.text.RelativeDateTimeFormatter.AbsoluteUnit.DAY) : s.w.weekday(date);
+                TextView b = big(ACCENT); b.setAutoSizeTextTypeUniformWithConfiguration(20, 42, 1, android.util.TypedValue.COMPLEX_UNIT_SP); b.setText(n.substring(0, 1).toUpperCase(new Locale(s.w.code)) + n.substring(1)); b.setOnClickListener(v -> go(-day));
+                LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, dp(64)); p.topMargin = dp(12); top.addView(b, p);
+            } else {
             if (s.watch()) { watch = big(TEXT); LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, dp(76)); p.topMargin = dp(6); top.addView(watch, p); }
             TextView next = text(s.next(now), 18, TEXT, false); next.setPadding(0, dp(s.watch() ? 4 : 18), 0, 0); top.addView(next);
             left = big(ACCENT);
             top.addView(left, new LinearLayout.LayoutParams(-1, dp(76)));
+            long[] f = s.fast(System.currentTimeMillis() / 1000);
+            if (f != null) {                                    // Ramadan: a line of its own
+                fastAt = f[0]; LinearLayout r = row(); r.setBackgroundResource(R.drawable.field); r.setPaddingRelative(dp(14), dp(10), dp(16), dp(10)); r.addView(icon(R.drawable.moon, 22), size(30, 30));
+                LinearLayout n = column(); n.setPaddingRelative(dp(10), 0, 0, 0); n.addView(text(s.w.t(f[1] == 1 ? "Iftar" : "The fast begins"), 16, TEXT, true)); n.addView(text(s.clock(f[0]), 14, SOFT, false)); r.addView(n, new LinearLayout.LayoutParams(0, -2, 1));
+                fast = text("", 20, ACCENT, true); fast.setFontFeatureSettings("tnum"); r.addView(fast); LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2); p.topMargin = dp(12); top.addView(r, p);
+            }
+            }
             LinearLayout list = page;
             if (wide) {                                         // an unfolded phone, a tablet, or on its side: two halves with the fold between them
                 LinearLayout both = row(); list = column(); top.setPaddingRelative(dp(12), 0, dp(20), 0); list.setPaddingRelative(dp(20), 0, 0, 0); both.setBaselineAligned(false);
                 both.addView(top, new LinearLayout.LayoutParams(0, -2, 1)); both.addView(list, new LinearLayout.LayoutParams(0, -2, 1)); page.addView(both, new LinearLayout.LayoutParams(-1, 0, 1));
             } else page.addView(top);
-            long t = System.currentTimeMillis() / 1000;
+            long t = System.currentTimeMillis() / 1000; Times.Day other = day > 0 ? s.day(date) : null; long[] six = day > 0 ? other.t : now.six;
             for (int i = 0; i < 6; i++) {
-                boolean on = !now.tomorrow && i == now.next, past = now.six[i] <= t; int color = on ? Color.WHITE : past ? PAST : TEXT;
+                boolean on = day == 0 && !now.tomorrow && i == now.next, past = six[i] <= t; int color = on ? Color.WHITE : past ? PAST : TEXT;
                 LinearLayout r = row(); r.setMinimumHeight(dp(56)); r.setPadding(dp(16), 0, dp(16), 0);
                 r.addView(text(s.w.t(Times.NAMES[i]), 19, color, on), new LinearLayout.LayoutParams(0, -2, 1));
-                TextView at = text(s.clock(now.six[i]), 19, color, true); at.setFontFeatureSettings("tnum"); r.addView(at);
+                TextView at = text(s.clock(six[i]), 19, color, true); at.setFontFeatureSettings("tnum"); r.addView(at);
                 r.setBackground(new RippleDrawable(ColorStateList.valueOf(getColor(R.color.field)), on ? getDrawable(R.drawable.next) : null, getDrawable(R.drawable.next)));
-                int which = i; r.setOnClickListener(v -> left(at, which));
+                int which = i; r.setOnClickListener(v -> left(at, six[which], which));
                 list.addView(r);
             }
-            if (now.near) { TextView x = text(s.w.t("The sun does not rise or set there today, so the times follow the nearest place where it does."), 13, SOFT, false); x.setPadding(dp(16), dp(16), dp(16), 0); list.addView(x); }
+            if (day > 0 ? other.near : now.near) { TextView x = text(s.w.t("The sun does not rise or set there today, so the times follow the nearest place where it does."), 13, SOFT, false); x.setPadding(dp(16), dp(16), dp(16), 0); list.addView(x); }
         }
         LinearLayout all = column(); side(all); ScrollView v = new ScrollView(this); v.setFillViewport(true); v.setVerticalScrollBarEnabled(false); v.addView(page);
         all.addView(v, new LinearLayout.LayoutParams(-1, 0, 1)); all.addView(tabs(), new LinearLayout.LayoutParams(-1, dp(68)));
         all.setOnApplyWindowInsetsListener((x, i) -> { inset(x, i); return i; }); setContentView(all);
-        if (s.hasCity() && tab == 0) tick();
+        if (s.hasCity() && tab == 0 && day == 0) tick();
+    }
+    // ---------------------------------------------------------------- other days: swipe, or the arrows
+    private static final int LAST = 30; private int day; private float x0, y0; private TextView fast; private long fastAt;
+    private void go(int days) {
+        int to = Math.max(0, Math.min(LAST, day + days)); if (to == day) return;
+        float from = (to > day) == s.w.rtl ? -dp(48) : dp(48); day = to; draw();
+        View v = ((ViewGroup) ((ViewGroup) findViewById(android.R.id.content)).getChildAt(0)).getChildAt(0); v.setTranslationX(from); v.setAlpha(0); v.animate().translationX(0).alpha(1).setDuration(200).start();
+    }
+    @Override public boolean dispatchTouchEvent(MotionEvent e) {
+        if (e.getActionMasked() == MotionEvent.ACTION_DOWN) { x0 = e.getX(); y0 = e.getY(); }
+        if (e.getActionMasked() == MotionEvent.ACTION_UP && tab == 0 && s.hasCity()) {
+            float dx = e.getX() - x0, dy = e.getY() - y0;
+            if (Math.abs(dx) > dp(56) && Math.abs(dx) > 2 * Math.abs(dy)) { MotionEvent c = MotionEvent.obtain(e); c.setAction(MotionEvent.ACTION_CANCEL); super.dispatchTouchEvent(c); c.recycle(); go((dx < 0) != s.w.rtl ? 1 : -1); return true; }
+        }
+        return super.dispatchTouchEvent(e);
     }
     private boolean wide() { return getResources().getConfiguration().screenWidthDp >= 600; }
     private int sheetWidth() { return wide() ? dp(480) : -1; }
@@ -195,11 +229,11 @@ public final class MainActivity extends Activity {
             int which = i; boolean on = i == tab; LinearLayout t = column(); t.setGravity(Gravity.CENTER);
             ImageView v = icon(icon[i], 22); v.setImageTintList(ColorStateList.valueOf(on ? ACCENT : SOFT)); if (on) v.setBackgroundResource(R.drawable.round); t.addView(v, size(56, 30));
             TextView n = text(s.w.t(name[i]), 12, on ? ACCENT : SOFT, on); n.setMaxLines(1); n.setPadding(0, dp(3), 0, 0); n.setTextAlignment(View.TEXT_ALIGNMENT_CENTER); t.addView(n);
-            t.setOnClickListener(x -> { if (tab != which) { tab = which; draw(); } }); t.setSelected(on); t.setContentDescription(s.w.t(name[i])); bar.addView(t, new LinearLayout.LayoutParams(wide() ? dp(160) : 0, -1, wide() ? 0 : 1));
+            t.setOnClickListener(x -> { if (tab != which || day != 0) { tab = which; day = 0; draw(); } }); t.setSelected(on); t.setContentDescription(s.w.t(name[i])); bar.addView(t, new LinearLayout.LayoutParams(wide() ? dp(160) : 0, -1, wide() ? 0 : 1));
         }
         return bar;
     }
-    @Override public void onBackPressed() { if (tab != 0) { tab = 0; draw(); } else super.onBackPressed(); }
+    @Override public void onBackPressed() { if (day != 0) go(-day); else if (tab != 0) { tab = 0; draw(); } else super.onBackPressed(); }
     private void qibla(LinearLayout page) {
         LinearLayout box = column(); box.setGravity(Gravity.CENTER); page.addView(box, new LinearLayout.LayoutParams(-1, 0, 1));
         Compass c = new Compass(this, Double.parseDouble(s.p.getString("lat", "0")), Double.parseDouble(s.p.getString("lon", "0"))); c.setKeepScreenOn(true);
@@ -217,11 +251,11 @@ public final class MainActivity extends Activity {
         b.setOnClickListener(v -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://ko-fi.com/dazfasta")))); box.addView(b, new LinearLayout.LayoutParams(-2, dp(54)));
     }
     /** A press on a prayer: how long until it, for half a second, and softly back to its time. */
-    private void left(TextView v, int i) {
+    private void left(TextView v, long when, int i) {
         if (v.getTag() != null) return;
-        long t = System.currentTimeMillis() / 1000, at = now.six[i] > t ? now.six[i] : s.day(now.date.plusDays(1)).t[i], rest = at - t; int color = v.getCurrentTextColor(); String time = v.getText().toString();
+        long t = System.currentTimeMillis() / 1000, at = when > t ? when : s.day(now.date.plusDays(1)).t[i], rest = at - t; int color = v.getCurrentTextColor(); String time = v.getText().toString();
         v.setTag(time);
-        slide(v, String.format(Locale.ROOT, "%02d:%02d:%02d", rest / 3600, rest / 60 % 60, rest % 60), i == now.next && !now.tomorrow ? color : ACCENT, 0, () -> slide(v, time, color, 500, () -> v.setTag(null)));
+        slide(v, String.format(Locale.ROOT, "%02d:%02d:%02d", rest / 3600, rest / 60 % 60, rest % 60), color == Color.WHITE ? color : ACCENT, 0, () -> slide(v, time, color, 500, () -> v.setTag(null)));
     }
     private void slide(TextView v, String text, int color, int wait, Runnable then) {
         v.animate().setStartDelay(wait).setDuration(170).alpha(0).translationY(-dp(9)).withEndAction(() -> {
@@ -229,7 +263,7 @@ public final class MainActivity extends Activity {
             v.animate().setStartDelay(0).setDuration(220).alpha(1).translationY(0).withEndAction(then).start();
         }).start();
     }
-    private void paintBell() { bell.setAlpha(s.remind() && (s.start() || !s.before().isEmpty()) ? 1f : 0.45f); }
+    private void paintBell() { bell.setAlpha(!s.tells(System.currentTimeMillis() / 1000).isEmpty() ? 1f : 0.45f); }
 
     // ---------------------------------------------------------------- the bell
     private void bell() {
@@ -244,6 +278,12 @@ public final class MainActivity extends Activity {
             s.set("remind", on); val.animate().alpha(on ? 1 : 0.45f).setDuration(180); told();
             if (on && allowed(true)) example();
         });
+        LinearLayout five = row(); LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(-1, dp(40)); fp.setMargins(0, dp(6), 0, dp(6)); val.addView(five, fp);       // which prayers
+        for (int i : new int[]{0, 2, 3, 4, 5}) {
+            TextView t = text(s.w.t(Times.NAMES[i]), 14, TEXT, true); t.setGravity(Gravity.CENTER); t.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY); t.setMaxLines(1); t.setPadding(dp(4), 0, dp(4), 0); t.setAutoSizeTextTypeUniformWithConfiguration(9, 14, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+            chip(t, s.tells(i)); t.setOnClickListener(v -> { s.tells(i, !s.tells(i)); chip(t, s.tells(i)); told(); });
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, -1, 1); p.setMargins(dp(2), 0, dp(2), 0); five.addView(t, p);
+        }
         val.addView(check(s.w.t("When it begins"), s.start(), on -> { s.set("start", on); told(); }));
         TreeSet<Integer> all = s.before(); for (int m : new int[]{5, 10, 15, 30}) all.add(m);
         for (int m : all) val.addView(check(s.w.t("{0} minutes before", m), s.before().contains(m), on -> { TreeSet<Integer> x = s.before(); if (on) x.add(m); else x.remove(m); before(x); }));
@@ -256,6 +296,10 @@ public final class MainActivity extends Activity {
         LinearLayout.LayoutParams o = new LinearLayout.LayoutParams(-1, dp(52)); o.topMargin = dp(8); val.addView(own, o);
         d.setOnDismissListener(x -> remind = null);
         d.show();
+    }
+    private void chip(TextView t, boolean on) {
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable(); g.setCornerRadius(dp(12)); g.setColor(on ? ACCENT : getColor(R.color.field));
+        t.setBackground(new RippleDrawable(ColorStateList.valueOf(getColor(R.color.round)), g, null)); t.setTextColor(on ? getColor(R.color.on_accent) : SOFT); t.setSelected(on);
     }
     private void before(TreeSet<Integer> x) { StringBuilder b = new StringBuilder(); for (int m : x) b.append(b.length() > 0 ? " " : "").append(m); s.set("before", b.toString()); told(); }
     private void told() { Events.update(s); paintBell(); }
@@ -283,6 +327,7 @@ public final class MainActivity extends Activity {
         LinearLayout box = column(); Dialog d = sheet(box);
         String m = s.p.getString("method", "auto");
         box.addView(item(s.w.t("Method"), m.equals("auto") ? s.w.t("Automatic ({0})", s.landMethod().name) : s.method().name, v -> { d.dismiss(); methods(); }));
+        LocalDate today = LocalDate.now(s.tz()); box.addView(item(s.w.t("Hijri date"), s.hijri(today), v -> { d.dismiss(); hijri(today); }));
         box.addView(check(s.w.t("Later Asr (Hanafi)"), s.hanafi(), on -> { s.set("hanafi", on); changed(); }));
         box.addView(check(s.w.t("Show the clock"), s.watch(), on -> { s.set("watch", on); changed(); }));
         box.addView(check(s.w.t("12-hour clock"), s.h12(), on -> { s.set("h12", on); changed(); }));
@@ -294,6 +339,14 @@ public final class MainActivity extends Activity {
         TextView foot = text(s.w.t("Times are calculated. Your mosque may differ by some minutes.") + "\n" + s.w.t("City list: GeoNames (CC BY 4.0)") + "\nPrayer Times " + version, 12, SOFT, false);
         foot.setPadding(dp(4), dp(14), dp(4), 0); box.addView(foot);
         d.show();
+    }
+    private void hijri(LocalDate today) {                       // the month can begin a day earlier or later where you live
+        LinearLayout box = column(); Dialog d = sheet(box); int mine = s.hijriMove();
+        for (int i = -1; i <= 1; i++) {
+            int move = i; s.p.edit().putInt("hijri", i).apply(); TextView t = text(s.hijri(today), 17, i == mine ? ACCENT : TEXT, i == mine); t.setMinHeight(dp(48)); t.setGravity(Gravity.CENTER_VERTICAL | Gravity.START); t.setPadding(dp(8), 0, dp(8), 0);
+            press(t, v -> { s.p.edit().putInt("hijri", move).apply(); d.dismiss(); changed(); }); box.addView(t, new LinearLayout.LayoutParams(-1, -2));
+        }
+        s.p.edit().putInt("hijri", mine).apply(); d.show();
     }
     private void methods() {
         List<String[]> l = new ArrayList<>(); l.add(new String[]{"auto", s.w.t("Automatic ({0})", s.landMethod().name)});
