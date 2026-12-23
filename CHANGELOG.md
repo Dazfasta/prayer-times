@@ -1,5 +1,10 @@
 # Changelog
 
+## Android, first version – 2026-12-23
+
+- The app, two home screen widgets with a countdown, and the same notification choices as on the computer. Made for folding phones too
+- No internet and no location. Nothing runs between the prayers. A clock as large as the countdown can be turned on in the menu
+
 ## 0.2.6 – 2026-12-23
 
 - **One notification instead of an alarm and a notification.** With the bell you choose when it comes: when the prayer begins, 5, 10, 15 or 30

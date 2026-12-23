@@ -9,6 +9,7 @@
 | | |
 |---|---|
 | **Windows 10 / 11** | [PrayerTimes.exe](https://github.com/Dazfasta/prayer-times/releases/latest/download/PrayerTimes.exe) – one file, nothing to install |
+| **Android 8 or newer** | [PrayerTimes.apk](https://github.com/Dazfasta/prayer-times/releases/latest/download/PrayerTimes.apk) – open it on the phone and allow the browser to install it |
 | **macOS 13 or newer** (Apple silicon and Intel) | [PrayerTimes.dmg](https://github.com/Dazfasta/prayer-times/releases/latest/download/PrayerTimes.dmg) – open it and drag the app to Applications |
 | **Ubuntu 24.04+, Debian 13+, Mint 22+** | the `.deb` on the [release page](https://github.com/Dazfasta/prayer-times/releases/latest) |
 | **Fedora, openSUSE** | the `.rpm` on the [release page](https://github.com/Dazfasta/prayer-times/releases/latest) |
@@ -31,6 +32,7 @@ The app is not signed, so the first time:
 <p align="center"><img src="docs/languages.png" alt="The app in Arabic, Turkish, Russian and French"></p>
 
 <p align="center"><img src="docs/windows.png" width="46%" alt="On the Windows desktop"> <img src="docs/mac.png" width="46%" alt="On Mac"></p>
+<p align="center"><img src="docs/android.png" alt="On Android: the app, the home screen widget, the notifications, and an unfolded phone"></p>
 
 ## About the times
 
