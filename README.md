@@ -1,6 +1,6 @@
 <p align="center"><img src="mac/icon.iconset/icon_128x128.png" width="96" alt=""></p>
 <h1 align="center">Prayer Times</h1>
-<p align="center">Prayer times for over 32,000 cities all over the world, with a countdown to the next prayer.<br>Free and open source, for Linux, Windows and Mac. Works without internet.</p>
+<p align="center">Prayer times for over 32,000 cities all over the world, with a countdown to the next prayer.<br>Free and open source, for Windows, Mac, Linux and Android. Works without internet.</p>
 
 <p align="center"><img src="docs/linux.png" alt="Choose a country, choose a city, and see the times"></p>
 
