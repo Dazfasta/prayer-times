@@ -1,6 +1,6 @@
 # Changelog
 
-## Android, next version
+## Android 0.2.8 – 2026-12-24
 
 - **Choose which prayers** you want a notification for
 - **The Hijri date**, which can be moved a day if the month began earlier or later where you live
