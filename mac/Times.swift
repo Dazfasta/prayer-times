@@ -95,7 +95,12 @@ func times(_ day: DateComponents, _ lat0: Double, _ lon: Double, _ tz: TimeZone,
         if isha - set > night * me.isha / 60 { isha = set + night * me.isha / 60 }
     }
     let six = [fajr, rise, noon, asr, maghrib, isha]
-    return DayTimes(day: day, t: zip(six, me.add).map { (($0 + $1 * 60) / 60 + 0.5).rounded(.down) * 60 }, near: near)
+    var out = [Double]()
+    for i in 0..<6 {
+        let minutes: Double = six[i] / 60 + me.add[i] + 0.5
+        out.append(minutes.rounded(.down) * 60)
+    }
+    return DayTimes(day: day, t: out, near: near)
 }
 
 struct City: Codable { var name: String; var lat, lon: Double; var tz: String; var method: String; var hanafi: Bool }
