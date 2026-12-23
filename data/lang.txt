@@ -64,6 +64,7 @@ Notification
 Notify before the prayer
 {0} minutes before
 Your own time
+When it begins
 @ar|العربية|rtl|ص|م|{0}، {1} {2}|الاثنين,الثلاثاء,الأربعاء,الخميس,الجمعة,السبت,الأحد|يناير,فبراير,مارس,أبريل,مايو,يونيو,يوليو,أغسطس,سبتمبر,أكتوبر,نوفمبر,ديسمبر
 مواقيت الصلاة
 الفجر
@@ -130,6 +131,7 @@ Your own time
 إشعار قبل الصلاة
 قبل {0} دقيقة
 وقت من اختيارك
+عند دخول الوقت
 @bn|বাংলা|ltr|AM|PM|{0}, {1} {2}|সোমবার,মঙ্গলবার,বুধবার,বৃহস্পতিবার,শুক্রবার,শনিবার,রবিবার|জানুয়ারি,ফেব্রুয়ারি,মার্চ,এপ্রিল,মে,জুন,জুলাই,আগস্ট,সেপ্টেম্বর,অক্টোবর,নভেম্বর,ডিসেম্বর
 নামাজের সময়
 ফজর
@@ -196,6 +198,7 @@ Your own time
 নামাজের আগে জানান
 {0} মিনিট আগে
 নিজের সময়
+সময় শুরু হলে
 @bs|Bosanski|ltr|a. m.|p. m.|{0}, {1}. {2}|ponedjeljak,utorak,srijeda,četvrtak,petak,subota,nedjelja|januar,februar,mart,april,maj,juni,juli,august,septembar,oktobar,novembar,decembar
 Vrijeme namaza
 Zora
@@ -262,6 +265,7 @@ Obavještenje
 Obavijesti prije namaza
 {0} minuta prije
 Vlastito vrijeme
+Kad nastupi
 @de|Deutsch|ltr|AM|PM|{0}, {1}. {2}|Montag,Dienstag,Mittwoch,Donnerstag,Freitag,Samstag,Sonntag|Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember
 Gebetszeiten
 Fadschr
@@ -328,6 +332,7 @@ Mitteilung
 Mitteilung vor dem Gebet
 {0} Minuten vorher
 Eigene Zeit
+Wenn es beginnt
 @es|Español|ltr|a. m.|p. m.|{0}, {1} de {2}|lunes,martes,miércoles,jueves,viernes,sábado,domingo|enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre
 Horarios de oración
 Fayr
@@ -394,6 +399,7 @@ Notificación
 Avisar antes de la oración
 {0} minutos antes
 Tiempo propio
+Cuando empieza
 @fa|فارسی|rtl|ق.ظ.|ب.ظ.|{0} {1} {2}|دوشنبه,سه‌شنبه,چهارشنبه,پنجشنبه,جمعه,شنبه,یکشنبه|ژانویه,فوریه,مارس,آوریل,مه,ژوئن,ژوئیه,اوت,سپتامبر,اکتبر,نوامبر,دسامبر
 اوقات نماز
 صبح
@@ -460,6 +466,7 @@ Tiempo propio
 اعلان پیش از نماز
 {0} دقیقه پیش
 زمان دلخواه
+هنگام فرا رسیدن
 @fr|Français|ltr|AM|PM|{0} {1} {2}|lundi,mardi,mercredi,jeudi,vendredi,samedi,dimanche|janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre
 Heures de prière
 Fajr
@@ -526,6 +533,7 @@ Notification
 Prévenir avant la prière
 {0} minutes avant
 Autre durée
+Quand elle commence
 @hi|हिन्दी|ltr|am|pm|{0}, {1} {2}|सोमवार,मंगलवार,बुधवार,गुरुवार,शुक्रवार,शनिवार,रविवार|जनवरी,फ़रवरी,मार्च,अप्रैल,मई,जून,जुलाई,अगस्त,सितंबर,अक्टूबर,नवंबर,दिसंबर
 नमाज़ का समय
 फ़ज्र
@@ -592,6 +600,7 @@ Autre durée
 नमाज़ से पहले सूचना
 {0} मिनट पहले
 अपना समय
+समय शुरू होने पर
 @id|Bahasa Indonesia|ltr|AM|PM|{0}, {1} {2}|Senin,Selasa,Rabu,Kamis,Jumat,Sabtu,Minggu|Januari,Februari,Maret,April,Mei,Juni,Juli,Agustus,September,Oktober,November,Desember
 Waktu Salat
 Subuh
@@ -658,6 +667,7 @@ Notifikasi
 Beri tahu sebelum salat
 {0} menit sebelumnya
 Waktu sendiri
+Saat masuk waktu
 @it|Italiano|ltr|AM|PM|{0} {1} {2}|lunedì,martedì,mercoledì,giovedì,venerdì,sabato,domenica|gennaio,febbraio,marzo,aprile,maggio,giugno,luglio,agosto,settembre,ottobre,novembre,dicembre
 Orari di preghiera
 Fajr
@@ -724,6 +734,7 @@ Notifica
 Avvisa prima della preghiera
 {0} minuti prima
 Tempo a scelta
+Quando inizia
 @ms|Bahasa Melayu|ltr|PG|PTG|{0}, {1} {2}|Isnin,Selasa,Rabu,Khamis,Jumaat,Sabtu,Ahad|Januari,Februari,Mac,April,Mei,Jun,Julai,Ogos,September,Oktober,November,Disember
 Waktu Solat
 Subuh
@@ -790,6 +801,7 @@ Pemberitahuan
 Beritahu sebelum solat
 {0} minit sebelumnya
 Masa sendiri
+Apabila masuk waktu
 @nl|Nederlands|ltr|a.m.|p.m.|{0} {1} {2}|maandag,dinsdag,woensdag,donderdag,vrijdag,zaterdag,zondag|januari,februari,maart,april,mei,juni,juli,augustus,september,oktober,november,december
 Gebedstijden
 Fajr
@@ -856,6 +868,7 @@ Melding
 Melding vóór het gebed
 {0} minuten ervoor
 Eigen tijd
+Als het begint
 @pl|Polski|ltr|AM|PM|{0}, {1} {2}|poniedziałek,wtorek,środa,czwartek,piątek,sobota,niedziela|stycznia,lutego,marca,kwietnia,maja,czerwca,lipca,sierpnia,września,października,listopada,grudnia
 Godziny modlitw
 Fadżr
@@ -922,6 +935,7 @@ Powiadomienie
 Powiadom przed modlitwą
 {0} min wcześniej
 Własny czas
+Gdy się zacznie
 @pt|Português|ltr|AM|PM|{0}, {1} de {2}|segunda-feira,terça-feira,quarta-feira,quinta-feira,sexta-feira,sábado,domingo|janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro
 Horários de oração
 Fajr
@@ -988,6 +1002,7 @@ Notificação
 Avisar antes da oração
 {0} minutos antes
 Tempo próprio
+Quando começa
 @ru|Русский|ltr|AM|PM|{0}, {1} {2}|понедельник,вторник,среда,четверг,пятница,суббота,воскресенье|января,февраля,марта,апреля,мая,июня,июля,августа,сентября,октября,ноября,декабря
 Время намаза
 Фаджр
@@ -1054,6 +1069,7 @@ Tempo próprio
 Уведомить до молитвы
 За {0} мин
 Своё время
+Когда наступит
 @so|Soomaali|ltr|GH|GD|{0}, {2} {1}|Isniin,Talaado,Arbaco,Khamiis,Jimco,Sabti,Axad|Janaayo,Febraayo,Maarso,Abriil,Maayo,Juun,Luulyo,Agosto,Sebtembar,Oktoobar,Noofeembar,Diseembar
 Waqtiyada Salaadda
 Fajar
@@ -1120,6 +1136,7 @@ Ogeysiis
 Ogeysii salaadda ka hor
 {0} daqiiqo ka hor
 Waqti kuu gaar ah
+Marka uu galo
 @sq|Shqip|ltr|p.d.|m.d.|{0}, {1} {2}|e hënë,e martë,e mërkurë,e enjte,e premte,e shtunë,e diel|janar,shkurt,mars,prill,maj,qershor,korrik,gusht,shtator,tetor,nëntor,dhjetor
 Kohët e namazit
 Sabahu
@@ -1186,6 +1203,7 @@ Njoftim
 Njofto para namazit
 {0} minuta para
 Koha jote
+Kur hyn
 @sv|Svenska|ltr|fm|em|{0} {1} {2}|måndag,tisdag,onsdag,torsdag,fredag,lördag,söndag|januari,februari,mars,april,maj,juni,juli,augusti,september,oktober,november,december
 Bönetider
 Fajr
@@ -1252,6 +1270,7 @@ Notis
 Notis före bönen
 {0} minuter innan
 Egen tid
+Går in
 @tr|Türkçe|ltr|ÖÖ|ÖS|{1} {2} {0}|Pazartesi,Salı,Çarşamba,Perşembe,Cuma,Cumartesi,Pazar|Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık
 Namaz Vakitleri
 İmsak
@@ -1318,6 +1337,7 @@ Bildirim
 Namazdan önce bildir
 {0} dakika önce
 Kendi süren
+Vakit girince
 @ur|اردو|rtl|AM|PM|{0}، {1} {2}|پیر,منگل,بدھ,جمعرات,جمعہ,ہفتہ,اتوار|جنوری,فروری,مارچ,اپریل,مئی,جون,جولائی,اگست,ستمبر,اکتوبر,نومبر,دسمبر
 نماز کے اوقات
 فجر
@@ -1384,6 +1404,7 @@ Kendi süren
 نماز سے پہلے اطلاع
 {0} منٹ پہلے
 اپنا وقت
+وقت شروع ہونے پر
 @zh|中文|ltr|上午|下午|{2}月{1}日{0}|星期一,星期二,星期三,星期四,星期五,星期六,星期日|1,2,3,4,5,6,7,8,9,10,11,12
 礼拜时间
 晨礼
@@ -1450,3 +1471,4 @@ Kendi süren
 礼拜前通知
 提前 {0} 分钟
 自定时间
+到时

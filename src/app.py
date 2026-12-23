@@ -81,8 +81,7 @@ class Window(Adw.ApplicationWindow):
         bar.pack_start(self.fold)
         pop = Gtk.Popover()
         pop.connect("map", self.fill_bell)
-        pop.connect("closed", lambda _p: self.playing and self.hear_alarm(None))
-        self.bell = Gtk.MenuButton(popover=pop, tooltip_text=_("Alarm"))
+        self.bell = Gtk.MenuButton(popover=pop, tooltip_text=_("Notification"))
         self.show_bell()
         bar.pack_end(self.bell)
         view.add_top_bar(bar)
@@ -378,36 +377,32 @@ class Window(Adw.ApplicationWindow):
         dlg.present(self)
         self.dlg = dlg
 
-    # ---------- the bell: the alarm and the reminders, the same on every system ----------
-    playing = None
-
+    # ---------- the bell: one notification, when a prayer begins and as many minutes before as you like ----------
     def show_bell(self):
         c = self.c
-        name = "alarm-symbolic" if c["sound"] else "preferences-system-notifications-symbolic" if c["remind"] or c["before"] else "notifications-disabled-symbolic"
-        if not Gtk.IconTheme.get_for_display(self.get_display()).has_icon(name):
-            name = "alarm-symbolic"
+        name = "preferences-system-notifications-symbolic" if core.wanted({**c, "city": True}) else "notifications-disabled-symbolic"
         self.bell.set_icon_name(name)
 
     def fill_bell(self, pop):
         _, c = self.w, self.c
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, margin_start=6, margin_end=6, margin_top=6, margin_bottom=6)
-        for key, name, press in (("sound", _("Alarm"), self.hear_alarm), ("remind", _("Notification"), self.hear_note)):
-            row = Gtk.Box(spacing=10)
-            b = Gtk.Button(icon_name="media-playback-start-symbolic", tooltip_text=_("Listen"), valign=Gtk.Align.CENTER, css_classes=["circular", "listen"])
-            b.connect("clicked", press)
-            row.append(b)
-            row.append(Gtk.Label(label=name, xalign=0, hexpand=True))
-            sw = Gtk.Switch(active=c[key], valign=Gtk.Align.CENTER)
-            sw.connect("notify::active", lambda s, _p, k=key: self.put_bell(k, s.get_active()))
-            row.append(sw)
-            box.append(row)
-        head = Gtk.Box(spacing=8, margin_top=4)
-        head.append(Gtk.Label(label=_("Notify before the prayer"), css_classes=["dim-label", "caption"]))
-        head.append(Gtk.Separator(hexpand=True, valign=Gtk.Align.CENTER))
-        box.append(head)
+        row = Gtk.Box(spacing=10)
+        b = Gtk.Button(icon_name="media-playback-start-symbolic", tooltip_text=_("Listen"), valign=Gtk.Align.CENTER, css_classes=["circular", "listen"])
+        b.connect("clicked", self.hear_note)
+        sw = Gtk.Switch(active=c["remind"], valign=Gtk.Align.CENTER)
+        sw.connect("notify::active", lambda s, _p: self.put_bell("remind", s.get_active()))
+        for x in (b, Gtk.Label(label=_("Notification"), xalign=0, hexpand=True), sw):
+            row.append(x)
+        box.append(row)
+        box.append(Gtk.Separator())
+        k = Gtk.CheckButton(label=_("When it begins"), active=c["start"])
+        k.connect("toggled", lambda k: self.put_bell("start", k.get_active()))
+        sw.bind_property("active", k, "sensitive", 2)
+        box.append(k)
         for m in sorted({5, 10, 15, 30, *c["before"]}):
             k = Gtk.CheckButton(label=_("{0} minutes before", m), active=m in c["before"])
             k.connect("toggled", lambda k, m=m: self.put_bell("before", core.minutes(" ".join(map(str, [x for x in self.c["before"] if x != m] + ([m] if k.get_active() else []))))))
+            sw.bind_property("active", k, "sensitive", 2)
             box.append(k)
         e = Gtk.Entry(placeholder_text=_("Your own time") + "…", input_purpose=Gtk.InputPurpose.DIGITS)
 
@@ -422,23 +417,6 @@ class Window(Adw.ApplicationWindow):
         self.put(key, value)
         self.show_bell()
         self.helper()
-
-    def hear_alarm(self, b):
-        """Plays the alarm. Press again, or close the panel, and it stops."""
-        if self.playing:
-            self.playing.force_exit()
-            return
-        p = self.playing = remind.alarm()
-        if p:
-            b.set_icon_name("media-playback-stop-symbolic")
-            b.add_css_class("on")
-
-            def done(p, res):
-                p.wait_finish(res)
-                self.playing = None
-                b.set_icon_name("media-playback-start-symbolic")
-                b.remove_css_class("on")
-            p.wait_async(None, done)
 
     def hear_note(self, b):
         m = (self.c["before"] or [10])[0]

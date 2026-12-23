@@ -10,14 +10,18 @@ CONF_DIR = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser(
 CONF = os.path.join(CONF_DIR, "settings.json")
 AUTOSTART = os.path.join(os.path.dirname(CONF_DIR), "autostart", APP_ID + ".Reminder.desktop")
 
-DEFAULTS = {"city": None, "method": "auto", "hanafi": None, "h12": False, "remind": False, "sound": False, "before": [], "lang": "auto", "small": False, "told": ""}
+DEFAULTS = {"city": None, "method": "auto", "hanafi": None, "h12": False, "remind": False, "start": True, "before": [], "lang": "auto", "small": False, "told": ""}
 
 
 def load():
     c = dict(DEFAULTS)
     try:
         with open(CONF, encoding="utf-8") as f:
-            c.update({k: v for k, v in json.load(f).items() if k in DEFAULTS})
+            old = json.load(f)
+            c.update({k: v for k, v in old.items() if k in DEFAULTS})
+        if "start" not in old:                  # from when the alarm and the notification were two choices
+            c["start"] = bool(c["remind"] or old.get("sound") or not c["before"])
+            c["remind"] = bool(c["remind"] or old.get("sound") or c["before"])
         if c["city"] is not None:
             float(c["city"]["lat"]), float(c["city"]["lon"]), c["city"]["name"], c["city"]["tz"]
         if c["method"] != "auto" and c["method"] not in times.METHODS:
@@ -190,7 +194,7 @@ def minutes(text):
 
 def wanted(c):
     """Is there anything to tell when a prayer begins, or before it?"""
-    return bool(c["city"] and (c["remind"] or c["sound"] or c["before"]))
+    return bool(c["city"] and c["remind"] and (c["start"] or c["before"]))
 
 
 class Now:

@@ -330,8 +330,8 @@ class Widget : Window
         tb.Click += delegate { ValjStad(); };
         DockPanel.SetDock(stang, Dock.Right);
         DockPanel.SetDock(fall, Dock.Right);
-        var bild = new Grid(); bild.Children.Add(vackare); bild.Children.Add(klocka);
-        klockKnapp = Knapp(bild, null);
+        Flytta();
+        klockKnapp = Knapp(klocka, null);
         klockKnapp.Click += delegate { KlockRuta(); };
         VisaKlocka();
         DockPanel.SetDock(klockKnapp, Dock.Right);
@@ -503,59 +503,56 @@ class Widget : Window
     }
 
     // opened once the first menu has closed
-    // ---- the bell: the alarm and the reminders ----
+    // ---- the bell: one notification, when a prayer begins and as many minutes before as you like ----
     readonly TextBlock klocka = Ikon("\uEA8F");
-    readonly System.Windows.Shapes.Path vackare = new System.Windows.Shapes.Path
-    {
-        Data = Geometry.Parse("M8,3.4 A5.1,5.1 0 1 1 7.99,3.4 M8,5.9 L8,8.7 L10,9.8 M1.7,4.4 L4.3,2 M14.3,4.4 L11.7,2 M4.3,12.6 L3.1,14 M11.7,12.6 L12.9,14"),
-        Stroke = Vit(0.8), StrokeThickness = 1.35, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round, StrokeLineJoin = PenLineJoin.Round, Width = 16, Height = 16
-    };
     Button klockKnapp;
     static bool Pa(string val) { return Store.Get(val) == "1"; }       // off until you turn it on
-    void VisaKlocka()                                       // an alarm clock, a bell, or a faint bell
+    static void Flytta()                                    // from when the alarm and the notification were two choices
     {
-        vackare.Visibility = Pa("sound") ? Visibility.Visible : Visibility.Collapsed;
-        klocka.Visibility = Pa("sound") ? Visibility.Collapsed : Visibility.Visible;
-        klocka.Opacity = Pa("remind") || innan.Length > 0 ? 1 : 0.45;
+        if (Store.Get("start") != "") return;
+        bool bor = Pa("remind") || Pa("sound"), innan = Store.Get("before") != "";
+        Store.Set("start", bor || !innan ? "1" : "0");
+        if (bor || innan) Store.Set("remind", "1");
     }
+    void VisaKlocka() { klocka.Opacity = Pa("remind") && (Pa("start") || innan.Length > 0) ? 1 : 0.45; }        // faint when nothing will be told
     static Brush Farg(byte r, byte g, byte b) { return new SolidColorBrush(Color.FromRgb(r, g, b)); }
 
     void KlockRuta()
     {
         var allt = new StackPanel { MinWidth = 210 };
-        allt.Children.Add(Reglage("Alarm", "sound", delegate(bool pa) { if (pa) Alarm(); else if (alarm != null) alarm.Stop(); }, 4500));
-        allt.Children.Add(Reglage("Notification", "remind", delegate(bool pa) { if (pa) Prov(); }, 1200));
-        var om = new DockPanel { Margin = new Thickness(4, 8, 4, 4) };
-        var rubrik = Text(13, Vit(0.5), false); rubrik.Text = L.T("Notify before the prayer"); rubrik.Margin = new Thickness(0, 0, 8, 0);
-        om.Children.Add(rubrik); om.Children.Add(new Border { Height = 1, Background = Vit(0.14), VerticalAlignment = VerticalAlignment.Center });
-        allt.Children.Add(om);
+        var val = new StackPanel { Opacity = Pa("remind") ? 1 : 0.45 };
+        allt.Children.Add(Reglage("Notification", "remind", delegate(bool pa) { if (pa) Prov(); }, 1200, delegate { Tona(val, OpacityProperty, Pa("remind") ? 1 : 0.45); }));
+        allt.Children.Add(new Border { Height = 1, Background = Vit(0.14), Margin = new Thickness(4, 7, 4, 6) });
+        val.Children.Add(Val2(L.T("When it begins"), delegate { return Pa("start"); }, delegate { Store.Set("start", Pa("start") ? "0" : "1"); VisaKlocka(); }));
         foreach (int m in new[] { 5, 10, 15, 30 }.Union(innan).OrderBy(x => x))
         {
             int min = m;
-            var bock = Ikon("\uE73E"); bock.Width = 24; bock.VerticalAlignment = VerticalAlignment.Center; bock.Foreground = Brushes.White; bock.Opacity = innan.Contains(min) ? 1 : 0;
-            var t = Text(14, Brushes.White, false); t.Text = string.Format(L.T("{0} minutes before"), min);
-            var rad = new DockPanel(); rad.Children.Add(bock); rad.Children.Add(t);
-            var k = Knapp(rad, null); k.Margin = new Thickness(-4, 1, -4, 1);
-            k.Click += delegate
-            {
-                SattInnan(innan.Contains(min) ? innan.Where(x => x != min) : innan.Concat(new[] { min }));
-                Tona(bock, OpacityProperty, innan.Contains(min) ? 1 : 0);
-            };
-            allt.Children.Add(k);
+            val.Children.Add(Val2(string.Format(L.T("{0} minutes before"), min), delegate { return innan.Contains(min); },
+                delegate { SattInnan(innan.Contains(min) ? innan.Where(x => x != min) : innan.Concat(new[] { min })); }));
         }
+        allt.Children.Add(val);
         var egen = Text(14, Vit(0.6), false); egen.Text = L.T("Your own time") + "…";
         var ram = Knapp(new Border { Child = egen, Background = Vit(0.1), CornerRadius = new CornerRadius(7), Padding = new Thickness(10, 6, 10, 7) }, null);
         ram.Margin = new Thickness(-8, 4, -8, -4); ram.Click += delegate { meny.IsOpen = false; InnanRuta(); };
         allt.Children.Add(ram);
         VisaRuta(klockKnapp, allt, PlacementMode.Bottom, 14);
-        meny.Closed += delegate { if (alarm != null) alarm.Stop(); };
+    }
+    // one line with a check mark; the panel stays open
+    static UIElement Val2(string namn, Func<bool> pa, Action byt)
+    {
+        var bock = Ikon("\uE73E"); bock.Width = 24; bock.VerticalAlignment = VerticalAlignment.Center; bock.Foreground = Brushes.White; bock.Opacity = pa() ? 1 : 0;
+        var t = Text(14, Brushes.White, false); t.Text = namn;
+        var rad = new DockPanel(); rad.Children.Add(bock); rad.Children.Add(t);
+        var k = Knapp(rad, null); k.Margin = new Thickness(-4, 1, -4, 1);
+        k.Click += delegate { byt(); Tona(bock, OpacityProperty, pa() ? 1 : 0); };
+        return k;
     }
     void SattInnan(IEnumerable<int> val) { innan = Minuter(string.Join(",", val)); Store.Set("before", string.Join(",", innan)); VisaKlocka(); }
-    void Prov() { Notice.Show(this, string.Format(L.T("{0} in {1} min"), names[3].Text, innan.Length > 0 ? innan[0] : 10), stad, true); }
+    void Prov() { Notice.Show(this, string.Format(L.T("{0} in {1} min"), names[3].Text, innan.Length > 0 ? innan[0] : 10), stad); }
     static void Tona(UIElement e, DependencyProperty vad, double till) { e.BeginAnimation(vad, new DoubleAnimation(till, TimeSpan.FromMilliseconds(150))); }
 
     // one row: a round button that lets you hear it, the name, and a switch
-    UIElement Reglage(string namn, string val, Action<bool> spela, int ms)
+    UIElement Reglage(string namn, string val, Action<bool> spela, int ms, Action bytt)
     {
         var tecken = Ikon("\uF5B0"); tecken.FontSize = 11; tecken.HorizontalAlignment = HorizontalAlignment.Center; tecken.VerticalAlignment = VerticalAlignment.Center;
         var rund = new Border { Width = 26, Height = 26, CornerRadius = new CornerRadius(13), Background = Vit(0.1), Child = tecken, ToolTip = L.T("Listen"), Margin = new Thickness(0, 0, 10, 0) };
@@ -579,7 +576,7 @@ class Widget : Window
         var byt = new DockPanel { Background = Brushes.Transparent }; DockPanel.SetDock(spar, Dock.Right); byt.Children.Add(spar); byt.Children.Add(text);
         byt.MouseLeftButtonUp += delegate
         {
-            Store.Set(val, Pa(val) ? "0" : "1"); VisaKlocka();
+            Store.Set(val, Pa(val) ? "0" : "1"); VisaKlocka(); bytt();
             Tona(bla, OpacityProperty, Pa(val) ? 1 : 0);
             flytt.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(Pa(val) ? 18 : 0, TimeSpan.FromMilliseconds(150)) { EasingFunction = new QuadraticEase() });
         };
@@ -683,7 +680,7 @@ class Widget : Window
         for (int n = 0; n < 6; n++) names[n].Text = L.T(Times.Names[n]);
         box.FlowDirection = L.Way;
         StadPaSprak();
-        stangKnapp.ToolTip = L.T("Close"); fallKnapp.ToolTip = L.T(compact ? "Show more" : "Show less"); stadKnapp.ToolTip = L.T("Choose a city"); klockKnapp.ToolTip = L.T("Alarm");
+        stangKnapp.ToolTip = L.T("Close"); fallKnapp.ToolTip = L.T(compact ? "Show more" : "Show less"); stadKnapp.ToolTip = L.T("Choose a city"); klockKnapp.ToolTip = L.T("Notification");
         note.Text = L.T("The sun does not rise or set there today, so the times follow the nearest place where it does.");
         box.ToolTip = null;
         UppdateraTitel();
@@ -811,9 +808,9 @@ class Widget : Window
         {
             if (n == 1) continue;                           // sunrise is not a prayer
             long t = n == 6 ? efter.T[0] : dag.T[n];
-            foreach (int m in innan)
+            foreach (int m in Pa("remind") ? innan : new int[0])
                 if (sagt < t - m * 60 && t - m * 60 <= nu && nu - t + m * 60 < 90)
-                    Notice.Show(this, string.Format(L.T("{0} in {1} min"), names[n % 6].Text, m), stad + ", " + Klocka(t), true);
+                    Notice.Show(this, string.Format(L.T("{0} in {1} min"), names[n % 6].Text, m), stad + ", " + Klocka(t));
         }
         sagt = nu;
     }
@@ -837,23 +834,11 @@ class Widget : Window
         f.Show();
     }
 
-    static System.Media.SoundPlayer alarm;
-    static void Alarm()
-    {
-        try
-        {
-            if (alarm == null) alarm = new System.Media.SoundPlayer(Assembly.GetExecutingAssembly().GetManifestResourceStream("alarm.wav"));
-            alarm.Play();
-        }
-        catch (Exception) { }                               // no sound card
-    }
-
     void Annonsera(int n)
     {
         aktuell = n;
         nowLabel.Text = string.Format(L.T("It is time for {0}"), names[n].Text);
-        if (Pa("remind")) Notice.Show(this, nowLabel.Text, stad);
-        if (Pa("sound")) Alarm();
+        if (Pa("remind") && Pa("start")) Notice.Show(this, nowLabel.Text, stad);
         nowLabel.Visibility = Visibility.Visible;
         box.BorderBrush = new SolidColorBrush(Color.FromArgb(230, 126, 226, 176));
         var puls = new DoubleAnimation(1, 0.35, TimeSpan.FromMilliseconds(700))
@@ -1019,7 +1004,7 @@ class Widget : Window
 }
 
 // Country first, then city. An ordinary window, so that it can take the keyboard for the search box.
-/// <summary>A normal Windows notification. Silent when a prayer begins: the alarm is a choice of its own.</summary>
+/// <summary>A normal Windows notification.</summary>
 static class Notice
 {
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
@@ -1037,11 +1022,11 @@ static class Notice
     [DllImport("shell32.dll", CharSet = CharSet.Unicode)] static extern IntPtr ExtractIconW(IntPtr inst, string file, int n);
     static DispatcherTimer gone; static IntPtr icon;
 
-    public static void Show(Window w, string title, string text, bool sound = false)
+    public static void Show(Window w, string title, string text)
     {
         if (icon == IntPtr.Zero) icon = ExtractIconW(IntPtr.Zero, System.Reflection.Assembly.GetExecutingAssembly().Location, 0);
         var d = new Data { Wnd = new System.Windows.Interop.WindowInteropHelper(w).Handle, Id = 1, Flags = 2 | 4 | 16, Icon = icon, BalloonIcon = icon,
-                           Tip = "Prayer Times", Title = title, Text = text == "" ? " " : text, InfoFlags = 4u | 32 | (sound ? 0u : 16) };      // our icon, large
+                           Tip = "Prayer Times", Title = title, Text = text == "" ? " " : text, InfoFlags = 4 | 32 };      // our icon, large
         d.Size = Marshal.SizeOf(d);
         if (gone != null) { gone.Stop(); Shell_NotifyIconW(2, ref d); }
         Shell_NotifyIconW(0, ref d);

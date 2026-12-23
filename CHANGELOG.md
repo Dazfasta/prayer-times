@@ -1,5 +1,10 @@
 # Changelog
 
+## Next version
+
+- **One notification instead of an alarm and a notification.** With the bell you choose when it comes: when the prayer begins, 5, 10, 15 or 30
+  minutes before, or your own time. The alarm is gone
+
 ## 0.2.5 – 2026-12-23
 
 - Windows: the menus no longer watch the mouse to know when to close. Windows tells them instead

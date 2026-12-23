@@ -11,7 +11,7 @@ trap 'rm -rf "$TMP"' EXIT
 R="$TMP/root"
 mkdir -p "$R/usr/share/prayer-times/data" "$R/usr/bin" "$R/usr/share/applications" "$R/usr/share/icons/hicolor/256x256/apps" "$R/usr/share/metainfo"
 cp -r "$HERE/src" "$R/usr/share/prayer-times/"
-cp -r "$HERE/data/cities.txt" "$HERE/data/lang.txt" "$HERE/data/alarm.wav" "$HERE/data/names" "$R/usr/share/prayer-times/data/"
+cp -r "$HERE/data/cities.txt" "$HERE/data/lang.txt" "$HERE/data/names" "$R/usr/share/prayer-times/data/"
 find "$R" -name __pycache__ -prune -exec rm -rf {} +
 printf '#!/bin/sh\nexec python3 -I /usr/share/prayer-times/src/app.py "$@"\n' > "$R/usr/bin/prayer-times"
 cp "$HERE/data/$APP.desktop" "$R/usr/share/applications/"

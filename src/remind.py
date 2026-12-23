@@ -1,24 +1,13 @@
 #!/usr/bin/env python3
 """The reminder: sleeps until the next prayer, shows a notification, sleeps again. No window and no GTK."""
-import os, shutil, sys, time
+import os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import core, times
 from gi.repository import Gio, GLib
 
 
-def alarm():
-    f = os.path.join(os.path.dirname(core.SRC), "data", "alarm.wav")
-    for cmd in (["pw-play", f], ["paplay", f], ["aplay", "-q", f]):
-        if shutil.which(cmd[0]):
-            try:
-                return Gio.Subprocess.new(cmd, Gio.SubprocessFlags.STDOUT_SILENCE | Gio.SubprocessFlags.STDERR_SILENCE)
-            except GLib.Error:
-                pass
-
-
-def show(bus, title, body, w, silent=False):
-    hints = {"desktop-entry": GLib.Variant("s", core.APP_ID)}
-    hints.update({"suppress-sound": GLib.Variant("b", True)} if silent else {"sound-name": GLib.Variant("s", "message-new-instant")})
+def show(bus, title, body, w):
+    hints = {"desktop-entry": GLib.Variant("s", core.APP_ID), "sound-name": GLib.Variant("s", "message-new-instant")}
     bus.call("org.freedesktop.Notifications", "/org/freedesktop/Notifications", "org.freedesktop.Notifications", "Notify",
              GLib.Variant("(susssasa{sv}i)", (w("Prayer Times"), 0, core.APP_ID, title, body, [], hints, -1)),
              None, Gio.DBusCallFlags.NONE, -1, None, None)
@@ -102,10 +91,8 @@ class Reminder(Gio.Application):
     def tell(self, c, n, i, t):
         w = core.words(c)
         body = f"{c['city']['name']}, {n.clock(t, c)}"
-        if c["remind"]:
-            show(self.bus, w("It is time for {0}", w(times.NAMES[i])), body, w, silent=True)       # the alarm is a choice of its own
-        if c["sound"]:
-            alarm()
+        if c["start"]:
+            show(self.bus, w("It is time for {0}", w(times.NAMES[i])), body, w)
 
 
 if __name__ == "__main__":
