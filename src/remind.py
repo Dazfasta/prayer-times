@@ -56,7 +56,7 @@ class Reminder(Gio.Application):
             GLib.source_remove(self.timer)
             self.timer = None
         c, now = core.load(), time.time()
-        if not c["remind"] or not c["city"]:
+        if not core.wanted(c):
             self.quit()
             return
         n = core.Now(c, now)
@@ -102,7 +102,8 @@ class Reminder(Gio.Application):
     def tell(self, c, n, i, t):
         w = core.words(c)
         body = f"{c['city']['name']}, {n.clock(t, c)}"
-        show(self.bus, w("It is time for {0}", w(times.NAMES[i])), body, w, silent=True)       # the alarm is a choice of its own
+        if c["remind"]:
+            show(self.bus, w("It is time for {0}", w(times.NAMES[i])), body, w, silent=True)       # the alarm is a choice of its own
         if c["sound"]:
             alarm()
 

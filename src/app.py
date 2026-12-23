@@ -18,12 +18,14 @@ window.pt { background: linear-gradient(160deg, #1b2430, #0f1218 60%); color: #f
 .pt .time { font-weight: bold; font-feature-settings: "tnum"; }
 .pt .soft { color: alpha(#fff, .65); }
 .pt .count { font-size: 38px; font-weight: 800; color: #7ee2b0; font-feature-settings: "tnum"; }
+.pt .listen { min-width: 26px; min-height: 26px; padding: 0; transition: 200ms; }
+.pt .listen.on { background: #7fe0a8; color: #12301f; }
 .pt .told { color: #7ee2b0; font-weight: bold; }
 """
 
 
 def start_helper():
-    """Only one runs at a time; it leaves by itself when reminders are off."""
+    """Only one runs at a time; it leaves by itself when nothing is to be told."""
     subprocess.Popen([sys.executable, "-I", os.path.join(core.SRC, "remind.py")], start_new_session=True,
                      stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
@@ -77,6 +79,12 @@ class Window(Adw.ApplicationWindow):
         self.fold = Gtk.Button(icon_name="pan-up-symbolic")
         self.fold.connect("clicked", lambda *_a: self.set_small(not self.c["small"]))
         bar.pack_start(self.fold)
+        pop = Gtk.Popover()
+        pop.connect("map", self.fill_bell)
+        pop.connect("closed", lambda _p: self.playing and self.hear_alarm(None))
+        self.bell = Gtk.MenuButton(popover=pop, tooltip_text=_("Alarm"))
+        self.show_bell()
+        bar.pack_end(self.bell)
         view.add_top_bar(bar)
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, margin_start=18, margin_end=18, margin_bottom=18)
         self.more = Gtk.Revealer(transition_type=Gtk.RevealerTransitionType.SLIDE_DOWN, transition_duration=250)
@@ -323,23 +331,6 @@ class Window(Adw.ApplicationWindow):
         g.add(m)
         g.add(h)
         g2 = Adw.PreferencesGroup()
-        r = Adw.SwitchRow(title=_("Reminder at each prayer"), subtitle=_("Also when the window is closed, and after you log in"), active=c["remind"])
-        r.connect("notify::active", lambda r, _p: (self.put("remind", r.get_active()), self.helper()))
-        s = Adw.SwitchRow(title=_("Sound at each prayer"), active=c["sound"], sensitive=c["remind"])
-        s.connect("notify::active", lambda r, _p: self.put("sound", r.get_active()))
-        r.bind_property("active", s, "sensitive", 0)
-        e = Adw.EntryRow(title=_("Reminder before each prayer"), text=", ".join(map(str, c["before"])), show_apply_button=True, sensitive=c["remind"],
-                         tooltip_text=_("Minutes before, for example 10, 5. Leave it empty for none."))
-        r.bind_property("active", e, "sensitive", 0)
-
-        def early(row):
-            m = core.minutes(row.get_text())
-            self.put("before", m)
-            row.set_text(", ".join(map(str, m)))
-        e.connect("apply", early)
-        s.add_prefix(self.listen(self.hear_alarm))
-        e.add_prefix(self.listen(self.hear_note))
-        dlg.connect("closed", lambda _d: self.playing and self.hear_alarm(None))
         k = Adw.SwitchRow(title=_("12-hour clock"), active=c["h12"])
         k.connect("notify::active", lambda r, _p: self.put("h12", r.get_active()))
         langs = ["auto"] + list(core.languages())
@@ -379,7 +370,7 @@ class Window(Adw.ApplicationWindow):
         db.connect("clicked", lambda *_a: Gio.AppInfo.launch_default_for_uri("https://ko-fi.com/dazfasta", None))
         d.add_suffix(db)
         g3 = Adw.PreferencesGroup(description=_("City list: GeoNames (CC BY 4.0)"))
-        for x in (r, s, e, k, l, u, d):
+        for x in (k, l, u, d):
             g2.add(x)
         for x in (g, g2, g3):
             pg.add(x)
@@ -387,34 +378,73 @@ class Window(Adw.ApplicationWindow):
         dlg.present(self)
         self.dlg = dlg
 
-    # ---------- hear what it sounds like ----------
+    # ---------- the bell: the alarm and the reminders, the same on every system ----------
     playing = None
 
-    def listen(self, press):
-        b = Gtk.Button(icon_name="media-playback-start-symbolic", tooltip_text=self.w("Listen"), valign=Gtk.Align.CENTER, css_classes=["circular"])
-        b.connect("clicked", press)
-        return b
+    def show_bell(self):
+        c = self.c
+        name = "alarm-symbolic" if c["sound"] else "preferences-system-notifications-symbolic" if c["remind"] or c["before"] else "notifications-disabled-symbolic"
+        if not Gtk.IconTheme.get_for_display(self.get_display()).has_icon(name):
+            name = "alarm-symbolic"
+        self.bell.set_icon_name(name)
+
+    def fill_bell(self, pop):
+        _, c = self.w, self.c
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, margin_start=6, margin_end=6, margin_top=6, margin_bottom=6)
+        for key, name, press in (("sound", _("Alarm"), self.hear_alarm), ("remind", _("Notification"), self.hear_note)):
+            row = Gtk.Box(spacing=10)
+            b = Gtk.Button(icon_name="media-playback-start-symbolic", tooltip_text=_("Listen"), valign=Gtk.Align.CENTER, css_classes=["circular", "listen"])
+            b.connect("clicked", press)
+            row.append(b)
+            row.append(Gtk.Label(label=name, xalign=0, hexpand=True))
+            sw = Gtk.Switch(active=c[key], valign=Gtk.Align.CENTER)
+            sw.connect("notify::active", lambda s, _p, k=key: self.put_bell(k, s.get_active()))
+            row.append(sw)
+            box.append(row)
+        head = Gtk.Box(spacing=8, margin_top=4)
+        head.append(Gtk.Label(label=_("Notify before the prayer"), css_classes=["dim-label", "caption"]))
+        head.append(Gtk.Separator(hexpand=True, valign=Gtk.Align.CENTER))
+        box.append(head)
+        for m in sorted({5, 10, 15, 30, *c["before"]}):
+            k = Gtk.CheckButton(label=_("{0} minutes before", m), active=m in c["before"])
+            k.connect("toggled", lambda k, m=m: self.put_bell("before", core.minutes(" ".join(map(str, [x for x in self.c["before"] if x != m] + ([m] if k.get_active() else []))))))
+            box.append(k)
+        e = Gtk.Entry(placeholder_text=_("Your own time") + "…", input_purpose=Gtk.InputPurpose.DIGITS)
+
+        def own(e):
+            self.put_bell("before", core.minutes(" ".join(map(str, self.c["before"])) + " " + e.get_text()))
+            self.fill_bell(pop)
+        e.connect("activate", own)
+        box.append(e)
+        pop.set_child(box)
+
+    def put_bell(self, key, value):
+        self.put(key, value)
+        self.show_bell()
+        self.helper()
 
     def hear_alarm(self, b):
-        """Plays the alarm. Press again, or close the settings, and it stops."""
+        """Plays the alarm. Press again, or close the panel, and it stops."""
         if self.playing:
             self.playing.force_exit()
             return
         p = self.playing = remind.alarm()
         if p:
             b.set_icon_name("media-playback-stop-symbolic")
-            b.add_css_class("suggested-action")
+            b.add_css_class("on")
 
             def done(p, res):
                 p.wait_finish(res)
                 self.playing = None
                 b.set_icon_name("media-playback-start-symbolic")
-                b.remove_css_class("suggested-action")
+                b.remove_css_class("on")
             p.wait_async(None, done)
 
-    def hear_note(self, _b):
+    def hear_note(self, b):
         m = (self.c["before"] or [10])[0]
         remind.show(Gio.bus_get_sync(Gio.BusType.SESSION), self.w("{0} in {1} min", self.w("Asr"), m), self.c["city"]["name"] if self.c["city"] else "", self.w)
+        b.add_css_class("on")
+        GLib.timeout_add(1000, lambda: b.remove_css_class("on"))
 
     def put(self, key, value):
         self.c[key] = value
@@ -423,7 +453,7 @@ class Window(Adw.ApplicationWindow):
         self.show_now(time.time())
 
     def helper(self):
-        on = bool(self.c["remind"] and self.c["city"])
+        on = core.wanted(self.c)
         core.set_autostart(on)
         if on:
             start_helper()

@@ -2,7 +2,7 @@
 import datetime, functools, json, os, re, unicodedata
 import times
 
-VERSION = "0.2.2"
+VERSION = "0.2.3"
 APP_ID = "io.github.dazfasta.PrayerTimes"
 SRC = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(SRC, "..", "data")
@@ -186,6 +186,11 @@ def hanafi(c):
 def minutes(text):
     """"10, 5" -> [10, 5]: how long before each prayer you want to be told, at most five of them. Any digits will do (١٠ too)."""
     return sorted({int(x) for x in re.findall(r"\d+", text) if len(x) < 4 and 0 < int(x) <= 180}, reverse=True)[:5]
+
+
+def wanted(c):
+    """Is there anything to tell when a prayer begins, or before it?"""
+    return bool(c["city"] and (c["remind"] or c["sound"] or c["before"]))
 
 
 class Now:

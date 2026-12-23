@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.3 – 2026-12-23
+
+- **A bell at the top, the same on Windows, macOS and Linux:** the alarm, the notification, how many minutes before you want to be told, and a
+  button to hear each sound. On Windows this was hidden in the right-click menu
+- The alarm and the notification can be turned on and off separately
+- Mac: **the alarm is heard even when notifications are turned off** for the app, and the panel says so and takes you to the right place in System Settings
+
 ## 0.2.2 – 2026-12-23
 
 - **An alarm when a prayer begins:** short, clear pips like a wristwatch. No bells and no melody. Turn it on or off in the settings with

@@ -24,8 +24,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("Prayer Times")]
 [assembly: AssemblyProduct("Prayer Times")]
 [assembly: AssemblyDescription("Prayer times for cities all over the world")]
-[assembly: AssemblyVersion("0.2.2.0")]
-[assembly: AssemblyFileVersion("0.2.2.0")]
+[assembly: AssemblyVersion("0.2.3.0")]
+[assembly: AssemblyFileVersion("0.2.3.0")]
 
 static class Program
 {
@@ -330,7 +330,12 @@ class Widget : Window
         tb.Click += delegate { ValjStad(); };
         DockPanel.SetDock(stang, Dock.Right);
         DockPanel.SetDock(fall, Dock.Right);
-        head.Children.Add(stang); head.Children.Add(fall); head.Children.Add(tb);
+        var bild = new Grid(); bild.Children.Add(vackare); bild.Children.Add(klocka);
+        klockKnapp = Knapp(bild, null);
+        klockKnapp.Click += delegate { KlockRuta(); };
+        VisaKlocka();
+        DockPanel.SetDock(klockKnapp, Dock.Right);
+        head.Children.Add(stang); head.Children.Add(fall); head.Children.Add(klockKnapp); head.Children.Add(tb);
         allt.Children.Add(head);
 
         date.Margin = new Thickness(8, 0, 0, 10);
@@ -435,6 +440,12 @@ class Widget : Window
         }
         var rulla = new ScrollViewer { Content = lista, MaxHeight = 420, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
         rulla.Resources.Add(typeof(ScrollBar), Rullist());
+        VisaRuta(vid, rulla, lage, 6);
+        if (vald != null) Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(delegate { vald.BringIntoView(); }));
+    }
+    void VisaRuta(UIElement vid, FrameworkElement rulla, PlacementMode lage, double luft)
+    {
+        if (meny != null) meny.IsOpen = false;
         meny = new Popup
         {
             PlacementTarget = vid, Placement = lage, StaysOpen = false, AllowsTransparency = true,
@@ -442,7 +453,7 @@ class Widget : Window
             Child = new Border
             {
                 Background = new SolidColorBrush(Color.FromArgb(245, 24, 28, 36)), CornerRadius = new CornerRadius(12),
-                Padding = new Thickness(6), BorderBrush = Vit(0.12), BorderThickness = new Thickness(1), Child = rulla
+                Padding = new Thickness(luft), BorderBrush = Vit(0.12), BorderThickness = new Thickness(1), Child = rulla
             }
         };
         TextElement.SetFontFamily(meny.Child, FontFamily);
@@ -463,7 +474,6 @@ class Widget : Window
             if (q.X < 0 || q.Y < 0 || q.X > barn.ActualWidth || q.Y > barn.ActualHeight) egen.IsOpen = false;
         };
         vakt.Start();
-        if (vald != null) Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(delegate { vald.BringIntoView(); }));
     }
 
     // A thin dark scroll bar instead of the white one.
@@ -490,10 +500,6 @@ class Widget : Window
             Val(L.T("Method") + "…", false, MetodMeny),
             Val(L.T("Later Asr (Hanafi)"), Hanafi, delegate { hanafi = Hanafi ? "0" : "1"; Store.Set("hanafi", hanafi); RaknaOm(); }),
             Val(L.T("12-hour clock"), h12, delegate { h12 = !h12; Store.Set("h12", h12 ? "1" : "0"); RaknaOm(); }),
-            Val(L.T("Reminder at each prayer"), Store.Get("remind") != "0", delegate { Store.Set("remind", Store.Get("remind") == "0" ? "1" : "0"); }),
-            Val(L.T("Reminder before each prayer") + (innan.Length > 0 ? "  (" + string.Join(", ", innan) + " min)" : "…"), innan.Length > 0, InnanRuta),
-            Val(L.T("Sound at each prayer"), Store.Get("sound") != "0", delegate { Store.Set("sound", Store.Get("sound") == "0" ? "1" : "0"); }),
-            Val(L.T("Listen") + "…", false, LyssnaMeny),
             Val(L.T("Start at login"), Autostart(), delegate { SattAutostart(!Autostart()); }),
             Val(L.T("Language") + "…", false, SprakMeny),
             Val(L.T("Check for updates") + "  (" + Updater.Mine + ")", false, delegate { Leta(true); }),
@@ -503,14 +509,88 @@ class Widget : Window
     }
 
     // opened once the first menu has closed
-    void LyssnaMeny()
+    // ---- the bell: the alarm and the reminders ----
+    readonly TextBlock klocka = Ikon("\uEA8F");
+    readonly System.Windows.Shapes.Path vackare = new System.Windows.Shapes.Path
     {
-        Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(delegate
+        Data = Geometry.Parse("M8,3.4 A5.1,5.1 0 1 1 7.99,3.4 M8,5.9 L8,8.7 L10,9.8 M1.7,4.4 L4.3,2 M14.3,4.4 L11.7,2 M4.3,12.6 L3.1,14 M11.7,12.6 L12.9,14"),
+        Stroke = Vit(0.8), StrokeThickness = 1.35, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round, StrokeLineJoin = PenLineJoin.Round, Width = 16, Height = 16
+    };
+    Button klockKnapp;
+    static bool Pa(string val) { return Store.Get(val) != "0"; }
+    void VisaKlocka()                                       // an alarm clock, a bell, or a faint bell
+    {
+        vackare.Visibility = Pa("sound") ? Visibility.Visible : Visibility.Collapsed;
+        klocka.Visibility = Pa("sound") ? Visibility.Collapsed : Visibility.Visible;
+        klocka.Opacity = Pa("remind") || innan.Length > 0 ? 1 : 0.45;
+    }
+    static Brush Farg(byte r, byte g, byte b) { return new SolidColorBrush(Color.FromRgb(r, g, b)); }
+
+    void KlockRuta()
+    {
+        var allt = new StackPanel { MinWidth = 210 };
+        allt.Children.Add(Reglage("Alarm", "sound", delegate(bool pa) { if (pa) Alarm(); else if (alarm != null) alarm.Stop(); }, 4500));
+        allt.Children.Add(Reglage("Notification", "remind", delegate(bool pa) { if (pa) Prov(); }, 1200));
+        var om = new DockPanel { Margin = new Thickness(4, 8, 4, 4) };
+        var rubrik = Text(13, Vit(0.5), false); rubrik.Text = L.T("Notify before the prayer"); rubrik.Margin = new Thickness(0, 0, 8, 0);
+        om.Children.Add(rubrik); om.Children.Add(new Border { Height = 1, Background = Vit(0.14), VerticalAlignment = VerticalAlignment.Center });
+        allt.Children.Add(om);
+        foreach (int m in new[] { 5, 10, 15, 30 }.Union(innan).OrderBy(x => x))
         {
-            Visa(box, new List<Tuple<string, bool, Action>> {
-                Val(L.T("Sound at each prayer"), false, Alarm),
-                Val(L.T("Reminder before each prayer"), false, delegate { Notice.Show(this, string.Format(L.T("{0} in {1} min"), names[3].Text, innan.Length > 0 ? innan[0] : 10), stad, true); }) }, PlacementMode.Bottom);
-        }));
+            int min = m;
+            var bock = Ikon("\uE73E"); bock.Width = 24; bock.VerticalAlignment = VerticalAlignment.Center; bock.Foreground = Brushes.White; bock.Opacity = innan.Contains(min) ? 1 : 0;
+            var t = Text(14, Brushes.White, false); t.Text = string.Format(L.T("{0} minutes before"), min);
+            var rad = new DockPanel(); rad.Children.Add(bock); rad.Children.Add(t);
+            var k = Knapp(rad, null); k.Margin = new Thickness(-4, 1, -4, 1);
+            k.Click += delegate
+            {
+                SattInnan(innan.Contains(min) ? innan.Where(x => x != min) : innan.Concat(new[] { min }));
+                Tona(bock, OpacityProperty, innan.Contains(min) ? 1 : 0);
+            };
+            allt.Children.Add(k);
+        }
+        var egen = Text(14, Vit(0.6), false); egen.Text = L.T("Your own time") + "…";
+        var ram = Knapp(new Border { Child = egen, Background = Vit(0.1), CornerRadius = new CornerRadius(7), Padding = new Thickness(10, 6, 10, 7) }, null);
+        ram.Margin = new Thickness(-8, 4, -8, -4); ram.Click += delegate { meny.IsOpen = false; InnanRuta(); };
+        allt.Children.Add(ram);
+        VisaRuta(klockKnapp, allt, PlacementMode.Bottom, 14);
+        meny.Closed += delegate { if (alarm != null) alarm.Stop(); };
+    }
+    void SattInnan(IEnumerable<int> val) { innan = Minuter(string.Join(",", val)); Store.Set("before", string.Join(",", innan)); VisaKlocka(); }
+    void Prov() { Notice.Show(this, string.Format(L.T("{0} in {1} min"), names[3].Text, innan.Length > 0 ? innan[0] : 10), stad, true); }
+    static void Tona(UIElement e, DependencyProperty vad, double till) { e.BeginAnimation(vad, new DoubleAnimation(till, TimeSpan.FromMilliseconds(150))); }
+
+    // one row: a round button that lets you hear it, the name, and a switch
+    UIElement Reglage(string namn, string val, Action<bool> spela, int ms)
+    {
+        var tecken = Ikon("\uF5B0"); tecken.FontSize = 11; tecken.HorizontalAlignment = HorizontalAlignment.Center; tecken.VerticalAlignment = VerticalAlignment.Center;
+        var rund = new Border { Width = 26, Height = 26, CornerRadius = new CornerRadius(13), Background = Vit(0.1), Child = tecken, ToolTip = L.T("Listen"), Margin = new Thickness(0, 0, 10, 0) };
+        var slut = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(ms) };
+        Action<bool> lage = delegate(bool pa)
+        {
+            slut.Stop(); if (pa) slut.Start();
+            tecken.Text = pa ? "\uEE95" : "\uF5B0"; tecken.Foreground = pa ? Farg(18, 48, 31) : Vit(0.85); rund.Background = pa ? Farg(127, 224, 168) : Vit(0.1);
+        };
+        slut.Tick += delegate { lage(false); };
+        rund.MouseEnter += delegate { if (!slut.IsEnabled) rund.Background = Vit(0.2); };
+        rund.MouseLeave += delegate { if (!slut.IsEnabled) rund.Background = Vit(0.1); };
+        rund.MouseLeftButtonUp += delegate { bool pa = !slut.IsEnabled; lage(pa); spela(pa); };
+
+        var flytt = new TranslateTransform(Pa(val) ? 18 : 0, 0);
+        var knopp = new System.Windows.Shapes.Ellipse { Width = 18, Height = 18, Fill = Brushes.White, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(2), RenderTransform = flytt };
+        var bla = new Border { CornerRadius = new CornerRadius(11), Background = Farg(53, 132, 228), Opacity = Pa(val) ? 1 : 0 };
+        var spar = new Grid { Width = 40, Height = 22, FlowDirection = FlowDirection.LeftToRight, VerticalAlignment = VerticalAlignment.Center };
+        spar.Children.Add(new Border { CornerRadius = new CornerRadius(11), Background = Vit(0.2) }); spar.Children.Add(bla); spar.Children.Add(knopp);
+        var text = Text(14.5, Brushes.White, false); text.Text = L.T(namn); text.VerticalAlignment = VerticalAlignment.Center;
+        var byt = new DockPanel { Background = Brushes.Transparent }; DockPanel.SetDock(spar, Dock.Right); byt.Children.Add(spar); byt.Children.Add(text);
+        byt.MouseLeftButtonUp += delegate
+        {
+            Store.Set(val, Pa(val) ? "0" : "1"); VisaKlocka();
+            Tona(bla, OpacityProperty, Pa(val) ? 1 : 0);
+            flytt.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(Pa(val) ? 18 : 0, TimeSpan.FromMilliseconds(150)) { EasingFunction = new QuadraticEase() });
+        };
+        var rad = new DockPanel { Margin = new Thickness(4, 5, 4, 5) }; rad.Children.Add(rund); rad.Children.Add(byt);
+        return rad;
     }
     void MetodMeny()
     {
@@ -609,7 +689,7 @@ class Widget : Window
         for (int n = 0; n < 6; n++) names[n].Text = L.T(Times.Names[n]);
         box.FlowDirection = L.Way;
         StadPaSprak();
-        stangKnapp.ToolTip = L.T("Close"); fallKnapp.ToolTip = L.T(compact ? "Show more" : "Show less"); stadKnapp.ToolTip = L.T("Choose a city");
+        stangKnapp.ToolTip = L.T("Close"); fallKnapp.ToolTip = L.T(compact ? "Show more" : "Show less"); stadKnapp.ToolTip = L.T("Choose a city"); klockKnapp.ToolTip = L.T("Alarm");
         note.Text = L.T("The sun does not rise or set there today, so the times follow the nearest place where it does.");
         box.ToolTip = null;
         UppdateraTitel();
@@ -738,7 +818,7 @@ class Widget : Window
             if (n == 1) continue;                           // sunrise is not a prayer
             long t = n == 6 ? efter.T[0] : dag.T[n];
             foreach (int m in innan)
-                if (sagt < t - m * 60 && t - m * 60 <= nu && nu - t + m * 60 < 90 && Store.Get("remind") != "0")
+                if (sagt < t - m * 60 && t - m * 60 <= nu && nu - t + m * 60 < 90)
                     Notice.Show(this, string.Format(L.T("{0} in {1} min"), names[n % 6].Text, m), stad + ", " + Klocka(t), true);
         }
         sagt = nu;
@@ -752,7 +832,7 @@ class Widget : Window
         var hint = Text(13, Vit(0.65), false); hint.Text = L.T("Minutes before, for example 10, 5. Leave it empty for none."); hint.TextWrapping = TextWrapping.Wrap; hint.Margin = new Thickness(0, 6, 0, 10);
         var falt = new TextBox { Text = string.Join(", ", innan), FontSize = 16, Background = Brushes.Transparent, Foreground = Brushes.White, CaretBrush = Brushes.White, BorderThickness = new Thickness(0) };
         var ram = new Border { Child = falt, Background = Vit(0.1), CornerRadius = new CornerRadius(9), Padding = new Thickness(9, 7, 9, 8), Margin = new Thickness(0, 0, 0, 12) };
-        Action spara = delegate { innan = Minuter(falt.Text); Store.Set("before", string.Join(",", innan)); f.Close(); };
+        Action spara = delegate { SattInnan(Minuter(falt.Text)); f.Close(); };
         var text1 = Text(14, Brushes.White, true); text1.Text = L.T("Save"); var text2 = Text(14, Vit(0.8), false); text2.Text = L.T("Close");
         var k1 = Knapp(text1, null); k1.Click += delegate { spara(); }; var k2 = Knapp(text2, null); k2.Click += delegate { f.Close(); };
         var knappar = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right }; knappar.Children.Add(k2); knappar.Children.Add(k1);
