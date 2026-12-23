@@ -2,7 +2,7 @@
 import datetime, functools, json, os, unicodedata
 import times
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 APP_ID = "io.github.dazfasta.PrayerTimes"
 SRC = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(SRC, "..", "data")
