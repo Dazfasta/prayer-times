@@ -328,6 +328,15 @@ class Window(Adw.ApplicationWindow):
         s = Adw.SwitchRow(title=_("Sound at each prayer"), active=c["sound"], sensitive=c["remind"])
         s.connect("notify::active", lambda r, _p: self.put("sound", r.get_active()))
         r.bind_property("active", s, "sensitive", 0)
+        e = Adw.EntryRow(title=_("Reminder before each prayer"), text=", ".join(map(str, c["before"])), show_apply_button=True, sensitive=c["remind"],
+                         tooltip_text=_("Minutes before, for example 10, 5. Leave it empty for none."))
+        r.bind_property("active", e, "sensitive", 0)
+
+        def early(row):
+            m = core.minutes(row.get_text())
+            self.put("before", m)
+            row.set_text(", ".join(map(str, m)))
+        e.connect("apply", early)
         k = Adw.SwitchRow(title=_("12-hour clock"), active=c["h12"])
         k.connect("notify::active", lambda r, _p: self.put("h12", r.get_active()))
         langs = ["auto"] + list(core.languages())
@@ -367,7 +376,7 @@ class Window(Adw.ApplicationWindow):
         db.connect("clicked", lambda *_a: Gio.AppInfo.launch_default_for_uri("https://ko-fi.com/dazfasta", None))
         d.add_suffix(db)
         g3 = Adw.PreferencesGroup(description=_("City list: GeoNames (CC BY 4.0)"))
-        for x in (r, k, l, u, d):
+        for x in (r, s, e, k, l, u, d):
             g2.add(x)
         for x in (g, g2, g3):
             pg.add(x)

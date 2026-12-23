@@ -45,12 +45,18 @@ class Reminder(Gio.Application):
         for i, t in enumerate(n.six):
             if i != 1 and self.done < t <= now and now - t < 120:
                 self.tell(c, n, i, t)
+        early = sorted((t - b * 60, i, b) for i, t in n.coming for b in c["before"])
+        for at, i, b in early:
+            if self.done < at <= now and now - at < 120:
+                w = core.words(c)
+                self.show(w("{0} in {1} min", w(times.NAMES[i]), b), f"{c['city']['name']}, {n.clock(at + b * 60, c)}", w)
         self.done = now
+        soon = min([at for at, _i, _b in early if at > now] + [n.next_at])
         if now - self.looked >= 86400:
             self.looked = now
             self.look()
         # at most half an hour at a time, in case somebody changes the clock
-        self.timer = GLib.timeout_add(int(max(0.2, min(n.next_at - now + 0.2, self.looked + 86400 - now, 1800)) * 1000), self.wake)
+        self.timer = GLib.timeout_add(int(max(0.2, min(soon - now + 0.2, self.looked + 86400 - now, 1800)) * 1000), self.wake)
 
     def wake(self):
         self.timer = None

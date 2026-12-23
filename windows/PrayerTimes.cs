@@ -491,6 +491,7 @@ class Widget : Window
             Val(L.T("Later Asr (Hanafi)"), Hanafi, delegate { hanafi = Hanafi ? "0" : "1"; Store.Set("hanafi", hanafi); RaknaOm(); }),
             Val(L.T("12-hour clock"), h12, delegate { h12 = !h12; Store.Set("h12", h12 ? "1" : "0"); RaknaOm(); }),
             Val(L.T("Reminder at each prayer"), Store.Get("remind") != "0", delegate { Store.Set("remind", Store.Get("remind") == "0" ? "1" : "0"); }),
+            Val(L.T("Reminder before each prayer") + (innan.Length > 0 ? "  (" + string.Join(", ", innan) + " min)" : "…"), innan.Length > 0, InnanRuta),
             Val(L.T("Sound at each prayer"), Store.Get("sound") != "0", delegate { Store.Set("sound", Store.Get("sound") == "0" ? "1" : "0"); }),
             Val(L.T("Start at login"), Autostart(), delegate { SattAutostart(!Autostart()); }),
             Val(L.T("Language") + "…", false, SprakMeny),
@@ -712,6 +713,46 @@ class Widget : Window
         details.BeginAnimation(OpacityProperty, new DoubleAnimation(compact ? 0 : 1, tid) { EasingFunction = ease });
     }
 
+    // ---------- told a while before each prayer: as many minutes as you like, and more than once ----------
+    int[] innan = Minuter(Store.Get("before"));
+    long sagt = Nu();
+    static int[] Minuter(string text)
+    {
+        var siffror = new string(text.Select(c => char.IsDigit(c) ? (char)('0' + (int)char.GetNumericValue(c)) : ' ').ToArray());
+        return siffror.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries).Where(x => x.Length < 4).Select(int.Parse).Where(x => x > 0 && x <= 180).Distinct().OrderByDescending(x => x).Take(5).ToArray();
+    }
+    void Snart(long nu)
+    {
+        for (int n = 0; n < 7; n++)                         // the last one is tomorrow's Fajr
+        {
+            if (n == 1) continue;                           // sunrise is not a prayer
+            long t = n == 6 ? efter.T[0] : dag.T[n];
+            foreach (int m in innan)
+                if (sagt < t - m * 60 && t - m * 60 <= nu && nu - t + m * 60 < 90 && Store.Get("remind") != "0")
+                    Notice.Show(this, string.Format(L.T("{0} in {1} min"), names[n % 6].Text, m), stad + ", " + Klocka(t), true);
+        }
+        sagt = nu;
+    }
+    void InnanRuta()
+    {
+        var f = new Window { Title = "Prayer Times", SizeToContent = SizeToContent.WidthAndHeight, WindowStyle = WindowStyle.None, AllowsTransparency = true, Background = Brushes.Transparent,
+                             ResizeMode = ResizeMode.NoResize, WindowStartupLocation = WindowStartupLocation.CenterScreen, FontFamily = FontFamily };
+        var rad = new StackPanel { Width = 330 };
+        var rubrik = Text(17, Brushes.White, true); rubrik.Text = L.T("Reminder before each prayer"); rubrik.TextWrapping = TextWrapping.Wrap;
+        var hint = Text(13, Vit(0.65), false); hint.Text = L.T("Minutes before, for example 10, 5. Leave it empty for none."); hint.TextWrapping = TextWrapping.Wrap; hint.Margin = new Thickness(0, 6, 0, 10);
+        var falt = new TextBox { Text = string.Join(", ", innan), FontSize = 16, Background = Brushes.Transparent, Foreground = Brushes.White, CaretBrush = Brushes.White, BorderThickness = new Thickness(0) };
+        var ram = new Border { Child = falt, Background = Vit(0.1), CornerRadius = new CornerRadius(9), Padding = new Thickness(9, 7, 9, 8), Margin = new Thickness(0, 0, 0, 12) };
+        Action spara = delegate { innan = Minuter(falt.Text); Store.Set("before", string.Join(",", innan)); f.Close(); };
+        var text1 = Text(14, Brushes.White, true); text1.Text = L.T("Save"); var text2 = Text(14, Vit(0.8), false); text2.Text = L.T("Close");
+        var k1 = Knapp(text1, null); k1.Click += delegate { spara(); }; var k2 = Knapp(text2, null); k2.Click += delegate { f.Close(); };
+        var knappar = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right }; knappar.Children.Add(k2); knappar.Children.Add(k1);
+        rad.Children.Add(rubrik); rad.Children.Add(hint); rad.Children.Add(ram); rad.Children.Add(knappar);
+        f.Content = new Border { FlowDirection = L.Way, Child = rad, Background = new SolidColorBrush(Color.FromRgb(24, 28, 36)), CornerRadius = new CornerRadius(16), Padding = new Thickness(18), BorderBrush = Vit(0.14), BorderThickness = new Thickness(1) };
+        f.PreviewKeyDown += delegate(object o, KeyEventArgs e) { if (e.Key == Key.Enter) spara(); else if (e.Key == Key.Escape) f.Close(); };
+        f.Loaded += delegate { f.Activate(); falt.Focus(); falt.SelectAll(); };
+        f.Show();
+    }
+
     static System.Media.SoundPlayer alarm;
     static void Alarm()
     {
@@ -774,6 +815,7 @@ class Widget : Window
             if (t >= 0) Annonsera(t);
         }
         if (raknad != nu / 60) { raknad = nu / 60; Rakna(nu); }            // the sums only once a minute
+        Snart(nu);
         int nasta = -1;
         for (int n = 0; n < 6; n++)
         {
@@ -885,7 +927,7 @@ class Widget : Window
 }
 
 // Country first, then city. An ordinary window, so that it can take the keyboard for the search box.
-/// <summary>A normal Windows notification. Silent: "Sound at each prayer" is a choice of its own.</summary>
+/// <summary>A normal Windows notification. Silent when a prayer begins: the alarm is a choice of its own.</summary>
 static class Notice
 {
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
@@ -903,11 +945,11 @@ static class Notice
     [DllImport("shell32.dll", CharSet = CharSet.Unicode)] static extern IntPtr ExtractIconW(IntPtr inst, string file, int n);
     static DispatcherTimer gone; static IntPtr icon;
 
-    public static void Show(Window w, string title, string text)
+    public static void Show(Window w, string title, string text, bool sound = false)
     {
         if (icon == IntPtr.Zero) icon = ExtractIconW(IntPtr.Zero, System.Reflection.Assembly.GetExecutingAssembly().Location, 0);
         var d = new Data { Wnd = new System.Windows.Interop.WindowInteropHelper(w).Handle, Id = 1, Flags = 2 | 4 | 16, Icon = icon, BalloonIcon = icon,
-                           Tip = "Prayer Times", Title = title, Text = text == "" ? " " : text, InfoFlags = 4 | 16 | 32 };      // our icon, large, no sound
+                           Tip = "Prayer Times", Title = title, Text = text == "" ? " " : text, InfoFlags = 4u | 32 | (sound ? 0u : 16) };      // our icon, large
         d.Size = Marshal.SizeOf(d);
         if (gone != null) { gone.Stop(); Shell_NotifyIconW(2, ref d); }
         Shell_NotifyIconW(0, ref d);

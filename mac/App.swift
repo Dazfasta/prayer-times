@@ -61,7 +61,7 @@ final class Tider: ObservableObject {
     @Published var step: Double?                             // how much of it is here
     @Published var svar = ""
     @Published var rev = 0                                   // redraw after a new language
-    var imorgon: DayTimes?, minut = -1, sagt = Date().timeIntervalSince1970, letat = Date.distantPast
+    var imorgon: DayTimes?, minut = -1, sagt = Date().timeIntervalSince1970, fore = Date().timeIntervalSince1970, letat = Date.distantPast
     var tz: TimeZone { city.flatMap { TimeZone(identifier: $0.tz) } ?? .current }
     var h12: Bool { get { store.bool(forKey: "h12") } set { store.set(newValue, forKey: "h12"); om() } }
     var remind: Bool { get { store.object(forKey: "remind") as? Bool ?? true } set { store.set(newValue, forKey: "remind"); om() } }
@@ -117,6 +117,7 @@ final class Tider: ObservableObject {
         if minut != Int(s / 60) { minut = Int(s / 60); rakna() }          // the sums only once a minute
         if let d = idag {
             for n in 0..<6 where n != 1 && s >= d.t[n] && s - d.t[n] < 90 && sagt < d.t[n] { sagt = s; annonsera(n) }
+            snart(s)
             if puls >= 0, s < d.t[puls] || s - d.t[puls] > 600, !CommandLine.arguments.contains("--testa") { puls = -1 }
         }
         if nu.timeIntervalSince(letat) > 6 * 3600 { leta(false) }
@@ -146,11 +147,38 @@ final class Tider: ObservableObject {
         for n in [Notification.Name.NSSystemClockDidChange, .NSSystemTimeZoneDidChange] { NotificationCenter.default.addObserver(forName: n, object: nil, queue: .main) { _ in Tider.shared.om_() } }
     }
     func om_() { minut = -1; tick(); plan() }
+    // told a while before each prayer: as many minutes as you like, and more than once
+    static func minuter(_ s: String) -> [Int] {
+        let d = String(s.map { c in c.wholeNumberValue.map { Character(String($0 % 10)) } ?? " " })
+        return Array(Set(d.split(separator: " ").filter { $0.count < 4 }.compactMap { Int($0) }.filter { $0 > 0 && $0 <= 180 }).sorted(by: >).prefix(5))
+    }
+    var innan: [Int] { get { store.array(forKey: "before") as? [Int] ?? [] } set { store.set(newValue, forKey: "before"); om(); plan() } }
+    var framme: [(Int, Double)] {                            // the prayers ahead (sunrise is not one), and tomorrow's first
+        guard let d = idag, let m = imorgon else { return [] }
+        return (0..<6).filter { $0 != 1 }.map { ($0, d.t[$0]) } + [(0, m.t[0])]
+    }
+    func snart(_ s: Double) {
+        if remind { for (n, t) in framme { for m in innan {
+            let vid = t - Double(m * 60)
+            if fore < vid, vid <= s, s - vid < 90 { notis(T("{0} in {1} min", T(PRAYERS[n]), String(m)), (city?.name ?? "") + ", " + klocka(t), .default) }
+        } } }
+        fore = s
+    }
+    func innanRuta() {
+        let a = NSAlert(); a.messageText = T("Reminder before each prayer"); a.informativeText = T("Minutes before, for example 10, 5. Leave it empty for none.")
+        let f = NSTextField(frame: NSRect(x: 0, y: 0, width: 220, height: 24)); f.stringValue = innan.map(String.init).joined(separator: ", "); a.accessoryView = f
+        a.addButton(withTitle: T("Save")); a.addButton(withTitle: T("Close")); a.window.initialFirstResponder = f
+        NSApp.activate(ignoringOtherApps: true)
+        if a.runModal() == .alertFirstButtonReturn { innan = Tider.minuter(f.stringValue) }
+    }
+    func notis(_ rubrik: String, _ text: String, _ ljud: UNNotificationSound?) {
+        let c = UNMutableNotificationContent(); c.title = rubrik; c.body = text; c.sound = ljud
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: UUID().uuidString, content: c, trigger: nil))
+    }
     func annonsera(_ n: Int) {
         puls = n
         if !remind { return }
-        let c = UNMutableNotificationContent(); c.title = T("It is time for {0}", T(PRAYERS[n])); c.body = city?.name ?? ""; c.sound = sound ? UNNotificationSound(named: UNNotificationSoundName("alarm.wav")) : nil
-        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: UUID().uuidString, content: c, trigger: nil))
+        notis(T("It is time for {0}", T(PRAYERS[n])), city?.name ?? "", sound ? UNNotificationSound(named: UNNotificationSoundName("alarm.wav")) : nil)
     }
 
     // updates: looks by itself, installs when asked to
@@ -193,6 +221,7 @@ struct Ruta: View {
                     Toggle(T("Later Asr (Hanafi)"), isOn: Binding(get: { t.hanafi }, set: { t.hanafi = $0 }))
                     Toggle(T("12-hour clock"), isOn: Binding(get: { t.h12 }, set: { t.h12 = $0 }))
                     Toggle(T("Reminder at each prayer"), isOn: Binding(get: { t.remind }, set: { t.remind = $0 }))
+                    Button(T("Reminder before each prayer") + (t.innan.isEmpty ? "…" : ": " + t.innan.map(String.init).joined(separator: ", ") + " min")) { t.innanRuta() }.disabled(!t.remind)
                     Toggle(T("Sound at each prayer"), isOn: Binding(get: { t.sound }, set: { t.sound = $0 })).disabled(!t.remind)
                     Toggle(T("Start at login"), isOn: Binding(get: { Inlogg.pa }, set: { Inlogg.pa = $0; t.om() }))
                     Menu(T("Language")) {
