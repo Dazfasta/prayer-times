@@ -1,0 +1,33 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/card" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/card" android:padding="14dp" android:orientation="horizontal">
+    <LinearLayout android:layout_width="0dp" android:layout_weight="43" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:paddingStart="4dp" android:paddingEnd="8dp">
+        <TextView android:id="@+id/city" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:textColor="#FFFFFF" android:textSize="17sp" android:textStyle="bold" android:text="Stockholm"/>
+        <TextView android:id="@+id/next" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:maxLines="2" android:textColor="#B8FFFFFF" android:textSize="13sp"/>
+        <Chronometer android:id="@+id/left" android:layout_width="match_parent" android:layout_height="42dp" android:gravity="center_vertical|start" android:maxLines="1" android:textColor="@color/green" android:textStyle="bold" android:fontFeatureSettings="tnum" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12sp" android:autoSizeMaxTextSize="32sp"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_weight="57" android:layout_height="match_parent" android:orientation="vertical">
+        <LinearLayout android:id="@+id/r0" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:paddingHorizontal="10dp">
+            <TextView android:id="@+id/n0" style="@style/Num" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:ellipsize="end" android:text="Fajr"/>
+            <TextView android:id="@+id/t0" style="@style/Num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" android:text="06:03"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/r1" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:paddingHorizontal="10dp">
+            <TextView android:id="@+id/n1" style="@style/Num" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:ellipsize="end" android:text="Sunrise"/>
+            <TextView android:id="@+id/t1" style="@style/Num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" android:text="08:44"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/r2" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:paddingHorizontal="10dp">
+            <TextView android:id="@+id/n2" style="@style/Num" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:ellipsize="end" android:text="Dhuhr"/>
+            <TextView android:id="@+id/t2" style="@style/Num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" android:text="11:47"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/r3" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:paddingHorizontal="10dp">
+            <TextView android:id="@+id/n3" style="@style/Num" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:ellipsize="end" android:text="Asr"/>
+            <TextView android:id="@+id/t3" style="@style/Num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" android:text="12:43"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/r4" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:paddingHorizontal="10dp">
+            <TextView android:id="@+id/n4" style="@style/Num" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:ellipsize="end" android:text="Maghrib"/>
+            <TextView android:id="@+id/t4" style="@style/Num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" android:text="14:49"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/r5" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:paddingHorizontal="10dp">
+            <TextView android:id="@+id/n5" style="@style/Num" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:ellipsize="end" android:text="Isha"/>
+            <TextView android:id="@+id/t5" style="@style/Num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" android:text="17:22"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

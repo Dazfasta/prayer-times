@@ -1,0 +1,47 @@
+"""Uses the app the way a person does, on a pretend phone, and takes pictures."""
+import re, subprocess, sys, time, os
+OUT = "pictures"; os.makedirs(OUT, exist_ok=True); PKG = "io.github.dazfasta.prayertimes"
+def sh(*a): return subprocess.run(["adb", "shell", *a], capture_output=True, text=True, timeout=60).stdout
+def shot(n): open(f"{OUT}/{n}.png", "wb").write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=60).stdout)
+def nodes():
+    for _ in range(4):
+        sh("uiautomator", "dump", "/sdcard/u.xml"); x = sh("cat", "/sdcard/u.xml")
+        if "<node" in x: return [(m[1], m[2], *map(int, m.groups()[2:])) for m in re.finditer(r'<node[^>]*? text="([^"]*)"[^>]*? content-desc="([^"]*)"[^>]*? bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)]
+        time.sleep(1)
+    return []
+def tap(t, wait=1.5):
+    for a, b, x, y, x2, y2 in nodes():
+        if t in (a, b): sh("input", "tap", str((x + x2) // 2), str((y + y2) // 2)); time.sleep(wait); return True
+    print("NOT FOUND:", t, [n[0] or n[1] for n in nodes()]); bad.append(t); return False
+bad = []
+print(subprocess.run(["adb", "install", "-r", "android/build/PrayerTimes.apk"], capture_output=True, text=True).stdout)
+sh("settings", "put", "global", "auto_time", "0"); sh("setprop", "persist.sys.timezone", "Europe/Stockholm"); sh("settings", "put", "system", "time_12_24", "24")
+sh("date", "122312052026.00"); sh("am", "broadcast", "-a", "android.intent.action.TIME_SET")
+sh("cmd", "locale", "set-app-locales", PKG, "--locales", "sv-SE")
+print(sh("am", "start", "-W", "-n", PKG + "/.MainActivity")); time.sleep(4); shot("1-land")
+tap("Sök stad"); sh("input", "text", "stockh"); time.sleep(2); shot("2-sok"); tap("Stockholm", 2); shot("3-appen")
+tap("Notis"); shot("4-notis-av")
+sw = [n for n in nodes() if n[1] == "Notis"]
+sh("input", "tap", str((sw[-1][2] + sw[-1][4]) // 2), str((sw[-1][3] + sw[-1][5]) // 2)); time.sleep(2); shot("5-fraga")
+for t in ("Allow", "Tillåt"):
+    if any(t == n[0] for n in nodes()): tap(t, 1.2); break
+shot("6-notis"); tap("10 minuter innan"); time.sleep(1); shot("7-val"); sh("input", "keyevent", "4"); time.sleep(1)
+tap("Inställningar"); shot("8-meny"); tap("Lägg till widget", 3); shot("9-widgetfraga")
+for t in ("Add to home screen", "Add automatically", "Add"):
+    if any(t == n[0] for n in nodes()): tap(t, 2); break
+sh("input", "keyevent", "3"); time.sleep(3); shot("10-hem")
+a = sh("dumpsys", "alarm"); print("\n".join(l for l in a.split("\n") if PKG in l)[:1500])
+sh("cmd", "notification", "cancel_all"); sh("service", "call", "notification", "1")
+sh("date", "122312322026.57"); sh("am", "broadcast", "-a", "android.intent.action.TIME_SET"); time.sleep(6); shot("11-tio-innan")
+print("10 before:", re.findall(r"android.title=String \((.*?)\)", sh("dumpsys", "notification", "--noredact")))
+sh("date", "122312422026.57"); sh("am", "broadcast", "-a", "android.intent.action.TIME_SET"); time.sleep(7); shot("12-gar-in")
+n = re.findall(r"android.title=String \((.*?)\)", sh("dumpsys", "notification", "--noredact")); print("begins:", n)
+if not any("dags" in x for x in n): bad.append("notification")
+time.sleep(20)
+pid = sh("pidof", PKG).strip(); print("pid", pid)
+if pid:
+    stat = lambda: sum(map(int, sh("cat", f"/proc/{pid}/stat").rsplit(")", 1)[1].split()[11:13]))
+    x = stat(); time.sleep(30); print("CPU in the background, 30 s:", stat() - x, "ticks of 3000"); print(sh("dumpsys", "meminfo", PKG)[-900:])
+print(sh("logcat", "-d", "-b", "crash")[:3000])
+sh("am", "start", "-n", PKG + "/.MainActivity"); time.sleep(2); tap("Inställningar"); tap("Språk"); time.sleep(1); tap("العربية", 4); shot("13-arabiska")
+print("bad:", bad); sys.exit(bool(bad))
