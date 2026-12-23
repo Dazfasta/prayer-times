@@ -18,7 +18,13 @@ def tap(t, wait=1.5):
     print("NOT FOUND:", t, [n[0] or n[1] for n in nodes()]); bad.append(t); return False
 bad = []
 print(subprocess.run(["adb", "install", "-r", "android/build/PrayerTimes.apk"], capture_output=True, text=True).stdout)
-sh("settings", "put", "global", "auto_time", "0"); sh("cmd", "alarm", "set-timezone", "Europe/Stockholm"); sh("settings", "put", "system", "time_12_24", "24")
+sh("settings", "put", "global", "auto_time", "0"); 
+for _ in range(20):                                             # a phone that has just started does not always listen
+    sh("cmd", "alarm", "set-timezone", "Europe/Stockholm")
+    if "Stockholm" in sh("getprop", "persist.sys.timezone"): break
+    time.sleep(2)
+else: sys.exit("the time zone could not be set")
+sh("settings", "put", "system", "time_12_24", "24")
 sh("date", "122312052026.00"); sh("am", "broadcast", "-a", "android.intent.action.TIME_SET")
 sh("cmd", "locale", "set-app-locales", PKG, "--locales", "sv-SE")
 print(sh("am", "start", "-W", "-n", PKG + "/.MainActivity")); time.sleep(4); shot("1-land")
