@@ -52,6 +52,7 @@ jobs:
           APP="mac/build/Prayer Times.app/Contents/MacOS/PrayerTimes"
           "$APP" --check tests/reference.txt
           mkdir pictures; "$APP" --pictures "$PWD/pictures"
+          open "mac/build/Prayer Times.app"; sleep 6; pgrep -x PrayerTimes; screencapture -x pictures/screen.png || true
           ditto -c -k --norsrc --noextattr --keepParent "mac/build/Prayer Times.app" PrayerTimes-macOS.zip
           mv mac/build/PrayerTimes.dmg .
       - uses: actions/upload-artifact@v4

@@ -1,0 +1,55 @@
+<p align="center"><img src="mac/icon.iconset/icon_128x128.png" width="96" alt=""></p>
+<h1 align="center">Prayer Times</h1>
+<p align="center">Prayer times for over 32,000 cities all over the world, with a countdown to the next prayer.<br>Free and open source, for Linux, Windows and Mac. Works without internet.</p>
+
+<p align="center"><img src="docs/linux.png" alt="Choose a country, choose a city, and see the times"></p>
+
+## Download
+
+| | |
+|---|---|
+| **Windows 10 / 11** | [PrayerTimes.exe](https://github.com/Dazfasta/prayer-times/releases/latest/download/PrayerTimes.exe) – one file, nothing to install |
+| **macOS 13 or newer** (Apple silicon and Intel) | [PrayerTimes.dmg](https://github.com/Dazfasta/prayer-times/releases/latest/download/PrayerTimes.dmg) – open it and drag the app to Applications |
+| **Ubuntu 24.04+, Debian 13+, Mint 22+** | the `.deb` on the [release page](https://github.com/Dazfasta/prayer-times/releases/latest) |
+| **Fedora, openSUSE** | the `.rpm` on the [release page](https://github.com/Dazfasta/prayer-times/releases/latest) |
+| **Arch and others** | `git clone https://github.com/Dazfasta/prayer-times && ./prayer-times/install.sh` |
+
+The app is not signed, so the first time:
+**Windows** says "Windows protected your PC": press *More info*, then *Run anyway*.
+**Mac**: open it once, then go to *System Settings → Privacy & Security* and press *Open Anyway*.
+
+## What it does
+
+- **Country first, then city**, with search. 246 countries and territories.
+- **The city's own time**, summer time included. If you follow a city far away, its clock is shown too.
+- **The usual method for each country** is chosen for you: Umm al-Qura, Diyanet, Karachi, Egypt, ISNA, Muslim World League and more. You can pick another one, and later Asr (Hanafi).
+- **A reminder** when it is time to pray.
+- **Small**: a widget on the desktop in Windows, the menu bar on Mac, a little window on Linux that folds to just the countdown.
+- **Private**: no account, no ads, no tracking. It only goes online to ask GitHub for a new version.
+- English and Swedish.
+
+<p align="center"><img src="docs/windows.png" width="46%" alt="On the Windows desktop"> <img src="docs/mac.png" width="46%" alt="On Mac"></p>
+
+## About the times
+
+The times are **calculated** from the position of the sun. Your mosque may use its own timetable and differ by some minutes. If it does, follow your mosque.
+
+- With the Muslim World League method, the times were compared with [islam.nu](https://www.islam.nu/bonetider/) for six Swedish cities on 550 days in winter and summer. Most were the same and none differed by more than two minutes. Other methods follow their published angles and have not been compared with an official timetable yet. **Please [tell me](https://github.com/Dazfasta/prayer-times/issues) if your city is wrong**, and by how much.
+- **Light nights:** where the sky never gets dark enough, Fajr and Isha are at most a part of the night from sunrise and sunset (the angle divided by 60).
+- **Midnight sun and polar night:** the times follow the nearest latitude where the sun rises and sets that day. The app tells you when it does this.
+
+## How it is made
+
+The ideas, the design choices and the testing are mine. The code is written with AI (Claude): Python and GTK 4 on Linux, C# on Windows, Swift on Mac. The three versions are checked against the same 3,000 times at every change.
+
+The city list comes from [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), shortened and with some names changed.
+
+## Support
+
+If it is useful to you: <a href="https://ko-fi.com/dazfasta">Ko-fi</a>, or a ⭐ so that others find it.
+
+Also by me: [Hypermouse](https://github.com/Dazfasta/hypermouse) (mouse buttons) and [Dayscape](https://github.com/Dazfasta/dayscape) (wallpapers that follow the sun).
+
+## License
+
+[GPL-3.0-or-later](LICENSE)
