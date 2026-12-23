@@ -1,5 +1,9 @@
 # Changelog
 
+## Next version
+
+- Windows: the menus no longer watch the mouse to know when to close. Windows tells them instead
+
 ## 0.2.4 – 2026-12-23
 
 - The alarm and the notification are **off until you turn them on** with the bell

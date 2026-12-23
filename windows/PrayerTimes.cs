@@ -459,21 +459,15 @@ class Widget : Window
         TextElement.SetFontFamily(meny.Child, FontFamily);
         ((FrameworkElement)meny.Child).FlowDirection = L.Way;
         meny.IsOpen = true;
-        // Without focus WPF does not notice clicks outside, so look for them here.
+        // The widget itself never takes focus, so the menu does: Windows then tells it when somebody clicks elsewhere.
         var egen = meny;
-        GetAsyncKeyState(1); GetAsyncKeyState(2);
-        var vakt = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(40) };
-        vakt.Tick += delegate
+        var kalla = (HwndSource)PresentationSource.FromVisual(egen.Child);
+        kalla.AddHook(delegate(IntPtr h, int msg, IntPtr w, IntPtr l, ref bool klar)
         {
-            if (!egen.IsOpen) { vakt.Stop(); return; }
-            bool klick = (GetAsyncKeyState(1) | GetAsyncKeyState(2)) != 0;
-            POINT p;
-            if (!klick || !GetCursorPos(out p)) return;
-            var barn = (FrameworkElement)egen.Child;
-            var q = barn.PointFromScreen(new Point(p.X, p.Y));
-            if (q.X < 0 || q.Y < 0 || q.X > barn.ActualWidth || q.Y > barn.ActualHeight) egen.IsOpen = false;
-        };
-        vakt.Start();
+            if (msg == 6 && ((long)w & 0xFFFF) == 0) Dispatcher.BeginInvoke(new Action(delegate { egen.IsOpen = false; }));      // WM_ACTIVATE: not active any more
+            return IntPtr.Zero;
+        });
+        SetForegroundWindow(kalla.Handle);
     }
 
     // A thin dark scroll bar instead of the white one.
@@ -1013,7 +1007,7 @@ class Widget : Window
     [DllImport("user32.dll")] static extern int GetWindowLong(IntPtr h, int i);
     [DllImport("user32.dll")] static extern int SetWindowLong(IntPtr h, int i, int v);
     [DllImport("user32.dll")] static extern bool GetCursorPos(out POINT p);
-    [DllImport("user32.dll")] static extern short GetAsyncKeyState(int k);
+    [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
     [DllImport("user32.dll")] static extern IntPtr GetWindow(IntPtr h, uint c);
     [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
     [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
