@@ -296,7 +296,9 @@ public final class MainActivity extends Activity {
     private Dialog sheet(LinearLayout box) {
         Dialog d = new Dialog(this, R.style.Sheet); box.setPadding(dp(22), dp(16), dp(22), dp(20));
         ScrollView v = new ScrollView(this); v.setVerticalScrollBarEnabled(false); v.addView(box); side(v); v.setOnApplyWindowInsetsListener((x, i) -> { inset(x, i, false); return i; });
-        d.setContentView(v); Window w = d.getWindow(); w.setGravity(Gravity.BOTTOM); w.setLayout(-1, -2); w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+        d.setContentView(v); Window w = d.getWindow(); w.setGravity(Gravity.BOTTOM); w.setLayout(-1, -2);
+        if (Build.VERSION.SDK_INT >= 30) { w.setDecorFitsSystemWindows(false); WindowManager.LayoutParams a = w.getAttributes(); a.setFitInsetsTypes(0); w.setAttributes(a); }       // down to the edge
+        w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         return d;
     }
     private void edges(Window w, View box) {
