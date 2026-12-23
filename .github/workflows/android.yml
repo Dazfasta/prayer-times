@@ -28,7 +28,7 @@ jobs:
           echo no | avdmanager create avd -n p -k "$I" -d pixel_7 > /dev/null
           (emulator -avd p -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 > emulator.txt 2>&1 &)
           sleep 5; timeout 240 adb wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 2; done' || { tail -30 emulator.txt; exit 1; }
-          adb root; sleep 8; adb wait-for-device; adb shell input keyevent 82
+          for i in 1 2 3 4 5; do adb wait-for-device root && break; sleep 5; done; sleep 8; adb wait-for-device; adb shell input keyevent 82
           python3 android/test/phone.py && adb uninstall io.github.dazfasta.prayertimes && JAVA_HOME=$JAVA_HOME_17_X64 PATH=$JAVA_HOME_17_X64/bin:$PATH python3 android/test/update.py
       - if: always()
         uses: actions/upload-artifact@v4
