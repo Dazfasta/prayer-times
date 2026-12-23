@@ -1,6 +1,6 @@
 # Changelog
 
-## Next version
+## 0.2.5 – 2026-12-23
 
 - Windows: the menus no longer watch the mouse to know when to close. Windows tells them instead
 

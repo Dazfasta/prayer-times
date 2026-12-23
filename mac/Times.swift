@@ -1,7 +1,7 @@
 // Prayer times worked out on the computer. The same code as src/times.py; tests/reference.txt keeps them equal.
 import Foundation
 
-let VERSION = "0.2.4"
+let VERSION = "0.2.5"
 let PRAYERS = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"]
 
 struct Method { let id, name: String; let fajr, isha, ishaMin, maghrib: Double; let add: [Double] }
