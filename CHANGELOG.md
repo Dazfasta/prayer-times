@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 – 2026-12-23
+
+- 22 languages. The app follows the computer's language, or you choose one yourself
+- Arabic, Persian and Urdu are shown from right to left
+- Countries and larger cities have their own names in each language, and you can search with them: مكة, Мекка, Mekke or Makkah
+- The name of your city follows the language
+- A donate button
+
 ## 0.1.0 – 2026-12-23
 
 The first version, for Linux, Windows and Mac.

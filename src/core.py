@@ -1,41 +1,14 @@
 """Settings, the city list and the words. No GTK here, so the reminder helper stays small."""
-import datetime, json, os, unicodedata
+import datetime, functools, json, os, unicodedata
 import times
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 APP_ID = "io.github.dazfasta.PrayerTimes"
 SRC = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(SRC, "..", "data", "cities.txt")
+DATA = os.path.join(SRC, "..", "data")
 CONF_DIR = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "prayer-times")
 CONF = os.path.join(CONF_DIR, "settings.json")
 AUTOSTART = os.path.join(os.path.dirname(CONF_DIR), "autostart", APP_ID + ".Reminder.desktop")
-
-SV = {
-    "Prayer Times": "Bönetider", "Sunrise": "Soluppgång", "Dhuhr": "Duhur", "Isha": "Ishâ",
-    "Next: {p} at {t}": "Nästa: {p} kl {t}", "Next: {p} tomorrow at {t}": "Nästa: {p} i morgon kl {t}",
-    "It is time for {p}": "Det är dags för {p}", "Choose a country": "Välj land", "Choose a city": "Välj stad",
-    "Search country": "Sök land", "Search city": "Sök stad", "Nothing found": "Hittade inget",
-    "Try another spelling, or a larger town nearby.": "Prova en annan stavning eller en större stad i närheten.",
-    "Near you": "Nära dig", "Settings": "Inställningar", "Calculation": "Beräkning",
-    "Method": "Metod", "Automatic ({m})": "Automatisk ({m})", "Later Asr (Hanafi)": "Senare Asr (hanafi)",
-    "When a shadow is twice as long as the object": "När skuggan är dubbelt så lång som föremålet",
-    "12-hour clock": "12-timmarsklocka", "Reminder at each prayer": "Påminnelse vid varje bön",
-    "Also when the window is closed, and after you log in": "Även när fönstret är stängt och efter inloggning",
-    "Language": "Språk", "Automatic": "Automatiskt", "Show less": "Visa mindre", "Show more": "Visa mer",
-    "Times are calculated. Your mosque may differ by some minutes.": "Tiderna är uträknade. Din moské kan skilja några minuter.",
-    "The sun does not rise or set there today, so the times follow the nearest place where it does.":
-        "Solen går inte upp eller ner där i dag, så tiderna följer närmaste plats där den gör det.",
-    "Version {v} is ready": "Version {v} finns", "Update": "Uppdatera", "Check for updates": "Sök efter uppdateringar",
-    "Prayer Times looks for new versions by itself": "Bönetider letar själv efter nya versioner",
-    "Looking…": "Letar…", "You have the latest version": "Du har den senaste versionen", "No answer. Check your internet.": "Inget svar. Kolla ditt internet.",
-    "Downloading… {p} %": "Laddar ner… {p} %", "Installing…": "Installerar…", "The update failed. Nothing was changed.": "Uppdateringen gick inte. Inget är ändrat.",
-    "Open Prayer Times to update.": "Öppna Bönetider för att uppdatera.",
-    "City list: GeoNames (CC BY 4.0)": "Stadslista: GeoNames (CC BY 4.0)",
-}
-DAYS = {"en": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split(),
-        "sv": "måndag tisdag onsdag torsdag fredag lördag söndag".split()}
-MONTHS = {"en": "January February March April May June July August September October November December".split(),
-          "sv": "januari februari mars april maj juni juli augusti september oktober november december".split()}
 
 DEFAULTS = {"city": None, "method": "auto", "hanafi": None, "h12": False, "remind": True, "lang": "auto", "small": False, "told": ""}
 
@@ -64,18 +37,60 @@ def save(c):
     os.replace(tmp, CONF)
 
 
+@functools.cache
+def languages():
+    """{code: Lang} from data/lang.txt: a line that begins with @ for each language, then its words in the same order as in English."""
+    out = {}
+    with open(os.path.join(DATA, "lang.txt"), encoding="utf-8") as f:
+        for block in f.read()[1:].split("\n@"):
+            out[block.split("|", 1)[0]] = Lang(block)
+    return out
+
+
+class Lang:
+    def __init__(self, block):
+        self.block = block
+        self.code, self.name, way = block.split("|", 3)[:3]
+        self.rtl = way == "rtl"
+
+    @functools.cached_property
+    def lines(self):
+        return self.block.rstrip("\n").split("\n")
+
+    @functools.cached_property
+    def words(self):
+        return dict(zip(languages()["en"].lines[1:], self.lines[1:]))
+
+    def __call__(self, s, *a):
+        s = self.words.get(s, s)
+        return s.format(*a) if a else s
+
+    def date(self, d):
+        way, days, months = self.lines[0].split("|")[5:8]
+        return way.format(days.split(",")[d.weekday()], d.day, months.split(",")[d.month - 1])
+
+    def clock(self, h, m, h12):
+        if not h12:
+            return f"{h:02d}:{m:02d}"
+        half, t = self.lines[0].split("|")[3 if h < 12 else 4], f"{(h + 11) % 12 + 1}:{m:02d}"
+        return half + t if self.code == "zh" else f"{t} {half}"
+
+
 def lang(c):
-    if c["lang"] in ("en", "sv"):
+    if c["lang"] in languages():
         return c["lang"]
     env = next((os.environ[k] for k in ("LC_ALL", "LC_MESSAGES", "LANG") if os.environ.get(k)), "en")
-    return "sv" if env.startswith("sv") else "en"
+    env = env.split("_")[0].split(".")[0].split("@")[0]
+    env = {"hr": "bs", "in": "id"}.get(env, env)
+    return env if env in languages() else "en"
 
 
 def words(c):
-    return (lambda s: SV.get(s, s)) if lang(c) == "sv" else (lambda s: s)
+    return languages()[lang(c)]
 
 
-FOLD = str.maketrans({"ø": "o", "ł": "l", "đ": "d", "ı": "i", "æ": "ae", "ß": "ss", "‘": None, "’": None, "ʻ": None, "'": None, "`": None})
+FOLD = str.maketrans({"ø": "o", "ł": "l", "đ": "d", "ı": "i", "æ": "ae", "ß": "ss", "‘": None, "’": None, "ʻ": None, "'": None, "`": None,
+                      "ى": "ي", "ی": "ي", "ک": "ك", "ة": "ه", "ہ": "ه", "ۃ": "ه", "ـ": None, "\u200c": " "})
 
 
 def plain(s):
@@ -83,31 +98,81 @@ def plain(s):
 
 
 def order(s, lang):
-    """Sort key: in Swedish å, ä and ö come last."""
+    """Sort key: in Swedish å, ä and ö come last, and in other alphabets the names that are only known in Latin letters."""
+    if lang in ("ar", "fa", "ur", "ru", "hi", "bn", "zh") and s[:1] < "\u0370":
+        return "\uffff" + plain(s)
     if lang == "sv":
         s = s.lower().replace("å", "z\x7e1").replace("ä", "z\x7e2").replace("ö", "z\x7e3")
     return plain(s)
 
 
-def countries():
-    """[{code, en, sv, method, hanafi, cities: [raw lines]}] and the zone names."""
+def countries(lang="en"):
+    """[{code, en, name, method, hanafi, cities: [City]}] and the zone names."""
+    names, land = {}, {}
+    if lang != "en":
+        with open(os.path.join(DATA, "names", lang + ".txt"), encoding="utf-8") as f:
+            for line in f.read().split("\n"):
+                if line.startswith("#"):
+                    code, name = line[1:].split("|")
+                    land = names[code] = {"": name}
+                elif line:
+                    i, name = line.split(";")
+                    land[int(i)] = name
     out, zones = [], []
-    with open(DATA, encoding="utf-8") as f:
+    with open(os.path.join(DATA, "cities.txt"), encoding="utf-8") as f:
         for line in f.read().split("\n"):
             if line.startswith("@"):
                 zones = line[1:].split(",")
             elif line.startswith("#"):
-                code, en, sv, method, hanafi = line[1:].split("|")
-                out.append({"code": code, "en": en, "sv": sv, "method": method, "hanafi": hanafi == "1", "cities": []})
+                code, en, _sv, method, hanafi = line[1:].split("|")
+                own = names.get(code, {})
+                out.append({"code": code, "en": en, "name": own.get("", en), "own": own, "method": method, "hanafi": hanafi == "1", "cities": []})
             elif line:
                 out[-1]["cities"].append(line)
     return out, zones
 
 
-def city(country, line, zones):
+def find_key(name):
+    """What the search looks in: Arabic names can be found with and without the article."""
+    p = plain(name)
+    return p + "".join(" " + w[2:] for w in p.split() if w.startswith("ال") and len(w) > 4)
+
+
+def cities(country, w):
+    """[(name in this language, text to search in, raw line)]"""
+    own, raw = country["own"], [l.split(";") for l in country["cities"]]
+    by = {}
+    for i, p in enumerate(raw):
+        by.setdefault(p[0].split(" (near ")[0], own.get(i))
+    out = []
+    for i, p in enumerate(raw):
+        name, _x, near = p[0].partition(" (near ")
+        shown = own.get(i, name)
+        if near:
+            shown = w("{0} (near {1})", shown, by.get(near[:-1]) or near[:-1])
+        out.append((shown, (find_key(shown) + " " if i in own else "") + plain(p[0]) + " " + (p + [""])[4], country["cities"][i]))
+    return out
+
+
+def city(country, line, zones, name, lang):
     p = line.split(";")
-    return {"name": p[0], "lat": float(p[1]), "lon": float(p[2]), "tz": zones[int(p[3])], "country": country["code"],
-            "method": country["method"], "hanafi": country["hanafi"]}
+    return {"name": name, "lat": float(p[1]), "lon": float(p[2]), "tz": zones[int(p[3])], "country": country["code"],
+            "method": country["method"], "hanafi": country["hanafi"], "lang": lang}
+
+
+def rename_city(c):
+    """The chosen city's name follows the language."""
+    ct, l = c["city"], lang(c)
+    if not ct or ct.get("lang") == l:
+        return
+    for land in countries(l)[0]:
+        if land["code"] == ct.get("country"):
+            for name, _f, line in cities(land, words(c)):
+                p = line.split(";")
+                if (float(p[1]), float(p[2])) == (ct["lat"], ct["lon"]):
+                    ct["name"] = name
+    ct["lang"] = l
+    save(c)
 
 
 def method(c):
@@ -135,9 +200,9 @@ class Now:
         self.next_at = after[0][0] if self.tomorrow else self.six[self.next]
         self.next_i = 0 if self.tomorrow else self.next
 
-    def clock(self, t, h12=False):
+    def clock(self, t, c):
         d = datetime.datetime.fromtimestamp(t, self.tz)
-        return f"{(d.hour + 11) % 12 + 1}:{d.minute:02d} {'AM' if d.hour < 12 else 'PM'}" if h12 else f"{d.hour:02d}:{d.minute:02d}"
+        return words(c).clock(d.hour, d.minute, c["h12"])
 
 
 def set_autostart(on):

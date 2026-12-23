@@ -14,7 +14,7 @@ A.set_flags(A.get_flags() | app.Gio.ApplicationFlags.NON_UNIQUE)
 def shot(name):
     w = A.props.active_window
     d = getattr(w, "dlg", None)
-    if d and d.get_root() and name in ("countries", "cities", "search", "none", "settings"):
+    if d and d.get_root() and name.split("-")[-1] in ("countries", "cities", "search", "none", "settings"):
         w = d.get_root()
     W, H = w.get_width(), w.get_height()
     s = Gtk.Snapshot()
@@ -24,10 +24,17 @@ def shot(name):
 
 def city(land, name):
     w = A.props.active_window
-    lands, zones = core.countries()
-    l = next(l for l in lands if l["code"] == land)
-    w.c["city"] = core.city(l, next(x for x in l["cities"] if x.startswith(name + ";")), zones)
+    l = core.lang(w.c)
+    lands, zones = core.countries(l)
+    land = next(x for x in lands if x["code"] == land)
+    n, _f, line = next(x for x in core.cities(land, w.w) if x[2].startswith(name + ";"))
+    w.c["city"] = core.city(land, line, zones, n, l)
     w.put("small", False)
+
+
+def lang(l):
+    w = A.props.active_window
+    w.put("lang", l); w.speak(); w.build(); w.show_now(app.time.time())
 
 
 def steps():
@@ -42,7 +49,15 @@ def steps():
     w().settings(); yield "settings"
     w().dlg.close(); city("SE", "Kiruna"); yield "kiruna"
     w().set_small(True); yield "small"
-    w().set_small(False); w().put("h12", True); w().put("lang", "sv"); w().w = core.words(w().c); w().build(); w().show_now(app.time.time()); yield "sv12"
+    w().set_small(False); w().put("h12", True); lang("sv"); yield "sv12"
+    lang("ar"); city("SA", "Makkah"); yield "ar"
+    w().choose(); yield "ar-countries"
+    w().pick_land(next(l for l in w().lands if l["code"] == "SA")); yield "ar-cities"
+    w().dlg.get_child().get_visible_page().search.set_text("رياض"); yield "ar-search"
+    w().dlg.close(); w().settings(); yield "ar-settings"
+    w().dlg.close(); w().put("h12", False)
+    for l in core.languages():
+        lang(l); yield "l-" + l
 
 
 g = steps()

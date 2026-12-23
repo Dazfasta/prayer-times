@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths-ignore: ["**.md", "docs/**"]
   pull_request:
+  workflow_dispatch:
   release:
     types: [published]
 permissions:
@@ -44,9 +45,10 @@ jobs:
         shell: bash
         run: gh release upload "$TAG" windows/PrayerTimes.exe --clobber
   macos:
-    runs-on: macos-26      # the first one that knows Liquid Glass
+    runs-on: macos-15-intel      # builds for both kinds; shorter queue than Apple silicon
     steps:
       - uses: actions/checkout@v4
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"      # the first one that knows Liquid Glass
       - run: |
           mac/build.sh
           APP="mac/build/Prayer Times.app/Contents/MacOS/PrayerTimes"

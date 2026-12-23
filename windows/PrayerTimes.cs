@@ -24,8 +24,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("Prayer Times")]
 [assembly: AssemblyProduct("Prayer Times")]
 [assembly: AssemblyDescription("Prayer times for cities all over the world")]
-[assembly: AssemblyVersion("0.1.0.0")]
-[assembly: AssemblyFileVersion("0.1.0.0")]
+[assembly: AssemblyVersion("0.2.0.0")]
+[assembly: AssemblyFileVersion("0.2.0.0")]
 
 static class Program
 {
@@ -62,6 +62,12 @@ static class Program
             if (got != string.Join(" ", p.Skip(6))) { wrong++; if (wrong < 9) log.AppendLine(line + " -> " + got); }
         }
         var all = World.Load();
+        foreach (var l in L.Languages.ToList())                  // every language: all words there, all names readable
+        {
+            L.Use(l.Item1);
+            if (L.T("Donate") == "Donate" && L.Code != "en" || World.Load().Sum(x => x.Cities.Count(y => y.Label != "")) != all.Sum(x => x.Cities.Count)) { wrong++; log.AppendLine("language " + l.Item1); }
+            L.Date(DateTime.Now);
+        }
         File.WriteAllText(result, n + " checked, " + wrong + " wrong, " + all.Count + " countries, " + all.Sum(x => x.Cities.Count) + " cities\r\n" + log);
     }
 }
@@ -82,26 +88,50 @@ static class Store
     }
 }
 
+// The words come from data/lang.txt: a line that begins with @ for each language, then its words in the same order as in English.
 static class L
 {
-    static readonly Dictionary<string, string> Sv = new Dictionary<string, string> {
-        { "Prayer Times", "Bönetider" }, { "Sunrise", "Soluppgång" }, { "Dhuhr", "Duhur" }, { "Isha", "Ishâ" },
-        { "Next: {0} at {1}", "Nästa: {0} kl {1}" }, { "Next: {0} tomorrow at {1}", "Nästa: {0} i morgon kl {1}" },
-        { "It is time for {0}", "Det är dags för {0}" }, { "Choose a country", "Välj land" }, { "Choose a city", "Välj stad" },
-        { "Search country", "Sök land" }, { "Search city", "Sök stad" }, { "Nothing found. Try another spelling, or a larger town nearby.", "Hittade inget. Prova en annan stavning eller en större stad i närheten." },
-        { "Near you", "Nära dig" }, { "Settings", "Inställningar" }, { "Method", "Beräkningsmetod" }, { "Automatic ({0})", "Automatisk ({0})" },
-        { "Later Asr (Hanafi)", "Senare Asr (hanafi)" }, { "12-hour clock", "12-timmarsklocka" }, { "Start with Windows", "Starta med Windows" },
-        { "Language: English", "Språk: svenska" }, { "Quit", "Avsluta" }, { "Close", "Stäng" }, { "Show more or less", "Visa mer eller mindre" }, { "Back", "Tillbaka" },
-        { "Version {0} is ready – update", "Version {0} finns – uppdatera" }, { "Downloading… {0} %", "Laddar ner… {0} %" },
-        { "The update failed. Nothing was changed.", "Uppdateringen gick inte. Inget är ändrat." }, { "Check for updates", "Sök efter uppdateringar" },
-        { "You have the latest version", "Du har den senaste versionen" }, { "No answer. Check your internet.", "Inget svar. Kolla ditt internet." }, { "Looking…", "Letar…" },
-        { "Sound at each prayer", "Ljud vid varje bön" },
-        { "Times are calculated. Your mosque may differ by some minutes.", "Tiderna är uträknade. Din moské kan skilja några minuter." },
-        { "The sun does not rise or set there today, so the times follow the nearest place where it does.", "Solen går inte upp eller ner där i dag, så tiderna följer närmaste plats där den gör det." }
-    };
-    public static bool Swedish;
-    public static CultureInfo Culture { get { return new CultureInfo(Swedish ? "sv-SE" : "en-GB"); } }
-    public static string T(string s) { string t; return Swedish && Sv.TryGetValue(s, out t) ? t : s; }
+    static readonly List<string[]> all = World.Text("lang.txt").Replace("\r", "").Substring(1).Split(new[] { "\n@" }, StringSplitOptions.None).Select(b => b.TrimEnd('\n').Split('\n')).ToList();
+    static readonly Dictionary<string, string> words = new Dictionary<string, string>();
+    static string[] head = all[0][0].Split('|');
+    public static string Code { get { return head[0]; } }
+    public static bool Rtl { get { return head[2] == "rtl"; } }
+    public static FlowDirection Way { get { return Rtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight; } }
+    public static IEnumerable<Tuple<string, string>> Languages { get { return all.Select(b => { var h = b[0].Split('|'); return Tuple.Create(h[0], h[1]); }); } }
+
+    public static void Use(string code)
+    {
+        if (code == "")
+        {
+            code = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+            if (code == "hr") code = "bs";
+        }
+        var b = all.FirstOrDefault(x => x[0].StartsWith(code + "|", StringComparison.Ordinal)) ?? all[0];
+        head = b[0].Split('|');
+        words.Clear();
+        for (int n = 1; n < b.Length; n++) words[all[0][n]] = b[n];
+    }
+    public static string T(string s) { string t; return words.TryGetValue(s, out t) ? t : s; }
+
+    public static string Date(DateTime d)
+    {
+        return string.Format(CultureInfo.InvariantCulture, head[5], head[6].Split(',')[((int)d.DayOfWeek + 6) % 7], d.Day, head[7].Split(',')[d.Month - 1]);
+    }
+    public static string Clock(DateTime d, bool h12)
+    {
+        if (!h12) return d.ToString("HH:mm", CultureInfo.InvariantCulture);
+        var t = (d.Hour + 11) % 12 + 1 + ":" + d.Minute.ToString("00", CultureInfo.InvariantCulture);
+        var half = head[d.Hour < 12 ? 3 : 4];
+        return Code == "zh" ? half + t : t + " " + half;
+    }
+    // names that are only known in Latin letters come last in other alphabets
+    public static List<T1> Sort<T1>(IEnumerable<T1> list, Func<T1, string> name)
+    {
+        StringComparer c;
+        try { c = StringComparer.Create(new CultureInfo(Code), true); } catch (ArgumentException) { c = StringComparer.InvariantCultureIgnoreCase; }
+        bool other = "ar fa ur ru hi bn zh".Split(' ').Contains(Code);
+        return list.OrderBy(x => other && name(x)[0] < 0x370 ? 1 : 0).ThenBy(name, c).ToList();
+    }
 }
 
 // Looks for a new version on GitHub by itself, and swaps the exe when asked to.
@@ -252,7 +282,7 @@ class Widget : Window
         testAnim = i >= 0 && i + 1 < args.Length ? args[i + 1] : null;
 
         var sprak = Store.Get("lang");
-        L.Swedish = sprak == "sv" || (sprak == "" && CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "sv");
+        L.Use(sprak);
         metod = Store.Get("method"); if (metod == "") metod = "auto";
         hanafi = Store.Get("hanafi");
         h12 = Store.Get("h12") == "1";
@@ -416,6 +446,7 @@ class Widget : Window
             }
         };
         TextElement.SetFontFamily(meny.Child, FontFamily);
+        ((FrameworkElement)meny.Child).FlowDirection = L.Way;
         meny.IsOpen = true;
         // Without focus WPF does not notice clicks outside, so look for them here.
         var egen = meny;
@@ -460,9 +491,10 @@ class Widget : Window
             Val(L.T("Later Asr (Hanafi)"), Hanafi, delegate { hanafi = Hanafi ? "0" : "1"; Store.Set("hanafi", hanafi); RaknaOm(); }),
             Val(L.T("12-hour clock"), h12, delegate { h12 = !h12; Store.Set("h12", h12 ? "1" : "0"); RaknaOm(); }),
             Val(L.T("Sound at each prayer"), Store.Get("sound") != "0", delegate { Store.Set("sound", Store.Get("sound") == "0" ? "1" : "0"); }),
-            Val(L.T("Start with Windows"), Autostart(), delegate { SattAutostart(!Autostart()); }),
-            Val(L.Swedish ? "Switch to English" : "Byt till svenska", false, delegate { L.Swedish = !L.Swedish; Store.Set("lang", L.Swedish ? "sv" : "en"); Sprak(); RaknaOm(); }),
+            Val(L.T("Start at login"), Autostart(), delegate { SattAutostart(!Autostart()); }),
+            Val(L.T("Language") + "…", false, SprakMeny),
             Val(L.T("Check for updates") + "  (" + Updater.Mine + ")", false, delegate { Leta(true); }),
+            Val(L.T("Donate") + "  ♥", false, delegate { try { System.Diagnostics.Process.Start("https://ko-fi.com/dazfasta"); } catch (Exception) { } }),
             Val(L.T("Quit"), false, Avsluta)
         }, PlacementMode.MousePoint);
     }
@@ -477,6 +509,17 @@ class Widget : Window
             Visa(box, val, PlacementMode.Bottom);
         }));
     }
+    void SprakMeny()
+    {
+        Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(delegate
+        {
+            var nu = Store.Get("lang");
+            var val = new List<Tuple<string, bool, Action>> { Val(L.T("Automatic"), nu == "", delegate { SattSprak(""); }) };
+            foreach (var l in L.Languages) { var kod = l.Item1; val.Add(Val(l.Item2, nu == kod, delegate { SattSprak(kod); })); }
+            Visa(box, val, PlacementMode.Bottom);
+        }));
+    }
+    void SattSprak(string kod) { Store.Set("lang", kod); L.Use(kod); Sprak(); RaknaOm(); }
     void SattMetod(string id) { metod = id; Store.Set("method", id); RaknaOm(); }
     bool Hanafi { get { return hanafi == "" ? landHanafi : hanafi == "1"; } }
 
@@ -532,12 +575,29 @@ class Widget : Window
         stad = p[0]; lat = a; lon = b; zonNamn = p[3]; landMetod = p[4]; landHanafi = p[5] == "1"; zon = z;
     }
 
+    // The chosen city's name follows the language.
+    void StadPaSprak()
+    {
+        if (zon == null || Store.Get("citylang") == L.Code) return;
+        foreach (var c in World.Load())
+            foreach (var t in c.Cities)
+                if (t.Lat == lat && t.Lon == lon && World.ZoneNames[t.Zone] == zonNamn) { SparaStad(c, t); return; }
+    }
+    void SparaStad(Country c, City t)
+    {
+        Store.Set("city", string.Format(CultureInfo.InvariantCulture, "{0}|{1}|{2}|{3}|{4}|{5}", t.Label, t.Lat, t.Lon, World.ZoneNames[t.Zone], c.Method, c.Hanafi ? 1 : 0));
+        Store.Set("citylang", L.Code);
+        LasStad();
+    }
+
     void UppdateraTitel() { title.Text = (zon == null ? L.T("Choose a city") : stad) + " ▾"; }
 
     void Sprak()
     {
         for (int n = 0; n < 6; n++) names[n].Text = L.T(Times.Names[n]);
-        stangKnapp.ToolTip = L.T("Close"); fallKnapp.ToolTip = L.T("Show more or less"); stadKnapp.ToolTip = L.T("Choose a city");
+        box.FlowDirection = L.Way;
+        StadPaSprak();
+        stangKnapp.ToolTip = L.T("Close"); fallKnapp.ToolTip = L.T(compact ? "Show more" : "Show less"); stadKnapp.ToolTip = L.T("Choose a city");
         note.Text = L.T("The sun does not rise or set there today, so the times follow the nearest place where it does.");
         box.ToolTip = null;
         UppdateraTitel();
@@ -548,8 +608,7 @@ class Widget : Window
         if (valjare != null) { valjare.Activate(); return; }
         valjare = new Chooser(delegate(Country c, City t)
         {
-            Store.Set("city", string.Format(CultureInfo.InvariantCulture, "{0}|{1}|{2}|{3}|{4}|{5}", t.Label, t.Lat, t.Lon, World.ZoneNames[t.Zone], c.Method, c.Hanafi ? 1 : 0));
-            LasStad();
+            SparaStad(c, t);
             UppdateraTitel();
             aktuell = -1; nowLabel.Visibility = Visibility.Collapsed;
             annonserad = Nu();
@@ -579,7 +638,7 @@ class Widget : Window
         if (svara) VisaNy(L.T("Looking…"), false);
         Updater.Look(Dispatcher, delegate(bool ok)
         {
-            if (Updater.New != null) VisaNy(string.Format(L.T("Version {0} is ready – update"), Updater.New), false);
+            if (Updater.New != null) VisaNy(string.Format(L.T("Version {0} is ready"), Updater.New) + " · " + L.T("Update"), false);
             else if (svara) VisaNy(L.T(ok ? "You have the latest version" : "No answer. Check your internet."), true);
         });
     }
@@ -632,6 +691,7 @@ class Widget : Window
         Store.Set("small", compact ? "1" : "0");
         UppdateraTitel();
         pil.Text = compact ? "" : "";
+        fallKnapp.ToolTip = L.T(compact ? "Show more" : "Show less");
         count.FontSize = compact ? 26.7 : 32;
         details.Visibility = Visibility.Visible;
         details.BeginAnimation(HeightProperty, null);
@@ -673,8 +733,7 @@ class Widget : Window
     Point dragPlats;
     string Klocka(long t)
     {
-        var d = zon.Local(t);
-        return h12 ? d.ToString("h:mm tt", CultureInfo.InvariantCulture) : d.ToString("HH:mm", CultureInfo.InvariantCulture);
+        return L.Clock(zon.Local(t), h12);
     }
 
     void Rakna(long nu)
@@ -712,7 +771,7 @@ class Widget : Window
             if (t > nu && nasta < 0) nasta = n;
             Rad(n, t <= nu, nasta == n);
         }
-        var datum = dag.Date.ToString("dddd d MMMM", L.Culture);
+        var datum = L.Date(dag.Date);
         var dar = zon.Local(nu);
         date.Text = Math.Abs((dar - DateTime.Now).TotalMinutes) > 2 ? datum + " · " + Klocka(nu) : datum;       // another time zone: show the clock there
         note.Visibility = dag.Near ? Visibility.Visible : Visibility.Collapsed;
@@ -832,7 +891,7 @@ class Chooser : Window
         ResizeMode = ResizeMode.NoResize; WindowStartupLocation = WindowStartupLocation.CenterScreen; FontFamily = new FontFamily("Segoe UI");
         var allt = new DockPanel();
         var topp = new DockPanel { Margin = new Thickness(0, 0, 0, 10) };
-        bak = Widget.Knapp(Widget.Ikon("\uE72B"), L.T("Back"));
+        bak = Widget.Knapp(Widget.Ikon(L.Rtl ? "\uE72A" : "\uE72B"), L.T("Back"));
         bak.Click += delegate { Lander(); };
         var x = Widget.Knapp(Widget.Ikon("\uE711"), L.T("Close"));
         x.Click += delegate { Close(); };
@@ -850,7 +909,7 @@ class Chooser : Window
         DockPanel.SetDock(ram, Dock.Top);
         allt.Children.Add(ram);
         tomt.Margin = new Thickness(10, 12, 10, 0); tomt.TextWrapping = TextWrapping.Wrap; tomt.Visibility = Visibility.Collapsed;
-        tomt.Text = L.T("Nothing found. Try another spelling, or a larger town nearby.");
+        tomt.Text = L.T("Nothing found") + "\n" + L.T("Try another spelling, or a larger town nearby.");
         DockPanel.SetDock(tomt, Dock.Top);
         allt.Children.Add(tomt);
         lista.Background = Brushes.Transparent; lista.BorderThickness = new Thickness(0);
@@ -872,7 +931,7 @@ class Chooser : Window
             if (k != null) Valj((Rad)k.DataContext);
         };
         allt.Children.Add(lista);
-        Content = new Border { Child = allt, Background = new SolidColorBrush(Color.FromRgb(24, 28, 36)), CornerRadius = new CornerRadius(16), Padding = new Thickness(14), BorderBrush = Widget.Vit(0.14), BorderThickness = new Thickness(1) };
+        Content = new Border { FlowDirection = L.Way, Child = allt, Background = new SolidColorBrush(Color.FromRgb(24, 28, 36)), CornerRadius = new CornerRadius(16), Padding = new Thickness(14), BorderBrush = Widget.Vit(0.14), BorderThickness = new Thickness(1) };
         sok.TextChanged += delegate { Filtrera(); };
         PreviewKeyDown += delegate(object o, KeyEventArgs e)
         {
@@ -886,13 +945,12 @@ class Chooser : Window
             else return;
             e.Handled = true;
         };
-        var ordning = StringComparer.Create(L.Culture, true);
         var alla = World.Load();
-        lander = alla.Select(c => new Rad { Text = L.Swedish ? c.Sv : c.En, Find = c.Find, Value = c }).OrderBy(r => r.Text, ordning).ToList();
+        lander = L.Sort(alla.Select(c => new Rad { Text = c.Name, Find = c.Find, Value = c }), r => r.Text);
         try
         {
             var har = alla.FirstOrDefault(c => c.Code == new RegionInfo(CultureInfo.CurrentCulture.Name).TwoLetterISORegionName);
-            if (har != null) lander.Insert(0, new Rad { Text = L.Swedish ? har.Sv : har.En, Sub = L.T("Near you"), Find = "\0", Value = har });
+            if (har != null) lander.Insert(0, new Rad { Text = har.Name, Sub = L.T("Near you"), Find = "\0", Value = har });
         }
         catch (ArgumentException) { }
         Lander();
@@ -918,11 +976,7 @@ class Chooser : Window
         if (c == null) { klar(land, (City)r.Value); Close(); return; }
         land = c;
         bak.Visibility = Visibility.Visible;
-        Sida(L.Swedish ? c.Sv : c.En, L.T("Search city"), c.Cities.Select(t =>
-        {
-            if (L.Swedish) t.Label = t.Label.Replace("(near ", "(nära ");
-            return new Rad { Text = t.Label, Find = t.Find, Value = t };
-        }).OrderBy(x => x.Text, StringComparer.Create(L.Culture, true)).ToList());
+        Sida(c.Name, L.T("Search city"), L.Sort(c.Cities.Select(t => new Rad { Text = t.Label, Find = t.Find, Value = t }), x => x.Text));
     }
 
     protected override void OnActivated(EventArgs e) { base.OnActivated(e); sok.Focus(); }

@@ -1,5 +1,25 @@
 [Desktop Entry]
 Name=Prayer Times
+Name[ar]=مواقيت الصلاة
+Name[ur]=نماز کے اوقات
+Name[fa]=اوقات نماز
+Name[tr]=Namaz Vakitleri
+Name[id]=Waktu Salat
+Name[ms]=Waktu Solat
+Name[bn]=নামাজের সময়
+Name[hi]=नमाज़ का समय
+Name[fr]=Heures de prière
+Name[de]=Gebetszeiten
+Name[es]=Horarios de oración
+Name[pt]=Horários de oração
+Name[it]=Orari di preghiera
+Name[nl]=Gebedstijden
+Name[pl]=Godziny modlitw
+Name[ru]=Время намаза
+Name[bs]=Vrijeme namaza
+Name[sq]=Kohët e namazit
+Name[so]=Waqtiyada Salaadda
+Name[zh]=礼拜时间
 Name[sv]=Bönetider
 Comment=Prayer times for cities all over the world
 Comment[sv]=Bönetider för städer i hela världen

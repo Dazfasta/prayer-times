@@ -1,0 +1,942 @@
+#AF|Afganistan
+8;Belh
+#AX|Olandska ostrva
+#AL|Albanija
+2;Drač
+21;Skadar
+1;Bulčica
+6;Đirokastra
+#DZ|Alžir
+21;Alžir
+#AS|Američka Samoa
+#AD|Andora
+#AO|Angola
+#AI|Angvila
+#AG|Antigva i Barbuda
+#AR|Argentina
+210;Resistancia
+#AM|Armenija
+18;Erevan
+10;Gjumri
+0;Abovjan
+16;Ečmijadzin
+3;Artašat
+5;Aštarak
+#AW|Aruba
+#AU|Australija
+#AT|Austrija
+20;Beč
+8;Klagenfurt
+23;Bečko Novo Mjesto
+0;Amšteta
+#AZ|Azerbejdžan
+15;Gäncä
+38;Nahičevan
+53;Şuşa
+#BS|Bahami
+#BH|Bahrein
+#BD|Bangladeš
+#BB|Barbados
+#BY|Bjelorusija
+11;Homelj
+52;Vicebsk
+26;Mahiljov
+3;Babrujsk
+29;Mazir
+48;Saligorsk
+33;Navapolack
+39;Polock
+45;Sluck
+#BE|Belgija
+32;Brisel
+6;Antwerpen
+4;Anderleht
+31;Briž
+#BZ|Belize
+4;San Pedro Town
+#BJ|Benin
+#BM|Bermuda
+#BT|Butan
+#BO|Bolivija
+#BA|Bosna i Hercegovina
+#BW|Bocvana
+#BR|Brazil
+1972;Sao Paulo
+306;Brazilija
+2263;Vitoria da Conquista
+797;Gravatai
+2243;Viamao
+#IO|Britanska Teritorija u Indijskom Okeanu
+#VG|Britanska Djevičanska ostrva
+#BN|Brunej
+#BG|Bugarska
+43;Sofija
+15;Krdžali
+47;Trgovište
+12;Goce Delčev
+#BF|Burkina Faso
+#BI|Burundi
+#KH|Kambodža
+#CM|Kamerun
+18;Buéa
+#CA|Kanada
+144;Montreal
+#CV|Zelenortska Ostrva
+#BQ|Karipska Holandija
+#KY|Kajmanska ostrva
+#CF|Centralnoafrička Republika
+#TD|Čad
+#CL|Čile
+#CN|Kina
+118;Peking
+1827;Xian
+167;Čangčun
+838;Kunšan
+#CX|Božićno ostrvo
+#CC|Kokosova (Keelingova) ostrva
+#CO|Kolumbija
+31;Bogota
+49;Cartagena de Indias
+#KM|Komori
+#CG|Kongo
+#CD|Demokratska Republika Kongo
+#CK|Kukova ostrva
+#CR|Kostarika
+22;San Jose
+#CI|Obala Slonovače
+153;San Pédro
+#HR|Hrvatska
+#CU|Kuba
+#CW|Kurasao
+#CY|Kipar
+11;Nikozija
+#CZ|Češka
+79;Prag
+54;Litomerice
+#DK|Danska
+25;Kopenhagen
+#DJ|Džibuti
+#DM|Dominika
+#DO|Dominikanska Republika
+#EC|Ekvador
+#EG|Egipat
+112;Kairo
+60;Aleksandrija
+219;Suec
+146;Ismaïlia
+84;Asuan
+199;Rozeta
+205;Šarm eš Šejh
+203;Tanis
+#SV|Salvador
+#GQ|Ekvatorijalna Gvineja
+#ER|Eritreja
+#EE|Estonija
+4;Talin
+#SZ|Esvatini
+#ET|Etiopija
+4;Adis Abeba
+70;Dese
+62;Debre Berhan
+142;Kombolča
+215;Veldija
+11;Adva
+229;Irgalem
+#FK|Folklandska ostrva
+#FO|Farska ostrva
+8;Torshavn
+3;Klaksvik
+#FJ|Fidži
+#FI|Finska
+#FR|Francuska
+445;Pariz
+421;Nica
+49;Bajona
+#GF|Francuska Gvajana
+#PF|Francuska Polinezija
+#TF|Francuske Južne Teritorije
+#GA|Gabon
+#GM|Gambija
+#GE|Gruzija
+0;Ahalcihe
+#DE|Njemačka
+586;Minhen
+255;Frankfurt
+631;Nürnberg
+544;Marburg
+254;Frankurt na Odri
+82;Budišin
+558;Meißen
+878;Waldshut
+#GH|Gana
+15;Ashiaman
+#GI|Gibraltar
+#GR|Grčka
+18;Atina
+105;Solun
+92;Pirej
+99;Rodos
+57;Komotini
+26;Krf
+98;Retimno
+72;Mitilene
+23;Hios
+#GL|Grenland
+#GD|Grenada
+#GP|Gvadalupe
+#GU|Guam
+#GT|Gvatemala
+#GG|Guernsey
+#GN|Gvineja
+#GW|Gvineja-Bisao
+#GY|Gvajana
+#HT|Haiti
+#HN|Honduras
+#HK|Hong Kong (SAR Kina)
+#HU|Mađarska
+8;Budimpešta
+12;Debrecin
+50;Miškolc
+62;Pečuh
+26;Jura
+38;Kečkemet
+72;Stolni Biograd
+78;Sambotel
+35;Kapošvar
+18;Andzabeg
+68;Šopron
+89;Jegersek
+88;Vesprim
+16;Pentela
+54;Velika Kaniža
+32;Vašrelj
+25;Đunđuš
+42;Olaš
+19;Ostrigon
+45;Komlov
+46;Makovo
+7;Jerša
+74;Senandrija
+39;Kestel
+44;Komoran
+51;Mohač
+34;Kaloča
+#IS|Island
+24;Rejkjavik
+#IN|Indija
+3406;Thane
+1076;Ghaziabad
+488;Bilaj
+26;Agratala
+#ID|Indonezija
+133;Džakarta
+#IR|Iran
+401;Teheran
+254;Mašhad
+191;Karadž
+381;Širaz
+321;Kom
+200;Kermanšah
+328;Rašt
+290;Urmija
+159;Hamadan
+25;Arak
+414;Jazd
+116;Eslamšaher
+27;Ardabil
+417;Zandžan
+49;Bandar Abas
+344;Sanandadž
+212;Horamšaher
+302;Piranšaher
+413;Jasudž
+53;Bandar-e Homeini
+#IQ|Irak
+35;Bagdad
+41;Basra
+94;Sulejmanija
+74;Nasirija
+73;Nadžaf
+9;Hila
+48;Dahuk
+18;Amara
+5;Divanija
+22;Kut
+6;Faludža
+29;Samava
+39;Bakuba
+16;Al Kaim
+53;Halabdža
+98;Tikrit
+92;Sindžar
+#IE|Irska
+10;Corcaigh
+#IM|Ostrvo Man
+#IL|Izrael
+34;Jeruzalem
+5;Ašdod
+9;Beršeba
+10;Bejt Šemeš
+60;Nazaret
+59;Naharija
+0;Ako
+98;Tiberijada
+55;Mavaseret Cijon
+97;Tel Ševa
+77;Kirjat Šmona
+33;Hura
+#IT|Italija
+445;Rim
+313;Milano
+347;Napulj
+566;Torino
+223;Genova
+197;Firenca
+564;Trst
+375;Padova
+537;Tarento
+527;Sirakuza
+575;Venecija
+#JM|Jamajka
+#JP|Japan
+1049;Tokio
+1187;Jokohama
+665;Nagoja
+220;Hirošima
+1189;Jokosuka
+812;Otsu
+288;Iseaki
+751;Odavara
+1065;Toturi
+754;Ogaki
+258;Izuka
+#JE|Jersey
+#JO|Jordan
+2;Aman
+3;Akaba
+#KZ|Kazahstan
+7;Almati
+#KE|Kenija
+#KI|Kiribati
+#XK|Kosovo
+12;Peć
+13;Podujevo
+#KW|Kuvajt
+#KG|Kirgistan
+5;Biškek
+23;Oš
+19;Žalalabat
+#LA|Laos
+#LV|Latvija
+#LB|Liban
+3;Bejrut
+15;Tir
+11;Džunije
+16;Zahle
+9;Gazije
+5;Biblos
+4;Bšari
+#LS|Lesoto
+#LR|Liberija
+#LY|Libija
+#LI|Lihtenštajn
+#LT|Litvanija
+10;Panevežis
+#LU|Luksemburg
+#MO|Makao (SAR Kina)
+2;Makao
+#MG|Madagaskar
+31;Antisrabe
+53;Andoany
+#MW|Malavi
+#MY|Malezija
+#MV|Maldivi
+1;Malé
+#ML|Mali
+#MT|Malta
+#MH|Maršalova ostrva
+#MQ|Martinik
+#MR|Mauritanija
+#MU|Mauricijus
+#YT|Majote
+#MX|Meksiko
+303;Ciudad de Mexico
+#FM|Mikronezija
+#MD|Moldavija
+6;Kišinjev
+16;Rîbnița
+8;Komrat
+#MC|Monako
+#MN|Mongolija
+20;Ulaanbaatar
+6;Čojbalsan
+#ME|Crna Gora
+#MS|Monserat
+#MA|Maroko
+92;Marakeš
+163;Tetuan
+16;Al-Hoceima
+65;Esauira
+#MZ|Mozambik
+16;Gurué
+#MM|Mijanmar
+153;Rangoon
+93;Naypyidaw
+#NA|Namibija
+#NR|Nauru
+#NP|Nepal
+27;Katmandu
+#NL|Nizozemska
+184;Haag
+#NC|Nova Kaledonija
+#NZ|Novi Zeland
+#NI|Nikaragva
+#NE|Niger
+#NG|Nigerija
+#NU|Niue
+#NF|Ostrvo Norfolk
+#KP|Sjeverna Koreja
+58;Pjongjang
+#MK|Sjeverna Makedonija
+26;Skoplje
+15;Kočani
+#MP|Sjeverna Marijanska ostrva
+#NO|Norveška
+#OM|Oman
+13;Muskat
+#PK|Pakistan
+203;Lahor
+163;Karači
+274;Pešavar
+82;Fajsalabad
+296;Ravalpindi
+101;Gudžranvala
+121;Hajderabad
+244;Muzafarabad
+102;Gudžrat
+256;Mirpur
+50;Čitral
+295;Ravalakot
+#PW|Palau
+#PS|Palestina
+32;Ramala
+17;Betlehem
+26;Jerihon
+2;Al-Karara
+#PA|Panama
+#PG|Papua Nova Gvineja
+#PY|Paragvaj
+#PE|Peru
+#PH|Filipini
+#PN|Pitkernska Ostrva
+#PL|Poljska
+298;Varšava
+117;Krakov
+199;Poznanj
+58;Gdanjsk
+316;Zabže
+14;Bielsko-Biała
+86;Jastrzębie-Zdrój
+270;Svjetohlovice
+333;Zlotuv
+#PT|Portugal
+85;Lisabon
+#PR|Porto Riko
+#QA|Katar
+#RE|Reunion
+#RO|Rumunija
+21;Bukurešt
+60;Iași
+114;Temišvar
+107;Trgovišće
+102;Sigišoara
+87;Rădăuţi
+#RU|Rusija
+480;Moskva
+679;Sankt Peterburg
+927;Jekaterinburg
+527;Nižni Novgorod
+290;Kazanj
+134;Čeljabinsk
+668;Rostov na Donu
+375;Krasnojarsk
+897;Voronjež
+838;Tjumenj
+814;Toljati
+249;Iževsk
+847;Uljanovsk
+293;Habarovsk
+918;Jaroslavlj
+445;Mahačkala
+544;Novokuznjeck
+672;Rjazanj
+49;Astrahan
+492;Naberežnije Čelni
+426;Lipeck
+131;Čeboksari
+257;Kalinjingrad
+118;Brjansk
+528;Nižnji Tagil
+38;Arhangeljsk
+746;Soči
+893;Volžski
+138;Čerepovec
+580;Orjol
+217;Grozni
+338;Komsomoljsk-na-Amuru
+940;Joškar-Ola
+790;Siktivkar
+525;Nižnjevartovsk
+549;Novorosijsk
+298;Himki
+496;Naljčik
+914;Jakutsk
+522;Nižnjekamsk
+181;Dzeržinsk
+769;Stari Oskol
+98;Blagovješčensk
+869;Veliki Novgorod
+714;Šahti
+641;Prokopjevsk
+674;Ribinsk
+95;Bijsk
+945;Južno-Sahalinsk
+190;Engeljs
+792;Sizranj
+263;Kamensk-Uraljski
+611;Petropavlovsk-Kamčatski
+540;Novočerkassk
+502;Nazranj
+670;Rubcovsk
+491;Mitišči
+855;Ussurijsk
+440;Ljuberci
+60;Balašiha
+495;Nahodka
+186;Elektrostalj
+650;Pjatigorsk
+453;Majkop
+532;Noriljsk
+24;Aljmetjevsk
+345;Koroljov
+335;Koljpino
+571;Odincovo
+514;Nevinnomisk
+607;Pervouraljsk
+265;Kamišin
+539;Novočeboksarsk
+703;Serpuhov
+297;Hasavjurt
+139;Čerkessk
+579;Orehovo-Zujevo
+4;Ačinsk
+407;Kizil
+930;Jelec
+812;Toboljsk
+723;Ščolkovo
+506;Neftejugansk
+543;Novokujbiševsk
+562;Nojabrsk
+67;Batajsk
+701;Sergijev Posad
+417;Lenjinsk Kuznjecki
+573;Oktjabrski
+554;Novotroick
+319;Kiseljovsk
+871;Velikije Luki
+649;Puškino
+42;Artjom
+845;Uhta
+295;Hanti-Mansijsk
+466;Meždurečensk
+857;Ust-Iljimsk
+959;Zelenodoljsk
+550;Novošahtinsk
+61;Balašov
+967;Željeznogorsk
+975;Žukovski
+654;Ramenskoje
+561;Novi Urengoj
+556;Novouraljsk
+968;Željeznogorsk
+468;Mičurinsk
+307;Kinešima
+121;Buguljma
+314;Kirovo-Čepeck
+200;Gatčina
+939;Jejsk
+129;Čajkovski
+854;Usolje-Sibirskoje
+926;Jegorjevsk
+31;Anžero-Sudžensk
+822;Troick
+285;Kaspijsk
+592;Ozjorsk
+937;Jessentuki
+713;Šadrinsk
+908;Viborg
+472;Mineralnije Vodi
+262;Kamensk-Šahtinski
+133;Čehov
+93;Birobidžan
+928;Jelabuga
+778;Sunža
+141;Černogorsk
+342;Kopejsk
+241;Išimbaj
+128;Čapajevsk
+834;Tujmazi
+756;Sosnovi Bor
+169;Dolgoprudni
+240;Išim
+327;Klinci
+208;Gorno-Altajsk
+126;Bujnaksk
+810;Tihvin
+429;Lobnja
+537;Novoaltajsk
+733;Šuja
+600;Pavlovski Posad
+470;Mihajlovsk
+876;Verhnjaja Pišma
+879;Vidnoje
+246;Ivantejevka
+203;Gelendžik
+439;Litkarino
+324;Kizljar
+268;Kanaš
+681;Salehard
+903;Vsevoložsk
+601;Pečora
+889;Volhov
+724;Šebekino
+143;Černjahovsk
+11;Ahtubinsk
+669;Rtiščevo
+15;Alapajevsk
+758;Sovjetsk
+22;Aleksejevka
+804;Tajšet
+821;Troick
+836;Tinda
+866;Valujki
+63;Baltijsk
+401;Kušva
+448;Malojaroslavec
+385;Kudimkar
+667;Rostov Veliki
+402;Kuvandik
+509;Nerehta
+716;Šali
+256;Kalačinsk
+786;Svjetli
+560;Novi Oskol
+935;Jenisejsk
+586;Ostaškov
+8;Agidelj
+773;Stroitelj
+199;Galič
+497;Narjan-Mar
+9;Aginskoje
+5;Ačhoj-Martan
+26;Anadir
+144;Černjanka
+#RW|Ruanda
+#WS|Samoa
+#SM|San Marino
+#ST|Sao Tome i Principe
+#SA|Saudijska Arabija
+51;Džedda
+70;Rijad
+61;Meka
+59;Medina
+43;Damam
+11;Hufuf
+12;Džubail
+54;Hubar
+44;Dahran
+#SN|Senegal
+#RS|Srbija
+5;Beograd
+#SC|Sejšeli
+#SL|Sijera Leone
+#SG|Singapur
+23;Singapur
+#SX|Sint Marten
+#SK|Slovačka
+1;Banska Bystrica
+52;Trenčin
+#SI|Slovenija
+1;Kopar
+5;Novo mesto
+#SB|Solomonska Ostrva
+#SO|Somalija
+34;Mogadiš
+39;Zeila
+#ZA|Južnoafrička Republika
+#GS|Južna Džordžija i Južna Sendvič ostrva
+#KR|Južna Koreja
+#SS|Južni Sudan
+#ES|Španija
+511;Valencija
+360;Palma de Mallorca
+152;Kordoba
+200;Vitoria
+207;Grenada
+309;Melila
+#LK|Šri Lanka
+#BL|Sveti Bartolomej
+#SH|Sveta Helena
+#KN|Sveti Kits i Nevis
+#LC|Sveta Lucija
+#MF|Sveti Martin
+#PM|Sveti Petar i Mikelon
+#VC|Sveti Vinsent i Grenadin
+#SD|Sudan
+47;Kartum
+48;Bahri
+57;Nijala
+46;Kasala
+16;Al Kadarif
+74;Vad Madani
+35;Ad Duajn
+36;Al-Fašir
+66;Sindža
+20;Al-Džunajna
+63;Senar
+7;Ad Damir
+76;Zalindži
+3;Abjej
+#SR|Surinam
+#SJ|Svalbard i Jan Mayen
+#SE|Švedska
+314;Štokholm
+205;Malme
+#CH|Švicarska
+21;Ženeva
+36;Lucern
+#SY|Sirija
+16;Halep
+31;Damask
+58;Latakija
+18;Raka
+40;Hama
+81;Tartus
+3;Hasaka
+36;Dajr az-Zaur
+8;Kamišli
+37;Duma
+14;Jarmuk
+48;Džaramana
+33;Dara
+46;Džabla
+23;Suvajda
+64;Nava
+27;Banijas
+10;Kunejtra
+30;Burdž Islam
+#TW|Tajvan
+33;Novi Taipei
+#TJ|Tadžikistan
+6;Dušanbe
+#TZ|Tanzanija
+#TH|Tajland
+#TL|Istočni Timor
+#TG|Togo
+#TK|Tokelau
+#TO|Tonga
+#TT|Trinidad i Tobago
+8;Port-of-Spain
+#TN|Tunis
+50;Kairuan
+#TR|Turska
+207;Izmir
+30;Antalija
+327;Edesa
+29;Antiohija
+203;Iskenderun
+132;Drinopolje
+#TM|Turkmenistan
+2;Aşgabat
+#TC|Ostrva Turks i Kaikos
+#TV|Tuvalu
+#VI|Američka Djevičanska ostrva
+#UG|Uganda
+#UA|Ukrajina
+119;Kijev
+89;Harkiv
+128;Ljviv
+48;Dnjipro
+54;Doneck
+258;Zaporižja
+116;Krivij Rih
+194;Sevastopolj
+141;Mikolajiv
+241;Vinicja
+131;Makijivka
+201;Simferopolj
+40;Černihiv
+92;Hmeljnicki
+39;Čerkasi
+41;Černivci
+262;Žitomir
+221;Sumi
+134;Mariupolj
+84;Kamjanske
+228;Ternopilj
+111;Kremenčuk
+115;Kropivnicki
+126;Luck
+21;Bila Cerkva
+235;Užhorod
+87;Kerč
+136;Melitopolj
+35;Brovari
+83;Kamjanec-Podiljski
+257;Jevpatorija
+15;Berdjansk
+0;Alčevsk
+146;Nikopolj
+202;Sjevjerodoneck
+130;Lisičanjsk
+140;Mukačevo
+234;Umanj
+10;Bahmut
+95;Krasni Luč
+253;Jalta
+256;Jenakijeve
+158;Oleksandrija
+56;Drohobič
+199;Šostka
+16;Berdičiv
+78;Izmajil
+62;Feodosija
+107;Kovelj
+105;Kostjantinivka
+147;Nižin
+91;Herson
+75;Irpinj
+81;Kaluš
+198;Červonohrad
+32;Borispilj
+166;Pervomajsk
+101;Korostenj
+218;Strij
+99;Kolomija
+42;Čornomorsk
+90;Harcizk
+269;Zvjahelj
+187;Rubižne
+178;Priluki
+3;Antracit
+68;Horišni Plavni
+152;Novovolinsk
+22;Bilhorod-Dnjistrovski
+157;Ohtirka
+143;Mirnohrad
+79;Izjum
+185;Rovenjki
+133;Marhanec
+36;Brjanka
+124;Lubni
+148;Nova Kahovka
+251;Višneve
+37;Buča
+261;Žovti Vodi
+236;Varaš
+59;Džankoj
+197;Šepetivka
+142;Mirhorod
+171;Podiljsk
+170;Pivdenoukrajinsk
+184;Romni
+244;Volodimir
+255;Jasinuvata
+237;Vasiljkiv
+44;Čuhujiv
+145;Netišin
+80;Kahovka
+6;Avdijivka
+260;Žmerinka
+33;Bojarka
+216;Starokostjantiniv
+250;Višhorod
+169;Pivdene
+31;Borislav
+66;Hluhiv
+155;Obuhiv
+153;Novojavorivsk
+230;Toreck
+104;Kostopilj
+254;Krasnoperekopsk
+138;Mohiljiv-Podiljski
+226;Sineljnikove
+1;Alušta
+192;Sarni
+263;Zlatopilj
+96;Hust
+43;Čortkiv
+188;Saki
+154;Novi Rozdil
+232;Truskavec
+50;Dobropilja
+266;Zolotonoša
+196;Šahtarske
+8;Bahčisaraj
+94;Kirovske
+117;Kupjansk
+67;Kirovsk
+12;Balaklija
+164;Perejaslav
+64;Hajsin
+249;Vinohradiv
+132;Malin
+165;Perevaljsk
+159;Oleški
+206;Slavutič
+102;Korostišiv
+121;Lebedin
+63;Hadjač
+108;Kozjatin
+34;Brodi
+51;Dokučajevsk
+265;Zoločiv
+120;Ladižin
+18;Berestin
+242;Volnovaha
+52;Dolina
+129;Liman
+208;Slovjansk
+174;Polohi
+245;Vovčansk
+222;Svaljava
+7;Bahačeve
+181;Rahiv
+240;Viljnjansk
+#AE|Ujedinjeni Arapski Emirati
+25;Šardža
+2;Adschman
+23;Ras al-Hajma
+12;Fudžajra
+#GB|Ujedinjeno Kraljevstvo
+#US|Sjedinjene Države
+2671;Saint Louis
+1333;Mira Loma
+#UY|Urugvaj
+#UZ|Uzbekistan
+85;Taškent
+10;Buhara
+78;Šahrisabz
+#VU|Vanuatu
+#VA|Vatikan
+0;Grad Vatikan
+#VE|Venecuela
+#VN|Vijetnam
+99;Ho Ši Min Grad
+#WF|Ostrva Valis i Futuna
+#EH|Zapadna Sahara
+#YE|Jemen
+18;Sana
+14;Mokka
+#ZM|Zambija
+#ZW|Zimbabve

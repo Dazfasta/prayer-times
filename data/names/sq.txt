@@ -1,0 +1,423 @@
+#AF|Afganistan
+28;Kabuli
+#AX|Ishujt Alandë
+#AL|Shqipëri
+22;Tiranë
+#DZ|Algjeri
+40;Bechar
+#AS|Samoa Amerikane
+#AD|Andorrë
+1;Escaldes-Engordany
+#AO|Angolë
+#AI|Anguilë
+#AG|Antigua e Barbuda
+#AR|Argjentinë
+#AM|Armeni
+18;Jerevani
+#AW|Arubë
+#AU|Australi
+#AT|Austri
+20;Vjena
+#AZ|Azerbajxhan
+#BS|Bahama
+#BH|Bahrejn
+#BD|Bangladesh
+#BB|Barbados
+#BY|Bjellorusi
+#BE|Belgjikë
+32;Brukseli
+74;Ama
+#BZ|Belizë
+#BJ|Benin
+#BM|Bermude
+#BT|Butan
+#BO|Bolivi
+#BA|Bosnjë-Hercegovinë
+16;Sarajeva
+14;Mostari
+4;Bërçka
+8;Gorazhda
+#BW|Botsvanë
+#BR|Brazil
+1732;Rio de Zhaneiro
+306;Brazilia
+#IO|Territori Britanik i Oqeanit Indian
+#VG|Ishujt e Virgjër Britanikë
+#BN|Brunei
+0;Bandar Seri Begauan
+#BG|Bullgari
+43;Sofja
+8;Dobriç
+47;Tërgovishçe
+#BF|Burkina-Faso
+#BI|Burundi
+#KH|Kamboxhia
+#CM|Kamerun
+#CA|Kanada
+144;Montreali
+187;Kebeku
+275;Viktoria
+240;Saint John's
+229;Sault Sainte Marie
+238;Saint Albert
+285;West Vankuver
+#CV|Kepi i Gjelbër
+#BQ|Karaibet holandeze
+#KY|Ishujt Kajman
+#CF|Republika e Afrikës Qendrore
+#TD|Çad
+#CL|Kili
+25;Kolina
+#CN|Kinë
+118;Pekini
+1667;Vuhani
+828;Kash
+#CX|Ishulli i Krishtlindjes
+#CC|Ishujt Kokos
+#CO|Kolumbi
+#KM|Komore
+#CG|Kongo-Brazavilë
+#CD|Kongo-Kinshasa
+#CK|Ishujt Kuk
+#CR|Kosta-Rikë
+#CI|Côte d’Ivoire
+#HR|Kroaci
+21;Zagrebi
+16;Varazhdin
+11;Shibeniku
+19;Vukovari
+#CU|Kubë
+#CW|Kurasao
+#CY|Qipro
+11;Nikosia
+#CZ|Çeki
+79;Praga
+#DK|Danimarkë
+#DJ|Xhibuti
+#DM|Dominikë
+#DO|Republika Dominikane
+#EC|Ekuador
+54;Kuito
+#EG|Egjipt
+60;Aleksandria
+219;Suezi
+#SV|Salvador
+24;San Salvadori
+#GQ|Guineja Ekuatoriale
+#ER|Eritre
+#EE|Estoni
+4;Talini
+#SZ|Esvatini
+#ET|Etiopi
+#FK|Ishujt Falkland
+#FO|Ishujt Faroe
+#FJ|Fixhi
+#FI|Finlandë
+#FR|Francë
+335;Lion
+6;Ajaçio
+188;Epinal
+486;Rambuje
+#GF|Guajana Franceze
+#PF|Polinezia Franceze
+#TF|Territoret Jugore Franceze
+#GA|Gabon
+#GM|Gambi
+#GE|Gjeorgji
+#DE|Gjermani
+93;Berlini
+342;Hamburgu
+586;Mynihu
+456;Këlni
+197;Dyzeldorfi
+821;Shtutgarti
+189;Dortmundi
+126;Bremeni
+631;Nyrëmberg
+347;Hanoveri
+501;Lajpcigu
+112;Boni
+542;Manhajmi
+287;Gelzenkirheni
+539;Magdeburgu
+541;Majnci
+229;Erfurti
+528;Lybeku
+435;Kaseli
+735;Sarëbryken
+166;Darmshtadi
+358;Hajdelberg
+454;Koblenci
+837;Triri
+773;Shverini
+299;Gieseni
+536;Lyneburgu
+921;Vetclar
+#GH|Ganë
+#GI|Gjibraltar
+#GR|Greqi
+18;Athina
+95;Ptolemaidha
+34;Follorina
+#GL|Grënlandë
+#GD|Granadë
+#GP|Guadelupë
+#GU|Guam
+#GT|Guatemalë
+#GG|Gernsej
+#GN|Guine
+#GW|Guine-Bisau
+#GY|Guajanë
+#HT|Haiti
+#HN|Honduras
+#HK|RPA i Hong-Kongut
+#HU|Hungari
+8;Budapesti
+#IS|Islandë
+#IN|Indi
+1758;Kalkuta
+3531;Ujjaini
+1506;Kanchipurami
+#ID|Indonezi
+133;Xhakarta
+#IR|Iran
+#IQ|Irak
+57;Qerbelaja
+#IE|Irlandë
+14;Dublini
+#IM|Ishulli i Manit
+#IL|Izrael
+34;Jerusalemi
+64;Netania
+#IT|Itali
+445;Roma
+197;Firenca
+23;Ankona
+575;Venediku
+285;Mantovës
+#JM|Xhamajkë
+#JP|Japoni
+#JE|Xhersej
+#JO|Jordani
+2;Amani
+#KZ|Kazakistan
+#KE|Kenia
+#KI|Kiribati
+#XK|Kosovë
+14;Prishtinë
+15;Prizreni
+17;Suhareka
+2;Ferezaj
+5;Drenas
+0;Deçani
+18;Viti
+6;Istog
+13;Podjevë
+11;Rahovec
+20;Zveçan
+7;Fushë Kosovë
+#KW|Kuvajt
+#KG|Kirgizi
+#LA|Laos
+#LV|Letoni
+#LB|Liban
+3;Bejruti
+#LS|Lesoto
+#LR|Liberi
+#LY|Libi
+#LI|Lihtenshtajn
+#LT|Lituani
+#LU|Luksemburg
+2;Luksemburgu
+#MO|RPA i Makaos
+2;Makao
+#MG|Madagaskar
+#MW|Malavi
+#MY|Malajzi
+#MV|Maldive
+#ML|Mali
+#MT|Maltë
+5;Valeta
+#MH|Ishujt Marshall
+#MQ|Martinikë
+#MR|Mauritani
+#MU|Mauritius
+#YT|Majotë
+#MX|Meksikë
+#FM|Mikronezi
+#MD|Moldavi
+6;Chişinău
+#MC|Monako
+#MN|Mongoli
+#ME|Mal i Zi
+5;Nikshiqi
+0;Tivari
+3;Cetina
+#MS|Montserat
+#MA|Marok
+#MZ|Mozambik
+#MM|Mianmar (Burmë)
+#NA|Namibi
+#NR|Nauru
+#NP|Nepal
+#NL|Holandë
+166;Roterdami
+10;Amsterdami
+184;Haga
+63;Ajntovën
+141;Nimega
+121;Lejdeni
+203;Flessinga
+#NC|Kaledoni e Re
+#NZ|Zelandë e Re
+#NI|Nikaragua
+#NE|Niger
+#NG|Nigeri
+#NU|Niue
+#NF|Ishulli Norfolk
+#KP|Kore e Veriut
+58;Pjongian
+#MK|Maqedonia e Veriut
+26;Shkupi
+17;Kumanova
+0;Manastiri
+32;Tetova
+33;Velesi
+9;Gostivari
+5;Qendra Zhupa
+21;Ohri
+12;Kavadari
+13;Kërçova
+35;Zhelinë
+8;Gjevgjelia
+20;Negotina
+6;Dibra
+#MP|Ishujt e Marianës Veriore
+#NO|Norvegji
+#OM|Oman
+#PK|Pakistan
+122;Islamabadi
+#PW|Palau
+#PS|Palestina
+22;Hebroni
+#PA|Panama
+#PG|Guineja e Re-Papua
+#PY|Paraguai
+#PE|Peru
+#PH|Filipine
+#PN|Ishujt Pitkern
+#PL|Poloni
+298;Varshava
+117;Krakovi
+309;Vrocuav
+#PT|Portugali
+#PR|Porto-Riko
+#QA|Katar
+#RE|Reunion
+#RO|Rumani
+21;Bukureshti
+34;Kluzh-Napoka
+#RU|Rusi
+480;Moska
+290;Kazani
+238;Irkuck
+407;Këzëlli
+#RW|Ruandë
+#WS|Samoa
+#SM|San-Marino
+#ST|Sao-Tome e Principe
+#SA|Arabi Saudite
+70;Riadi
+61;Meka
+59;Medina
+84;Ta'if
+#SN|Senegal
+#RS|Serbi
+5;Beogradi
+19;Leshkuqi
+45;Vranja
+#SC|Sejshelle
+#SL|Sierra-Leone
+#SG|Singapor
+#SX|Sint-Marten
+#SK|Sllovaki
+#SI|Slloveni
+3;Lubjana
+#SB|Ishujt Solomon
+#SO|Somali
+#ZA|Afrika e Jugut
+#GS|Xhorxha Jugore dhe Ishujt Senduiçë të Jugut
+#KR|Kore e Jugut
+#SS|Sudani i Jugut
+#ES|Spanjë
+466;Sevilja
+207;Grenada
+128;Kartagjena
+#LK|Sri-Lankë
+#BL|Sen-Bartelemi
+#SH|Shën-Elenë
+#KN|Shën-Kits dhe Nevis
+#LC|Shën-Luçia
+#MF|Sen-Marten
+#PM|Shën-Pier dhe Mikelon
+#VC|Shën-Vincent dhe Grenadine
+#SD|Sudan
+#SR|Surinami
+#SJ|Svalbard e Jan-Majen
+#SE|Suedi
+314;Stokholmi
+165;Krisianstad
+#CH|Zvicër
+72;Zyrihu
+5;Bazeli
+69;Vinterturi
+36;Lucerni
+59;Solloturni
+34;Lokarno
+#SY|Siri
+31;Damasku
+#TW|Tajvan
+#TJ|Taxhikistan
+#TZ|Tanzani
+#TH|Tajlandë
+#TL|Timor-Leste
+#TG|Togo
+#TK|Tokelau
+#TO|Tonga
+#TT|Trinidad e Tobago
+#TN|Tunizi
+#TR|Turqi
+0;Adanë
+327;Shanllëurfa
+132;Adrianopoja
+281;Menemeni
+#TM|Turkmenistan
+2;Aschgabat
+#TC|Ishujt Turks dhe Kaikos
+#TV|Tuvalu
+#VI|Ishujt e Virgjër të SHBA-së
+#UG|Ugandë
+#UA|Ukrainë
+119;Kievi
+#AE|Emiratet e Bashkuara Arabe
+0;Ebu Dhabi
+#GB|Mbretëria e Bashkuar
+453;Londra
+255;Edinburg
+540;Oksford
+#US|SHBA
+1576;Los Anxhelos
+2182;Filadelfia
+#UY|Uruguai
+#UZ|Uzbekistan
+85;Tashkenti
+#VU|Vanuatu
+#VA|Vatikan
+#VE|Venezuelë
+33;Karakas
+#VN|Vietnam
+#WF|Uollis e Futuna
+#EH|Saharaja Perëndimore
+#YE|Jemen
+#ZM|Zambi
+#ZW|Zimbabve

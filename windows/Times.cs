@@ -1,4 +1,4 @@
-// Prayer times worked out on the computer. The same code as src/times.py; tests/reference.txt keeps them equal.
+﻿// Prayer times worked out on the computer. The same code as src/times.py; tests/reference.txt keeps them equal.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -138,14 +138,14 @@ static class Times
     }
 }
 
-class City { public string Label = "", Find = ""; public double Lat, Lon; public int Zone; }
-class Country { public string Code, En, Sv, Method, Find; public bool Hanafi; public List<City> Cities = new List<City>(); }
+class City { public string Label = "", Find = "", Raw = ""; public double Lat, Lon; public int Zone; }
+class Country { public string Code, Name, Method, Find; public bool Hanafi; public List<City> Cities = new List<City>(); }
 
 // The list is only read when somebody chooses a city, or once at the start for the clock changes.
 static class World
 {
     public static string[] ZoneNames = new string[0];
-    static string Text(string name)
+    public static string Text(string name)
     {
         using (var r = new StreamReader(Assembly.GetExecutingAssembly().GetManifestResourceStream(name), Encoding.UTF8)) return r.ReadToEnd();
     }
@@ -163,29 +163,84 @@ static class World
         {
             if (CharUnicodeInfo.GetUnicodeCategory(c) == UnicodeCategory.NonSpacingMark || "‘’ʻ'`".IndexOf(c) >= 0) continue;
             var l = char.ToLowerInvariant(c);
+            if (l == 'ـ') continue;
+            if (l > 0x600) { int k = "ىیکةہۃ\u200c".IndexOf(l); if (k >= 0) l = "ييكههه "[k]; }
             b.Append(l == 'ø' ? "o" : l == 'ł' ? "l" : l == 'đ' ? "d" : l == 'ı' ? "i" : l == 'æ' ? "ae" : l == 'ß' ? "ss" : l.ToString());
         }
         return b.ToString();
     }
+    // Arabic names can be found with and without the article.
+    static string Key(string name)
+    {
+        var p = Plain(name);
+        return p + string.Concat(p.Split(' ').Where(w => w.Length > 4 && w.StartsWith("ال", StringComparison.Ordinal)).Select(w => " " + w.Substring(2)));
+    }
+
+    // names in the chosen language: country code, then "" for the country itself or the number of the city
+    static Dictionary<string, Dictionary<string, string>> Names()
+    {
+        var all = new Dictionary<string, Dictionary<string, string>>();
+        if (L.Code == "en") return all;
+        Dictionary<string, string> land = null;
+        foreach (var raw in Text(L.Code + ".txt").Split('\n'))
+        {
+            var line = raw.Trim();
+            if (line == "") continue;
+            if (line[0] == '#') { var p = line.Substring(1).Split('|'); all[p[0]] = land = new Dictionary<string, string> { { "", p[1] } }; }
+            else { var p = line.Split(';'); land[p[0]] = p[1]; }
+        }
+        return all;
+    }
+
     public static List<Country> Load()
     {
         var all = new List<Country>();
+        var names = Names();
+        Dictionary<string, string> own = null;
         foreach (var line in Text("cities.txt").Split('\n'))
         {
             if (line.StartsWith("@", StringComparison.Ordinal)) ZoneNames = line.Substring(1).Trim().Split(',');
             else if (line.StartsWith("#", StringComparison.Ordinal))
             {
                 var p = line.Substring(1).Trim().Split('|');
-                all.Add(new Country { Code = p[0], En = p[1], Sv = p[2], Method = p[3], Hanafi = p[4] == "1", Find = Plain(p[1] + " " + p[2]) + " " + p[0].ToLowerInvariant() });
+                if (!names.TryGetValue(p[0], out own)) own = new Dictionary<string, string> { { "", p[1] } };
+                all.Add(new Country { Code = p[0], Name = own[""], Method = p[3], Hanafi = p[4] == "1", Find = Key(own[""]) + " " + Plain(p[1]) + " " + p[0].ToLowerInvariant() });
             }
             else if (line.Length > 3)
             {
                 var p = line.Trim().Split(';');
-                all[all.Count - 1].Cities.Add(new City
+                var c = all[all.Count - 1];
+                string n;
+                bool has = own.TryGetValue(c.Cities.Count.ToString(CultureInfo.InvariantCulture), out n);
+                c.Cities.Add(new City
                 {
-                    Label = p[0], Lat = double.Parse(p[1], CultureInfo.InvariantCulture), Lon = double.Parse(p[2], CultureInfo.InvariantCulture),
-                    Zone = int.Parse(p[3], CultureInfo.InvariantCulture), Find = Plain(p[0]) + (p.Length > 4 ? " " + p[4] : "")
+                    Raw = p[0], Label = has ? n : p[0], Lat = double.Parse(p[1], CultureInfo.InvariantCulture), Lon = double.Parse(p[2], CultureInfo.InvariantCulture),
+                    Zone = int.Parse(p[3], CultureInfo.InvariantCulture), Find = (has ? Key(n) + " " : "") + Plain(p[0]) + (p.Length > 4 ? " " + p[4] : "")
                 });
+            }
+        }
+        // "Name (near Other)", in the chosen language
+        foreach (var c in all)
+        {
+            Dictionary<string, string> by = null;
+            foreach (var t in c.Cities)
+            {
+                int k = t.Raw.IndexOf(" (near ", StringComparison.Ordinal);
+                if (k < 0) continue;
+                if (by == null)
+                {
+                    by = new Dictionary<string, string>();
+                    foreach (var o in c.Cities)
+                    {
+                        int q = o.Raw.IndexOf(" (near ", StringComparison.Ordinal);
+                        var key = q < 0 ? o.Raw : o.Raw.Substring(0, q);
+                        if (!by.ContainsKey(key)) by[key] = o.Label == o.Raw ? key : o.Label;
+                    }
+                }
+                var near = t.Raw.Substring(k + 7).TrimEnd(')');
+                string there;
+                if (by.TryGetValue(near, out there)) near = there;
+                t.Label = string.Format(L.T("{0} (near {1})"), t.Label == t.Raw ? t.Raw.Substring(0, k) : t.Label, near);
             }
         }
         return all;

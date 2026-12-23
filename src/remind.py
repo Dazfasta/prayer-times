@@ -72,13 +72,13 @@ class Reminder(Gio.Application):
                 c["told"] = v
                 core.save(c)
                 w = core.words(c)
-                self.show(w("Version {v} is ready").format(v=v), w("Open Prayer Times to update."), w)
+                self.show(w("Version {0} is ready", v), w("Open Prayer Times to update."), w)
         p.communicate_utf8_async(None, None, answer)
 
     def tell(self, c, n, i, t):
         w = core.words(c)
-        body = f"{c['city']['name']}, {n.clock(t, c['h12'])}"
-        self.show(w("It is time for {p}").format(p=w(times.NAMES[i])), body, w)
+        body = f"{c['city']['name']}, {n.clock(t, c)}"
+        self.show(w("It is time for {0}", w(times.NAMES[i])), body, w)
 
     def show(self, title, body, w):
         hints = {"desktop-entry": GLib.Variant("s", core.APP_ID), "sound-name": GLib.Variant("s", "message-new-instant")}

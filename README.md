@@ -26,7 +26,9 @@ The app is not signed, so the first time:
 - **A reminder** when it is time to pray.
 - **Small**: a widget on the desktop in Windows, the menu bar on Mac, a little window on Linux that folds to just the countdown.
 - **Private**: no account, no ads, no tracking. It only goes online to ask GitHub for a new version.
-- English and Swedish.
+- **22 languages**, with the names of countries and larger cities too: Arabic, Bengali, Bosnian, Chinese, Dutch, English, French, German, Hindi, Indonesian, Italian, Malay, Persian, Polish, Portuguese, Russian, Somali, Spanish, Swedish, Turkish, Albanian and Urdu. Arabic, Persian and Urdu are shown from right to left.
+
+<p align="center"><img src="docs/languages.png" alt="The app in Arabic, Turkish, Russian and French"></p>
 
 <p align="center"><img src="docs/windows.png" width="46%" alt="On the Windows desktop"> <img src="docs/mac.png" width="46%" alt="On Mac"></p>
 
@@ -43,6 +45,8 @@ The times are **calculated** from the position of the sun. Your mosque may use i
 The ideas, the design choices and the testing are mine. The code is written with AI (Claude): Python and GTK 4 on Linux, C# on Windows, Swift on Mac. The three versions are checked against the same 3,000 times at every change.
 
 The city list comes from [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), shortened and with some names changed.
+
+The translations are made with AI too, and have not been read by a native speaker of every language. If something sounds wrong, please [say so](https://github.com/Dazfasta/prayer-times/issues); all the words are in [one file](tools/words.txt).
 
 ## Support
 

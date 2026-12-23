@@ -1,0 +1,1421 @@
+#AF|Afeganistão
+28;Cabul
+23;Herat
+29;Kandahar
+41;Mazar-e Sharif
+26;Jalalabad
+36;Konduz
+5;Baghlan
+19;Gardiz
+34;Khost
+40;Meymaneh
+12;Bazarak
+9;Bamyan
+46;Pul-e Khumri
+53;Shibirghan
+3;Asadabad
+0;Aibak
+38;Lashkar Gah
+14;Dasht-e Qal'ah
+24;Istalif
+7;Baharak
+44;Nili
+54;Shindand
+49;Rustaq
+31;Khan Neshin
+43;Nahrin
+42;Mehtar Lam
+4;Asmar
+48;Qarqin
+17;Fayroz Koh
+#AX|Ilhas Aland
+1;Vardoe
+#AL|Albânia
+14;Lushnja
+9;Kruya
+11;Kukes
+10;Kuchova
+7;Kavaja
+1;Bulkiza
+12;Lezhe
+17;Pequini
+#DZ|Argélia
+21;Argel
+202;Orã
+98;Constantina
+235;Setif
+261;Tebessa
+41;Bugia
+40;Bechar
+182;Medea
+143;Ghardaia
+229;Saida
+275;Tizi-Ouzou
+258;Tamanrasset
+18;Ain Temouchent
+79;Bouira
+216;Umm al-Bawaqui
+7;Ain Defla
+131;El Meghaier
+268;Timimun
+43;Ait Bélaid
+#AS|Samoa Americana
+#AD|Andorra
+0;Andorra-a-Velha
+1;Escaldes-Engordany
+#AO|Angola
+72;Quicolo
+74;Quima Quieza
+130;Uige
+94;Moçâmedes
+99;Ndalatando
+37;Cachiungo
+61;Ecunha
+49;Cuango
+126;Tômbwa
+100;Ambrizette
+103;Nharea
+#AI|Anguila
+0;O Bairro
+2;Vila West End
+#AG|Antígua e Barbuda
+0;Saint John's
+#AR|Argentina
+63;Córdova
+263;Santa Fé
+15;Bahia Blanca
+210;Resistência
+131;Rioja
+252;San Nicolas de los Arroyos
+231;Bariloche
+306;Villa Maria
+175;Olavarria
+154;Mar del Tuyu
+247;San Martin
+194;Presidência Roque Sáenz Peña
+264;Santa Lucia
+56;Colon
+174;Obera
+214;Rio Grande
+141;Libertador General San Martin
+275;Tafi Viejo
+176;Palpala
+300;Villa Constituição
+298;Villa Angela
+172;Nogoya
+34;Canuelas
+49;Chascomus
+238;Cerrillos
+179;Pehuajo
+72;Curuzu Cuatia
+86;Esperança
+217;Rivadávia
+239;San Jose de Metan
+67;Coronel Suarez
+101;General Jose de San Martin
+232;San Carlos de Bolivar
+90;Famailla
+304;Villa General San Martin
+221;Rosário de la Frontera
+278;Termas de Rio Hondo
+136;Las Brenas
+222;Rosário de Lerma
+148;Lujan de Cuyo
+248;San Martín de Los Andes
+6;Anatuya
+74;Dean Funes
+189;Pirane
+200;Porto Rico
+265;Santa Maria
+211;Rio Colorado
+185;Piguee
+150;Madalena
+20;Belem
+#AM|Armênia
+18;Erevan
+3;Artaxata
+#AW|Aruba
+#AU|Austrália
+21;Camberra
+23;Costa Central
+11;bendigo
+#AT|Áustria
+20;Viena
+14;Salzburgo
+8;Klagenfurt
+#AZ|Azerbaijão
+38;Nakhchivan
+54;Sirvan
+59;Xacmaz
+19;Goeycay
+51;Shamkhor
+2;Agdzhabedi
+1;Agdam
+14;Fizuli
+0;Agdas
+21;Haciqabul
+3;Agsu
+16;Qazax
+57;Terter
+45;Saatli
+53;Susa
+39;Neftcala
+#BS|Bahamas
+#BH|Barein
+4;Madinat Hamad
+1;Ar Rifa'
+5;Madinat 'Isa
+#BD|Bangladesh
+32;Daca
+26;Chittagong
+50;Jamalpur
+#BB|Barbados
+#BY|Bielorrússia
+11;Gomel
+52;Vitebsk
+26;Mogilev
+#BE|Bélgica
+32;Bruxelas
+6;Antuérpia
+66;Gante
+31;Bruges
+113;Lovaina
+129;Malines
+107;Courtrai
+149;Oostende
+#BZ|Belize
+0;Belize
+#BJ|Benin
+0;Abomei
+45;Fortaleza de São João Baptista de Ajudá
+19;Dassa-Zoume
+5;Aplahoue
+#BM|Bermudas
+#BT|Butão
+2;Thimbu
+1;Punakha
+#BO|Bolívia
+#BA|Bósnia e Herzegovina
+1;Bihac
+8;Gorazde
+#BW|Botsuana
+#BR|Brasil
+1942;Sao Jose do Rio Preto
+227;Tamboré
+888;São Jorgé dos Ilhéos
+463;Caragua
+1916;São João del-Rei
+407;Campo Limpo
+805;Guajará-Mirim
+152;Búzios
+1711;Riacho Fundo I
+2032;SCIA
+1276;Mirandopólis
+634;Cruziero
+1642;Pasto da Mata
+1976;Bairro de São Pedro
+689;Guaiquica
+304;Brasilândia
+#IO|Território Britânico do Oceano Índico
+#VG|Ilhas Virgens Britânicas
+#BN|Brunei
+#BG|Bulgária
+43;Sófia
+50;Veliko Tarnovo
+18;Kazanluk
+1;Aitos
+#BF|Burquina Faso
+7;Bobo Dioulasso
+28;Hounde
+15;Dedougou
+40;Leo
+39;Koupela
+56;Reo
+72;Ziniare
+54;Po
+17;Diebougou
+12;Bousse
+8;Bogande
+4;Batie
+25;Gayeri
+#BI|Burundi
+#KH|Camboja
+23;Pnom Penh
+36;Sisofon
+#CM|Camarões
+64;Ngaundere
+18;Buéa
+37;Kousseri
+22;Ebolowa
+#CA|Canadá
+144;Montreal
+168;Otava
+269;Vancôver
+187;Quebec
+86;Sudbury
+63;Dollard-des-Ormeaux
+151;Nova Glasgow
+#CV|Cabo Verde
+3;Cidade da Praia
+#BQ|Países Baixos Caribenhos
+#KY|Ilhas Cayman
+#CF|República Centro-Africana
+9;Berberati
+27;Ndele
+26;Mbaiki
+#TD|Chade
+0;Abechê
+29;Lai
+#CL|Chile
+120;Santiago do Chile
+116;San Javier de Loncomilla
+#CN|China
+1355;Xangai
+118;Pequim
+486;Cantão
+1827;Xian
+1130;Nanquim
+431;Fucheu
+1604;Urumqi
+871;Lassa
+906;Cidade Antiga de Lijiang
+#CX|Ilha Christmas
+#CC|Ilhas Cocos (Keeling)
+#CO|Colômbia
+155;Medelim
+25;Barranquilha
+49;Cartagena das Índias
+119;Ibaguê
+165;Monteria
+308;Villavicêncio
+23;Barracana Bermeja
+94;Florência
+144;Magangue
+245;San Jose del Guaviare
+138;Letícia
+#KM|Comores
+#CG|República do Congo
+17;Ouésso
+#CD|Congo - Kinshasa
+60;Quinxassa
+4;Província de Bandundu
+#CK|Ilhas Cook
+#CR|Costa Rica
+#CI|Costa do Marfim
+153;San-Pedro
+155;Segu
+138;Odienne
+#HR|Croácia
+2;Dubrovnique
+#CU|Cuba
+91;Pinar del Rio
+109;Sancti Spiritus
+106;San Jose de las Lajas
+#CW|Curaçao
+#CY|Chipre
+11;Nicósia
+8;Lárnaca
+12;Pafos
+7;Cirénia
+#CZ|Tchéquia
+79;Praga
+76;Plzeň
+#DK|Dinamarca
+25;Copenhaga
+163;Viburgo
+58;Helsingor
+0;Åbenrå
+3;Aabybro
+#DJ|Djibuti
+6;Tadjourah
+#DM|Dominica
+#DO|República Dominicana
+#EC|Equador
+22;Guaiaquil
+5;Bahia de Caraquez
+46;General Villamil
+19;El Guabo
+#EG|Egito
+136;Gizé
+188;Porto Said
+39;Al-Mansurah
+146;Ismaília
+84;Assuão
+114;Damieta
+199;Roseta
+53;Cidade do Ramadão
+68;Alarixe
+184;Nag Hammadi
+7;Abukir
+203;Tânis
+#SV|El Salvador
+25;São Vicente
+#GQ|Guiné Equatorial
+3;Cidade da Paz
+#ER|Eritreia
+6;Maçuá
+#EE|Estônia
+#SZ|Essuatíni
+2;Tjaneni
+#ET|Etiópia
+4;Adis Abeba
+130;Djidjiga
+107;Gondar
+131;Jima
+229;Irgalem
+42;Bedessa
+#FK|Ilhas Malvinas
+0;Port Stanley
+#FO|Ilhas Faroé
+8;Thorshavn
+#FJ|Fiji
+#FI|Finlândia
+31;Helsínquia
+35;Hyvinkää
+#FR|França
+350;Marselha
+582;Estrasburgo
+71;Bordéus
+57;Vesanção
+433;Orleães
+503;Ruão
+468;Perpinhã
+39;Avinhão
+181;Dunquerque
+621;Versalhes
+194;Evreux
+416;Narbona
+74;Bolonha-sobre-o-Mar
+49;Baiona
+510;Saint Chamond
+519;Saint-Etienne-du-Rouvray
+290;Grand-Quevilly
+289;Creusot
+286;Bouscat
+302;Puy-en-Velay
+297;Petit-Quevilly
+190;Equeurdreville-Hainneville
+#GF|Guiana Francesa
+0;Caiena
+#PF|Polinésia Francesa
+#TF|Territórios Franceses do Sul
+#GA|Gabão
+#GM|Gâmbia
+#GE|Geórgia
+12;Tiblíssi
+10;Sukhumi
+#DE|Alemanha
+93;Berlim
+342;Hamburgo
+586;Munique
+456;Colônia
+821;Estugarda
+631;Nuremberga
+347;Hanôver
+501;Lípsia
+194;Duisburgo
+112;Bona
+32;Augsburgo
+0;Aquisgrão
+539;Magdeburgo
+338;Halle an der Saale
+259;Freiburg im Breisgau
+541;Mogúncia
+648;Oldemburgo
+700;Regensburgo
+358;Heidelberga
+951;Wurtzburgo
+312;Gotinga
+454;Coblença
+837;Tréveris
+840;Tubinga
+533;Ludwigsburgo
+462;Constança
+544;Marburgo
+536;Luneburgo
+343;Hamelin
+254;Frankfurt an der Oder
+942;Volfembutel
+612;Neustadt an der Weinstrasse
+360;Heidenheim
+451;Cleves
+311;Gota
+257;Freiberga
+261;Frisinga
+157;Coburgo
+15;Altemburgo
+558;Meißen
+601;Neuburgo do Danúbio
+685;Quedlimburgo
+327;Gunzburgo
+138;Buckeburgo
+434;Karlstadt am Main
+#GH|Gana
+1;Acra
+15;Ashiaman
+#GI|Gibraltar
+#GR|Grécia
+18;Atenas
+105;Salónica
+86;Patras
+92;Pireu
+44;Iráclio
+48;Kallithea
+111;Vólos
+101;Serres
+99;Rodes
+52;Cavala
+22;Chania
+57;Komotini
+58;Corinto
+49;Kamatero
+72;Mitilene
+23;Quios
+13;Argos
+#GL|Groenlândia
+#GD|Granada
+0;Saint George.s
+#GP|Guadalupe
+#GU|Guam
+#GT|Guatemala
+30;Cidade da Guatemala
+28;Gualá
+#GG|Guernsey
+0;St Peter Port
+#GN|Guiné
+7;Conacri
+#GW|Guiné-Bissau
+3;Gabu
+#GY|Guiana
+#HT|Haiti
+22;Porto Príncipe
+23;Porto-da-Paz
+1;Cabo Haitiano
+15;Jeremias
+#HN|Honduras
+#HK|Hong Kong, RAE da China
+4;Stanley
+#HU|Hungria
+8;Budapeste
+#IS|Islândia
+24;Reiquiavique
+#IN|Índia
+833;Deli
+1758;Calcutá
+3327;Surate
+2718;Pimpri Chinchwad
+2862;Rajkot
+1076;Gaziabade
+2767;Allahabad
+3687;Vishakhapatnam
+3170;Solapur
+2293;Mysore
+1150;Gurgaon
+71;Aligarh
+2769;Pondicherry
+1735;Cochim
+180;Asansol
+2093;Mangalore
+2851;Rajahmundry
+1759;Coulão
+2142;Matura
+637;Chandrapur
+2446;Nova Deli
+2312;Nagercoil
+2575;Panchkula Urban Estate
+1968;Masulipatão
+2634;Pathankot
+2963;Robertson Pet
+757;Chittur
+1165;Haldwani-cum-Kathgodam
+2912;Raniganj
+3483;Titagarh
+1976;Madavaram
+16;Adilabad
+2770;Puducotai
+254;Bagalakote
+2411;Nabadwip
+3159;Shikohabad
+1595;Kasganj
+1553;Kapurthala
+3139;Shamli
+2273;Muradnagar
+182;Ashok Nagar
+1440;Kairana
+2164;Daltonganj
+2154;Mawana
+570;Bodinayakkanur
+2716;Pilkhuwa
+3193;Sikandrabad
+560;Bisalpur
+1537;Cananor
+2949;Renukoot
+3735;Yevla
+2122;Mapuçá
+1080;Ghosi
+936;Dongragarh
+1987;Madippakkam
+358;Baraily
+1915;Loyabad
+3057;Savner
+878;Dharamshala
+1404;Jawai
+1223;Hosdurga
+1868;Kundarki
+2283;Mussoori
+1656;Conjunto de Templos de Khajuraho
+1776;Kouthanallur
+1838;Kudchi
+2747;Pondá
+734;Barhalganj
+1437;Kymore
+2147;Mau Aima
+3306;Sulya
+508;Bhum
+3212;Singampuneri
+265;Bah
+#ID|Indonésia
+388;Surabaia
+264;Palimbão
+212;Macassar
+104;Dempassar
+134;Jambi
+22;Banda Achém
+#IR|Irã
+401;Teerão
+254;Mexed
+381;Xiraz
+290;Úrmia
+74;Borazjan
+384;Susa
+326;Ramsar
+#IQ|Iraque
+35;Bagdá
+68;Mossul
+41;Baçorá
+73;An-Najaf
+6;Faluja
+66;Cufa
+98;Tikrit
+#IE|Irlanda
+30;Port Laoise
+#IM|Ilha de Man
+#IL|Israel
+34;Jerusalém
+70;Petah Tikva
+15;Bene Beraq
+5;Asdode
+9;Bersebá
+85;Rehovot
+49;Lida
+60;Nazaré
+59;Nahariya
+18;Éilat
+98;Tiberíades
+83;Ramat Hasharon
+90;Sakhnin
+56;Migdal HaEmeq
+55;Mevaseret Zion
+16;Cidade de Carmel
+77;Qiryat-Chemoná
+11;Beit She'an
+14;Binyamina
+#IT|Itália
+445;Roma
+313;Milão
+347;Nápoles
+566;Turim
+223;Génova
+66;Bolonha
+197;Florença
+125;Catânia
+375;Pádua
+72;Bréscia
+433;Reggio di Calabria
+60;Bérgamo
+204;Forli
+19;Alexandria
+28;Aprília
+322;Módica
+538;Téramo
+128;Cava de' Tirreni
+575;Veneza
+248;Impéria
+285;Mântua
+254;Áquila
+316;Mira
+533;Spinea
+478;San Lazzaro di Savena
+546;Tívoli
+337;Montecchio Maggiore
+262;Lavínio
+175;Cusano Milanino
+336;Montecatini Terme
+251;Isérnia
+195;Fiorano Modenese
+135;Care
+92;Cápua
+#JM|Jamaica
+#JP|Japão
+1049;Tóquio
+665;Nagoia
+529;Quioto
+220;Hiroxima
+160;Hachioji
+769;Oita
+661;Nangasaque
+251;Owari-ichinomiya
+693;Nara
+812;Otsu
+489;Koriyama
+347;Kakogawa
+28;Anjo
+754;Ogaki
+611;Miyakonojo
+788;Ome
+1058;Tondabayashi
+794;Omuta
+803;Osaki
+805;Oshu
+442;Kiryu
+842;Saijo
+800;Onojo
+793;Omura
+863;Sanjo
+748;Obu
+156;Gyoda
+834;Ryugasaki
+201;Higashi-yamato
+790;Omihachiman
+177;Hanno
+138;Gamagori
+716;Nikko
+1212;Yurihonjo
+74;Chiryu
+810;Otawara
+750;Odate
+305;Ito
+1039;Togane
+713;Niitsu
+178;Hanyu
+1209;Yuki
+154;Gujo
+825;Ozu
+955;Sosa
+752;Ofunato
+941;Shobara
+918;Shingu
+1059;Tono
+813;Otsuki
+144;Gobo
+#JE|Jersey
+#JO|Jordânia
+2;Amã
+#KZ|Cazaquistão
+6;Aqtöbe
+27;Karaganda
+42;Ust-Kamenogorsk
+74;Turquistão
+33;Qostanay
+#KE|Quênia
+89;Nairóbi
+81;Mombaça
+66;Melinde
+71;Massalani
+54;Antiga Cidade de Lamu
+33;Caratina
+#KI|Quiribati
+1;Tarawa do Sul
+#XK|Kosovo
+10;Mitrovica
+3;Gjakova
+12;Peja
+13;Podujevo
+#KW|Kuwait
+1;Al Ahmadi
+9;Hawalli
+3;Al Farwaniyah
+11;Kuwait
+5;Al Jahra
+#KG|Quirguistão
+5;Bisqueque
+19;Jalal-Abad
+#LA|Laos
+17;Vienciana
+15;Thakhek
+11;Pakxe
+8;Muang Phonsavan
+#LV|Letônia
+8;Rezekne
+6;Marupe
+0;Cesis
+#LB|Líbano
+3;Beirute
+14;Trípoli
+13;Sídon
+15;Tiro
+12;Nabatiye et Tahta
+16;Zahle
+2;Baalbeck
+5;Biblos
+#LS|Lesoto
+7;Qacha's Nek
+#LR|Libéria
+8;Monróvia
+9;Yekepa
+#LY|Líbia
+51;Trípoli
+25;Bengasi
+32;Misrata
+22;Az Zawiyah
+0;Ajdabiyah
+4;Al Bayda
+28;Derna
+15;Al Aziziyah
+29;Garião
+58;Zuara
+44;Shahat
+36;Nalut
+30;Hun
+27;Birak
+#LI|Liechtenstein
+#LT|Lituânia
+13;Siauliai
+10;Panevezys
+7;Marijampole
+#LU|Luxemburgo
+2;Luxemburgo
+#MO|Macau, RAE da China
+2;Cidade do Santo Nome de Deus de Macau
+1;Coloane
+0;Povoação de Lai Chi Van
+#MG|Madagascar
+96;Tolanaro
+53;Andoany
+20;Brickaville
+#MW|Malaui
+#MY|Malásia
+205;Malaca
+87;Penang
+#MV|Maldivas
+1;Malé
+#ML|Mali
+48;Segou
+53;Timbouctou
+#MT|Malta
+3;San Pawl il-Bahar
+6;Zabbar
+5;Valeta
+#MH|Ilhas Marshall
+#MQ|Martinica
+#MR|Mauritânia
+17;Nouadibou
+16;Nema
+11;Kaedi
+25;Zouerat
+20;Selibaby
+#MU|Maurício
+8;Mahebourg
+#YT|Mayotte
+4;Mamudzu
+#MX|México
+303;Cidade do México
+268;León
+102;Juárez
+316;Monterrei
+4;Acapulco
+569;Tuxtla Gutiérrez
+584;Durango
+593;Xalapa
+334;Novo Laredo
+501;Tapachula
+349;Pachuca
+336;Oaxaca de Juárez
+80;Chilpancingo de los Bravo
+373;Poza Rica
+96;Delicias
+535;Texcoco
+502;Taxco
+40;Atoyac de Alvarez
+#FM|Micronésia
+#MD|Moldávia
+6;Chişinău
+1;Tighina
+16;Rîbnița
+12;Edinet
+4;Căușeni
+14;Hîncești
+13;Florești
+#MC|Mônaco
+0;Mónaco
+#MN|Mongólia
+20;Ulã Bator
+17;Sükhbaatar
+#ME|Montenegro
+4;Herceg-Novi
+#MS|Montserrat
+2;São Petersburgo
+#MA|Marrocos
+66;Fez
+156;Tânger
+92;Marrakech
+99;Meknès
+114;Ujda
+82;Kénitra
+163;Tetuão
+127;Safim
+60;Mazagão
+34;Béni Mellal
+90;Laraxe
+159;Tarudante
+21;Arzila
+#MZ|Moçambique
+61;Vila-de-Santiago-Maior
+16;Gurué
+11;Chókwè
+63;Vilanculos
+#MM|Mianmar (Birmânia)
+153;Rangum
+93;Naipidau
+112;Prome
+136;Taungû
+95;Nyaung U
+80;Mrauk-U
+#NA|Namíbia
+#NR|Nauru
+#NP|Nepal
+27;Catmandu
+9;Butwal
+2;Banepa
+15;Dhankuta
+17;Dulikhel
+#NL|Países Baixos
+166;Roterdão
+10;Amesterdã
+184;A Haia
+191;Utreque
+186;Tilburgo
+141;Nimegue
+12;Arnhemia
+131;Mastrique
+121;Leida
+54;Dordreque
+94;Coriovalo
+133;Midelburgo
+210;Vada
+#NC|Nova Caledônia
+#NZ|Nova Zelândia
+#NI|Nicarágua
+18;Manágua
+#NE|Níger
+1;Agadèz
+38;Tillaberi
+#NG|Nigéria
+37;Benim
+231;Oió
+28;Avka
+112;Igbo Ukwu
+#NU|Niue
+#NF|Ilha Norfolk
+#KP|Coreia do Norte
+58;Pionguiangue
+16;Hamhung
+48;Nampo
+29;Kaesong
+91;Wonsan
+66;Sariwon
+73;Sinuiju
+59;Pyongsong
+#MK|Macedônia do Norte
+26;Escópia
+5;Centar Zupa
+13;Kicevo
+29;Studenicani
+#MP|Ilhas Marianas do Norte
+2;Vila San Jose
+#NO|Noruega
+#OM|Omã
+13;Mascate
+18;Salalá
+1;Al Buraimi
+14;Nizwa
+8;Ibra
+#PK|Paquistão
+163;Carachi
+274;Pexauar
+244;Muzaffarabad
+138;Jhang Sadar
+122;Islamabade
+117;Hazro
+#PW|Palau
+#PS|Palestina
+22;Hebrom
+39;Tulkarm
+14;Beit Hanoun
+17;Belem
+26;Jericó
+#PA|Panamá
+12;Panamá
+#PG|Papua-Nova Guiné
+#PY|Paraguai
+0;Assunção
+9;Encarnação
+6;Conceição
+11;Filadélfia
+#PE|Peru
+12;El Callao
+78;Placa de Nazca
+#PH|Filipinas
+127;Cidade de Cebu
+25;Bacólod
+259;Tagum
+28;Bago
+512;Cidade Histórica de Vigan
+348;Palayan
+#PN|Ilhas Pitcairn
+#PL|Polônia
+298;Varsóvia
+117;Cracóvia
+309;Breslávia
+199;Poznan
+273;Estetino
+14;Bielsko-Biała
+326;Zielona Gora
+66;Gorzow Wielkopolski
+250;Comuna de Śrem
+269;Comuna de Świecie
+268;Comuna de Świebodzin
+107;Comuna de Końskie
+90;Comuna de Jędrzejów
+#PT|Portugal
+85;Lisboa
+0;São Pedro da Afurada
+29;Torre de Belém
+#PR|Porto Rico
+15;Mayaguez
+7;Catano
+14;Manati
+#QA|Catar
+2;Ar Rayyan
+3;Az Za'ayin
+0;Al Khor
+#RE|Reunião
+#RO|Romênia
+21;Bucareste
+37;Constança
+19;Brasov
+109;Târgu Mureș
+24;Buzau
+83;Piatra-Neamt
+89;Ramnicu Valcea
+91;Resita
+12;Bistrița
+108;Targu Jiu
+107;Targoviste
+51;Focsani
+2;Alba Júlia
+124;Zalau
+99;Sfantu Gheorghe
+102;Sighişoara
+47;Făgăraş
+#RU|Rússia
+480;Moscovo
+679;São Petersburgo
+927;Ekaterinburg
+527;Nijni Novgorod
+290;Cazã
+668;Rostov do Don
+887;Volgogrado
+838;Tiumen
+814;Togliatti
+249;Ijevsk
+847;Ulianovsk
+918;Iaroslavl
+445;Mahackala
+581;Oremburgo
+672;Ryazan
+49;Astracã
+492;Naberejnye Chelny
+257;Caliningrado
+118;Briansk
+38;Arcangelo
+580;Orel
+98;Blagoveschensk
+869;Novgorod
+945;Iujno-Sakhalinsk
+611;Petropavlovsk-Kamchatski
+491;Mitischi
+440;Liubertsi
+345;Koroliov
+531;Noguinsk
+930;Ielets
+161;Derbente
+466;Mejdurechensk
+654;Ramenskoie
+713;Chadrinsk
+93;Birobidjan
+677;Rjev
+864;Uzlovaia
+113;Borovichí
+151;Tchussovoi
+493;Nadim
+924;Iefremov
+669;Rtichtchevo
+97;Blagoveschensk
+484;Mojaisk
+667;Rostov
+318;Kirjatch
+187;Elektroiugli
+149;Tchudovo
+597;Palácio de Pavlovsk
+#RW|Ruanda
+31;Ruhengeri
+#WS|Samoa
+#SM|San Marino
+1;São Marino
+0;Chiesanuova
+#ST|São Tomé e Príncipe
+#SA|Arábia Saudita
+51;Jidá
+70;Riade
+61;Meca
+59;Medina
+47;Hail
+62;Najran
+#SN|Senegal
+4;Dacar
+55;Sedhiou
+24;Kedougou
+#RS|Sérvia
+5;Belgrado
+24;Nova Belgrado
+35;Semêndria
+#SC|Seicheles
+#SL|Serra Leoa
+#SG|Singapura
+23;Singapura
+#SX|Sint Maarten
+#SK|Eslováquia
+36;Presov
+#SI|Eslovênia
+3;Liubliana
+#SB|Ilhas Salomão
+#SO|Somália
+34;Mogadíscio
+25;Hargeisa
+9;Boosaaso
+22;Galkayo
+31;Laascanood
+27;Jawahar
+39;Zeila
+13;Buale
+#ZA|África do Sul
+114;Joanesburgo
+36;Cidade do Cabo
+214;Pretória
+91;Porto Elizabeth
+229;Rustemburgo
+116;Uitenhage
+19;Bisho
+#GS|Ilhas Geórgia do Sul e Sandwich do Sul
+#KR|Coreia do Sul
+113;Seul
+68;Jeju
+#SS|Sudão do Sul
+#ES|Espanha
+511;Valência
+541;Saragoça
+466;Sevilha
+334;Múrcia
+360;Palma de Maiorca
+257;Las Palmas
+29;Alacante
+92;Bilbau
+152;Córdova
+200;Vitória
+0;Corunha
+183;Elx
+34;Almeria
+164;São Sebastião
+133;Castellón de la Plana
+242;San Cristóbal de La Laguna
+269;Lérida
+103;Cádiz
+359;Palência
+149;Collado Villalba
+19;Alcoi
+463;Segóvia
+502;Três Cantos
+413;Langreo
+470;Sória
+451;Santa Eulalia del Río
+157;Crevillent
+444;San Pedro de Ribas
+233;Xàbia
+110;Calpe
+434;San Antonio
+261;Llodio
+#LK|Sri Lanka
+43;Negumbo
+52;Kotte
+50;Putalão
+#BL|São Bartolomeu
+0;Gustávia
+#SH|Santa Helena
+0;Edimburgo dos Sete Mares
+#KN|São Cristóvão e Névis
+#LC|Santa Lúcia
+#MF|São Martinho
+#PM|São Pedro e Miquelão
+#VC|São Vicente e Granadinas
+#SD|Sudão
+47;Cartum
+57;Niala
+59;Porto Sudão
+23;En Nahud
+68;Suaquém
+75;Uádi Halfa
+#SR|Suriname
+#SJ|Svalbard e Jan Mayen
+#SE|Suécia
+314;Estocolmo
+94;Gotemburgo
+282;Skanör-Falsterbo
+#CH|Suíça
+72;Zurique
+21;Genebra
+5;Basileia
+32;Lausana
+7;Berna
+36;Lucerna
+8;Bienna
+62;Tune
+20;Friburgo
+54;Sciaffusa
+14;Coira
+58;Sião
+71;Zugo
+59;Soleura
+#SY|Síria
+16;Alepo
+31;Damasco
+58;Lataquia
+18;Raqqa
+40;Hama
+81;Tartus
+3;Hasaka
+33;Dara
+76;Palmira
+10;Quneitra
+#TW|Taiwan
+43;Taipé
+33;Nova Taipé
+63;Vila Nova Zhongxing
+#TJ|Tadjiquistão
+12;Istarawshan
+14;Khorog
+#TZ|Tanzânia
+#TH|Tailândia
+65;Banguecoque
+201;Ayutthaya
+#TL|Timor-Leste
+3;Díli
+4;Liquiçá
+2;Baucau
+#TG|Togo
+14;Sokode
+18;Tsevie
+#TK|Tokelau
+0;Aldeia de Atafu
+1;Antigo assentamento de Fale
+#TO|Tonga
+0;Nuku'alofa
+#TT|Trinidad e Tobago
+#TN|Tunísia
+122;Tunes
+50;Cairuão
+11;Bizerta
+3;Ariana
+38;Gabés
+55;Kelibia
+4;Beja
+#TR|Turquia
+206;Istambul
+28;Ancara
+207;Esmirna
+127;Diyarbakir
+29;Antioquia
+393;Usak
+384;Trebizonda
+208;Izmit
+41;Aydín
+150;Erzincã
+230;Castamonu
+26;Amásia
+187;Hakkari
+58;Pérgamo
+32;Ardaã
+209;Iznik
+#TM|Turcomenistão
+2;Aşgabat
+34;Turkmenabat
+11;Dasoguz
+35;Turkmenbachi
+1;Aenew
+#TC|Ilhas Turcas e Caicos
+#TV|Tuvalu
+0;Fongafale
+1;Aldeia Tanrake
+2;Aldeia Toga
+#VI|Ilhas Virgens Americanas
+2;Santa Cruz
+#UG|Uganda
+49;Campala
+#UA|Ucrânia
+89;Carcóvia
+194;Sebastopol
+39;Tcherkássi
+62;Teodósia
+124;Lubni
+11;Balaclava
+#AE|Emirados Árabes Unidos
+0;Abu Dabi
+3;Al Ain
+2;Ajmã
+28;Umm Al Quwain
+6;Ruwais
+#GB|Reino Unido
+453;Londres
+255;Edimburgo
+540;Oxónia
+695;Royal Sutton Coldfield
+144;Cantuária
+#US|Estados Unidos
+1909;Nova Iorque
+2182;Filadélfia
+2455;San José
+1282;Indianápolis
+2452;São Francisco
+1903;Nova Orleães
+2200;Pitsburgo
+2671;Saint Louis
+557;Colúmbia
+2486;Santa Mónica
+2479;Santa Bárbara
+2483;Santa Fé
+2425;St. Joseph
+1332;Júpiter
+2466;São Rafael
+2453;São Gabriel
+2371;Roma
+680;De Land
+2146;El Paso de Robles
+1728;East Merrimack
+1991;Tustin Foothills
+159;Bailey's Crossroads
+1123;Guilford Center
+1333;Mira Loma
+2923;Central Waterford
+2721;Greater Sun Center
+1606;Madison Center
+2891;Wahiawa
+2428;St. Michael
+2778;City of The Dalles
+789;East Compton
+#UY|Uruguai
+16;Montevidéu
+8;Flórida
+4;Colônia do Sacramento
+29;Trindade
+26;Santa Lucia
+#UZ|Uzbequistão
+48;Namangã
+77;Samarcanda
+10;Bucara
+86;Termez
+36;Jizzak
+93;Urgench
+49;Navoi
+26;Gulistan
+#VU|Vanuatu
+1;Port Vila
+#VA|Cidade do Vaticano
+#VE|Venezuela
+206;Valência
+51;Cidade Guaiana
+146;Puerto Cruz
+130;Ocumare
+170;San Juan de Los Morros
+56;San Juan de Colón
+53;Cidade Pilar
+105;Tejerias
+#VN|Vietnã
+99;Cidade de Ho Chi Minh
+98;Hanói
+47;Can Tho
+112;Hue
+67;Danang
+26;Bien Hoa
+225;Thanh Hoa
+204;Rach Gia
+14;Bac Giang
+154;Nam Dinh
+34;Buon Ma Thuot
+224;Thai Nguyen
+274;Viet Tri
+255;Thu Dau Mot
+102;Ninh Binh
+17;Bac Ninh
+142;Long Xuyen
+201;Quang Ngai
+152;My Tho
+89;Ha Long
+91;Ha Tinh
+296;Da Lat
+228;Thanh Pho Ba Ria
+172;Phan Thiet
+36;Ca Mau
+208;Soc Trang
+215;Tan An
+50;Cao Lanh
+171;Phan Rang-Thap Cham
+132;Lang Son
+307;Gjong Xoai
+214;Tam Ky
+297;Dong Ha
+261;Thanh pho Tra Vinh
+271;Tuy Hoa
+278;Vinh Long
+179;Phu Ly
+220;Tay Ninh
+304;Dong Hoi
+134;Lao Cai
+25;Ben Tre
+114;Hung Yen
+209;Son La
+272;Tuyen Quang
+83;Gia Nghia
+49;Cao Bang
+156;Nga Nam
+130;Lai Chau
+109;Cidade Antiga de Hoi An
+273;Vi Thanh
+#WF|Wallis e Futuna
+#EH|Saara Ocidental
+3;El Aaiún
+#YE|Iêmen
+0;Adem
+3;Al Hudaydah
+15;Mukala
+7;Dhamar
+24;Amrão
+16;Sadá
+10;Hajjá
+4;Ataque
+12;Lahij
+23;Zinjebar
+2;Al Hazm
+13;Marib
+#ZM|Zâmbia
+76;Rio Zambeze
+#ZW|Zimbábue

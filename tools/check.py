@@ -9,7 +9,7 @@ lands, zones = core.countries()
 out = []
 for i in range(3000):
     l = random.choice(lands)
-    c = core.city(l, random.choice(l["cities"]), zones)
+    c = core.city(l, random.choice(l["cities"]), zones, "", "en")
     d = datetime.date(2026, 1, 1) + datetime.timedelta(random.randrange(7000))
     m, h = random.choice(list(times.METHODS)), random.random() < .5
     six, near = times.day(d, c["lat"], c["lon"], times.zone(c["tz"]), m, h)

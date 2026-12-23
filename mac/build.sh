@@ -12,7 +12,7 @@ done
 for p in $P; do wait $p; done
 lipo -create build/arm64 build/x86_64 -output "$APP/Contents/MacOS/PrayerTimes"; strip -x "$APP/Contents/MacOS/PrayerTimes"
 iconutil -c icns icon.iconset -o "$APP/Contents/Resources/AppIcon.icns"
-cp ../data/cities.txt "$APP/Contents/Resources/"
+cp -r ../data/cities.txt ../data/lang.txt ../data/names "$APP/Contents/Resources/"
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

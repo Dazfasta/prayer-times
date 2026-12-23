@@ -5,23 +5,51 @@ import UserNotifications
 
 let gron = Color(red: 126/255, green: 226/255, blue: 176/255)
 
-let SV = ["Prayer Times": "Bönetider", "Sunrise": "Soluppgång", "Dhuhr": "Duhur", "Isha": "Ishâ", "Next: {0} at {1}": "Nästa: {0} kl {1}",
-    "Next: {0} tomorrow at {1}": "Nästa: {0} i morgon kl {1}", "It is time for {0}": "Det är dags för {0}", "Choose a country": "Välj land", "Choose a city": "Välj stad",
-    "Search country": "Sök land", "Search city": "Sök stad", "Nothing found. Try another spelling, or a larger town nearby.": "Hittade inget. Prova en annan stavning eller en större stad i närheten.",
-    "Near you": "Nära dig", "Settings": "Inställningar", "Method": "Beräkningsmetod", "Automatic ({0})": "Automatisk ({0})", "Later Asr (Hanafi)": "Senare Asr (hanafi)",
-    "12-hour clock": "12-timmarsklocka", "Start at login": "Starta vid inloggning", "Reminder at each prayer": "Påminnelse vid varje bön", "Quit Prayer Times": "Avsluta Bönetider", "Back": "Tillbaka", "{0} now": "{0} nu",
-    "Version {0} is ready": "Version {0} finns", "Update": "Uppdatera", "Downloading… {0} %": "Laddar ner… {0} %", "The update failed. Nothing was changed.": "Uppdateringen gick inte. Inget är ändrat.",
-    "Move Prayer Times to Applications, open it there and try again.": "Flytta Prayer Times till Program, öppna den där och försök igen.",
-    "Check for updates": "Sök efter uppdateringar", "You have the latest version": "Du har den senaste versionen", "No answer. Check your internet.": "Inget svar. Kolla ditt internet.", "Looking…": "Letar…",
-    "Times are calculated. Your mosque may differ by some minutes.": "Tiderna är uträknade. Din moské kan skilja några minuter.",
-    "The sun does not rise or set there today, so the times follow the nearest place where it does.": "Solen går inte upp eller ner där i dag, så tiderna följer närmaste plats där den gör det."]
 let store = UserDefaults.standard
-var swedish = (store.string(forKey: "lang") ?? (Locale.preferredLanguages.first?.hasPrefix("sv") == true ? "sv" : "en")) == "sv"
-func T(_ s: String, _ a: String...) -> String {
-    var r = swedish ? SV[s] ?? s : s
+/// The words come from data/lang.txt: a line that begins with @ for each language, then its words in the same order as in English.
+enum L {
+    static let all: [[String]] = {
+        var out = [[String]]()
+        for l in text("lang") { if l.hasPrefix("@") { out.append([String(l.dropFirst())]) } else { out[out.count - 1].append(String(l)) } }
+        return out
+    }()
+    static var head = all[0][0].split(separator: "|").map(String.init), words = [String: String]()
+    static var code: String { head[0] }
+    static var rtl: Bool { head[2] == "rtl" }
+    static func use(_ want: String?) {
+        var c = want ?? String((Locale.preferredLanguages.first ?? "en").split(separator: "-")[0])
+        if c == "hr" { c = "bs" }
+        let b = all.first { $0[0].hasPrefix(c + "|") } ?? all[0]
+        head = b[0].split(separator: "|").map(String.init); words = [:]
+        for i in 1..<b.count { words[all[0][i]] = b[i] }
+    }
+    static func date(_ d: DateComponents) -> String {
+        var c = Calendar(identifier: .gregorian); c.timeZone = TimeZone(identifier: "UTC")!
+        let w = c.component(.weekday, from: c.date(from: d)!)
+        let days = head[6].split(separator: ",").map(String.init), months = head[7].split(separator: ",").map(String.init)
+        return fill(head[5], [days[(w + 5) % 7], String(d.day!), months[d.month! - 1]])
+    }
+    static func clock(_ h: Int, _ m: Int, _ h12: Bool) -> String {
+        let mm = String(format: "%02d", m)
+        if !h12 { return String(format: "%02d:", h) + mm }
+        let half = head[h < 12 ? 3 : 4], t = "\((h + 11) % 12 + 1):" + mm
+        return code == "zh" ? half + t : t + " " + half
+    }
+    /// Sorted for the language. Names only known in Latin letters come last in other alphabets.
+    static func before(_ a: String, _ b: String) -> Bool {
+        if ["ar", "fa", "ur", "ru", "hi", "bn", "zh"].contains(code) {
+            let x = (a.unicodeScalars.first?.value ?? 0) < 0x370, y = (b.unicodeScalars.first?.value ?? 0) < 0x370
+            if x != y { return y }
+        }
+        return a.compare(b, options: .caseInsensitive, locale: Locale(identifier: code)) == .orderedAscending
+    }
+}
+func fill(_ s: String, _ a: [String]) -> String {
+    var r = s
     for (i, x) in a.enumerated() { r = r.replacingOccurrences(of: "{\(i)}", with: x) }
     return r
 }
+func T(_ s: String, _ a: String...) -> String { fill(L.words[s] ?? s, a) }
 
 final class Tider: ObservableObject {
     static let shared = Tider()
@@ -41,12 +69,20 @@ final class Tider: ObservableObject {
     var hanafi: Bool { get { store.object(forKey: "hanafi") as? Bool ?? city?.hanafi ?? false } set { store.set(newValue, forKey: "hanafi"); om() } }
     func om() { minut = -1; rev += 1; tick() }
     func byt(_ c: City) { city = c; store.set(try? JSONEncoder().encode(c), forKey: "city"); puls = -1; sagt = Date().timeIntervalSince1970; om() }
-    func sprak() { swedish.toggle(); store.set(swedish ? "sv" : "en", forKey: "lang"); om() }
+    func sprak(_ kod: String?) { if let k = kod { store.set(k, forKey: "lang") } else { store.removeObject(forKey: "lang") }; L.use(kod); stadPaSprak(); om() }
+    /// The chosen city's name follows the language.
+    func stadPaSprak() {
+        guard var c = city, c.lang != L.code else { return }
+        for l in world().0 where l.cities.contains(where: { $0.contains(";\(c.lat);\(c.lon);") }) {
+            if let p = places(l).first(where: { Double($0.p[1]) == c.lat && Double($0.p[2]) == c.lon }) { c.name = p.name }
+        }
+        c.lang = L.code; city = c; store.set(try? JSONEncoder().encode(c), forKey: "city")
+    }
 
     func klocka(_ t: Double) -> String {
         var c = Calendar(identifier: .gregorian); c.timeZone = tz
-        let d = c.dateComponents([.hour, .minute], from: Date(timeIntervalSince1970: t)), h = d.hour!, m = String(format: "%02d", d.minute!)
-        return h12 ? "\((h + 11) % 12 + 1):\(m) \(h < 12 ? "AM" : "PM")" : String(format: "%02d:", h) + m
+        let d = c.dateComponents([.hour, .minute], from: Date(timeIntervalSince1970: t))
+        return L.clock(d.hour!, d.minute!, h12)
     }
     func rakna() {
         guard let c = city else { idag = nil; return }
@@ -70,9 +106,7 @@ final class Tider: ObservableObject {
     }
     var datum: String {
         guard let d = idag else { return "" }
-        var c = Calendar(identifier: .gregorian); c.timeZone = tz
-        let f = DateFormatter(); f.locale = Locale(identifier: swedish ? "sv_SE" : "en_GB"); f.timeZone = tz; f.dateFormat = "EEEE d MMMM"
-        let s = f.string(from: c.date(from: DateComponents(year: d.day.year, month: d.day.month, day: d.day.day, hour: 12))!)
+        let s = L.date(d.day)
         return tz.secondsFromGMT(for: nu) == TimeZone.current.secondsFromGMT(for: nu) ? s : s + " · " + klocka(nu.timeIntervalSince1970)
     }
 
@@ -128,10 +162,14 @@ struct Ruta: View {
                     Toggle(T("12-hour clock"), isOn: Binding(get: { t.h12 }, set: { t.h12 = $0 }))
                     Toggle(T("Reminder at each prayer"), isOn: Binding(get: { t.remind }, set: { t.remind = $0 }))
                     Toggle(T("Start at login"), isOn: Binding(get: { Inlogg.pa }, set: { Inlogg.pa = $0; t.om() }))
-                    Button(swedish ? "Switch to English" : "Byt till svenska") { t.sprak() }
+                    Menu(T("Language")) {
+                        val(T("Automatic"), store.string(forKey: "lang") == nil) { t.sprak(nil) }
+                        ForEach(L.all, id: \.[0]) { b in let h = b[0].split(separator: "|").map(String.init); val(h[1], store.string(forKey: "lang") == h[0]) { t.sprak(h[0]) } }
+                    }
                     Divider()
                     Button(T("Check for updates") + " (\(VERSION))") { t.leta(true) }
-                    Button(T("Quit Prayer Times")) { NSApp.terminate(nil) }
+                    Button("♥ " + T("Donate")) { NSWorkspace.shared.open(URL(string: "https://ko-fi.com/dazfasta")!) }
+                    Button(T("Quit")) { NSApp.terminate(nil) }
                 } label: { Image(systemName: "ellipsis.circle") }.menuStyle(.borderlessButton).fixedSize().help(T("Settings"))
             }
             Text(t.datum).font(.system(size: 13)).foregroundStyle(.white.opacity(0.6))
@@ -162,7 +200,7 @@ struct Ruta: View {
             if !t.svar.isEmpty { Text(t.svar).font(.system(size: 12)).foregroundStyle(.white.opacity(0.7)).fixedSize(horizontal: false, vertical: true) }
         }
         .padding(16).frame(width: 300)
-        .environment(\.colorScheme, .dark)
+        .environment(\.colorScheme, .dark).environment(\.layoutDirection, L.rtl ? .rightToLeft : .leftToRight)
     }
     @ViewBuilder func val(_ text: String, _ pa: Bool, _ gor: @escaping () -> Void) -> some View {
         Button(action: gor) { if pa { Label(text, systemImage: "checkmark") } else { Text(text) } }
@@ -180,19 +218,18 @@ final class Lista: ObservableObject {
     private var lander = [Land](), zoner = [String]()
     var klar: () -> Void = {}
     var syns: [Rad] { let k = plain(q.trimmingCharacters(in: .whitespaces)); return rader.filter { matches($0.find, k) } }
-    private func fore(_ a: String, _ b: String) -> Bool { a.compare(b, options: .caseInsensitive, locale: Locale(identifier: swedish ? "sv_SE" : "en_GB")) == .orderedAscending }
-    func hamta() { (lander, zoner) = world(); lander.sort { fore($0.name, $1.name) }; visaLander() }
+    func hamta() { (lander, zoner) = world(); lander.sort { L.before($0.name, $1.name) }; visaLander() }
     func tom() { lander = []; zoner = []; rader = [] }
     func visaLander() {
         titel = T("Choose a country"); hint = T("Search country"); q = ""; land = false
-        rader = lander.enumerated().map { i, l in Rad(id: i, text: l.name, find: plain(l.en + " " + l.sv) + " " + l.code.lowercased(), sub: "") { self.visa(l) } }
+        rader = lander.enumerated().map { i, l in Rad(id: i, text: l.name, find: key(l.name) + " " + plain(l.en) + " " + l.code.lowercased(), sub: "") { self.visa(l) } }
         if let r = Locale.current.region?.identifier, let l = lander.first(where: { $0.code == r }) { rader.insert(Rad(id: -1, text: l.name, find: "\0", sub: T("Near you")) { self.visa(l) }, at: 0) }
     }
     func visa(_ l: Land) {
         titel = l.name; hint = T("Search city"); q = ""; land = true
-        let c = l.cities.map { r -> (String, [String]) in let p = r.split(separator: ";").map(String.init); return (swedish ? p[0].replacingOccurrences(of: "(near ", with: "(nära ") : p[0], p) }.sorted { fore($0.0, $1.0) }
-        rader = c.enumerated().map { i, x in Rad(id: i, text: x.0, find: plain(x.0) + (x.1.count > 4 ? " " + x.1[4] : ""), sub: "") {
-            Tider.shared.byt(City(name: x.0, lat: Double(x.1[1])!, lon: Double(x.1[2])!, tz: self.zoner[Int(x.1[3])!], method: l.method, hanafi: l.hanafi)); self.klar()
+        let c = places(l).sorted { L.before($0.name, $1.name) }
+        rader = c.enumerated().map { i, x in Rad(id: i, text: x.name, find: x.find, sub: "") {
+            Tider.shared.byt(City(name: x.name, lat: Double(x.p[1])!, lon: Double(x.p[2])!, tz: self.zoner[Int(x.p[3])!], method: l.method, hanafi: l.hanafi, lang: L.code)); self.klar()
         } }
     }
 }
@@ -203,12 +240,12 @@ struct ValjVy: View {
         let syns = l.syns
         VStack(spacing: 10) {
             HStack {
-                if l.land { Button { l.visaLander() } label: { Image(systemName: "chevron.left").font(.system(size: 14, weight: .bold)) }.buttonStyle(.plain).help(T("Back")).keyboardShortcut(.cancelAction) }
+                if l.land { Button { l.visaLander() } label: { Image(systemName: "chevron.backward").font(.system(size: 14, weight: .bold)) }.buttonStyle(.plain).help(T("Back")).keyboardShortcut(.cancelAction) }
                 Text(l.titel).font(.system(size: 16, weight: .bold)); Spacer()
             }
             HStack { Image(systemName: "magnifyingglass").foregroundStyle(.secondary); TextField(l.hint, text: $l.q).textFieldStyle(.plain).font(.system(size: 14)).focused($fokus).onSubmit { syns.first?.gor() } }
                 .padding(8).background(.white.opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
-            if syns.isEmpty { Text(T("Nothing found. Try another spelling, or a larger town nearby.")).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading); Spacer() }
+            if syns.isEmpty { Text(T("Nothing found") + "\n" + T("Try another spelling, or a larger town nearby.")).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading); Spacer() }
             else {
                 ScrollView { LazyVStack(spacing: 0) { ForEach(syns) { r in
                     Button(action: r.gor) { HStack { Text(r.text).font(.system(size: 14)); Spacer(); Text(r.sub).font(.system(size: 11)).foregroundStyle(.secondary) }.padding(.vertical, 8).padding(.horizontal, 8).contentShape(Rectangle()) }.buttonStyle(RadStil())
@@ -216,7 +253,7 @@ struct ValjVy: View {
             }
             if !l.land { Text(T("Times are calculated. Your mosque may differ by some minutes.") + " GeoNames (CC BY 4.0)").font(.system(size: 10)).foregroundStyle(.tertiary).frame(maxWidth: .infinity, alignment: .leading) }
         }
-        .padding(16).frame(width: 380, height: 520).environment(\.colorScheme, .dark)
+        .padding(16).frame(width: 380, height: 520).environment(\.colorScheme, .dark).environment(\.layoutDirection, L.rtl ? .rightToLeft : .leftToRight)
         .onAppear { fokus = true }.onChange(of: l.titel) { _ in fokus = true }
     }
 }
@@ -411,7 +448,7 @@ final class App: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ n: Notification) {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
         Meny.shared.setup()
-        let t = Tider.shared; t.tick()
+        let t = Tider.shared; t.stadPaSprak(); t.tick()
         Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in Tider.shared.tick() }.tolerance = 0.1
         if store.object(forKey: "started") == nil { store.set(true, forKey: "started"); Inlogg.pa = true }
         else if Inlogg.pa { Inlogg.pa = true }                 // the app may have been moved
@@ -430,19 +467,25 @@ func bilder(_ mapp: String) {
         w.contentView = h; h.layoutSubtreeIfNeeded(); RunLoop.main.run(until: Date().addingTimeInterval(0.6))
         if let r = h.bitmapImageRepForCachingDisplay(in: h.bounds) { h.cacheDisplay(in: h.bounds, to: r); try? r.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: mapp + "/" + namn + ".png")) }
     }
-    let t = Tider.shared, l = Lista(), (lander, zoner) = world()
-    func stad(_ kod: String, _ namn: String) { let s = lander.first { $0.code == kod }!, p = s.cities.first { $0.hasPrefix(namn + ";") }!.split(separator: ";").map(String.init)
-        t.city = City(name: p[0], lat: Double(p[1])!, lon: Double(p[2])!, tz: zoner[Int(p[3])!], method: s.method, hanafi: s.hanafi); t.nu = Date(); t.rakna() }
-    swedish = false; stad("SA", "Makkah"); spara(Ruta(), "makkah"); t.puls = 3; t.fresh = "0.2.0"; spara(Ruta(), "now"); t.puls = -1; t.fresh = nil
-    swedish = true; stad("SE", "Stockholm"); spara(Ruta(), "stockholm"); stad("SE", "Kiruna"); spara(Ruta(), "kiruna")
-    l.hamta(); spara(ValjVy(l: l), "countries"); l.visa(lander.first { $0.code == "SE" }!); spara(ValjVy(l: l), "cities"); l.q = "gothen"; spara(ValjVy(l: l), "search"); l.q = "zzz"; spara(ValjVy(l: l), "none")
-    print("search gothen:", { l.q = "gothen"; return l.syns.map(\.text) }(), "pictures done")
+    let t = Tider.shared, l = Lista()
+    func stad(_ kod: String, _ namn: String) { let (lander, zoner) = world(), s = lander.first { $0.code == kod }!, x = places(s).first { $0.p[0] == namn }!
+        t.city = City(name: x.name, lat: Double(x.p[1])!, lon: Double(x.p[2])!, tz: zoner[Int(x.p[3])!], method: s.method, hanafi: s.hanafi, lang: L.code); t.nu = Date(); t.rakna() }
+    func land(_ kod: String) { l.visa(world().0.first { $0.code == kod }!) }
+    L.use("en"); stad("SA", "Makkah"); spara(Ruta(), "makkah"); t.puls = 3; t.fresh = "9.0.0"; spara(Ruta(), "now"); t.puls = -1; t.fresh = nil
+    L.use("sv"); stad("SE", "Kiruna"); spara(Ruta(), "kiruna")
+    l.hamta(); spara(ValjVy(l: l), "countries"); land("SE"); spara(ValjVy(l: l), "cities"); l.q = "gothen"; spara(ValjVy(l: l), "search"); l.q = "zzz"; spara(ValjVy(l: l), "none")
+    l.q = "gothen"; print("search gothen:", l.syns.map(\.text))
+    L.use("ar"); stad("SA", "Makkah"); spara(Ruta(), "ar"); l.hamta(); spara(ValjVy(l: l), "ar-countries"); land("SA"); spara(ValjVy(l: l), "ar-cities")
+    l.q = "رياض"; spara(ValjVy(l: l), "ar-search"); print("search riyadh in Arabic:", l.syns.map(\.text))
+    for c in ["ur", "hi", "bn", "zh", "ru", "tr"] { L.use(c); stad("SA", "Makkah"); spara(Ruta(), "l-" + c) }
+    print("pictures done")
 }
 
 @main enum Main {
     static func main() {
         let a = CommandLine.arguments
         if a.count > 2, a[1] == "--check" { exit(check(a[2])) }
+        L.use(store.string(forKey: "lang"))
         let app = NSApplication.shared; app.setActivationPolicy(.accessory)
         if a.count > 2, a[1] == "--pictures" { bilder(a[2]); exit(0) }
         let me = ProcessInfo.processInfo.processIdentifier

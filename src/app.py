@@ -39,7 +39,7 @@ class Window(Adw.ApplicationWindow):
         super().__init__(application=app, default_width=340, resizable=False, title="Prayer Times")
         self.add_css_class("pt")
         self.c = core.load()
-        self.w = core.words(self.c)
+        self.speak()
         self.key = self.state = self.timer = None
         self.new = None                         # a newer version on GitHub
         self.busy = False
@@ -50,6 +50,12 @@ class Window(Adw.ApplicationWindow):
         self.connect("unmap", lambda *_a: self.run(False))
         if not self.c["city"]:
             GLib.idle_add(lambda: self.choose() and False)
+
+    def speak(self):
+        """The words, the direction of the window and the name of the city in the chosen language."""
+        self.w = core.words(self.c)
+        Gtk.Widget.set_default_direction(Gtk.TextDirection.RTL if self.w.rtl else Gtk.TextDirection.LTR)
+        core.rename_city(self.c)
 
     # ---------- the window ----------
     def build(self):
@@ -138,48 +144,40 @@ class Window(Adw.ApplicationWindow):
         key = (int(now // 60), str(c))
         if key != self.key or now >= self.state.next_at:            # the sums only once a minute
             self.key, self.state = key, core.Now(c, now)
-            s, l = self.state, core.lang(c)
-            d = s.date
-            day, month = core.DAYS[l][d.weekday()], core.MONTHS[l][d.month - 1]
-            text = f"{day} {d.day} {month}"
-            there = s.clock(now, c["h12"])
-            if there[:5] != time.strftime("%H:%M", time.localtime(now)) and not (c["h12"] and there == self.local12(now)):
+            s, here = self.state, time.localtime(now)
+            text, there = _.date(s.date), s.clock(now, c)
+            if there != _.clock(here.tm_hour, here.tm_min, c["h12"]):
                 text += f" · {there}"                               # another time zone: show the clock there
             self.date.set_label(text)
             told = None
             for i, (row, t) in enumerate(self.rows):
                 at = s.six[i]
-                t.set_label(s.clock(at, c["h12"]))
+                t.set_label(s.clock(at, c))
                 now_in = i != 1 and 0 <= now - at < 600
                 if now_in:
                     told = i
                 row.set_css_classes(["row"] + (["now"] if now_in else ["past"] if at <= now else ["next"] if i == s.next else []))
             self.told.set_visible(told is not None)
             if told is not None:
-                self.told.set_label(_("It is time for {p}").format(p=_(times.NAMES[told])))
+                self.told.set_label(_("It is time for {0}", _(times.NAMES[told])))
             self.note.set_visible(s.near)
-            self.nxt.set_label(_("Next: {p} tomorrow at {t}" if s.tomorrow else "Next: {p} at {t}").format(
-                p=_(times.NAMES[s.next_i]), t=s.clock(s.next_at, c["h12"])))
+            self.nxt.set_label(_("Next: {0} tomorrow at {1}" if s.tomorrow else "Next: {0} at {1}",
+                                 _(times.NAMES[s.next_i]), s.clock(s.next_at, c)))
         left = max(0, int(self.state.next_at - now))
         self.count.set_label(f"{left // 3600:02d}:{left // 60 % 60:02d}:{left % 60:02d}")
-
-    @staticmethod
-    def local12(now):
-        d = time.localtime(now)
-        return f"{(d.tm_hour + 11) % 12 + 1}:{d.tm_min:02d} {'AM' if d.tm_hour < 12 else 'PM'}"
 
     # ---------- country, then city ----------
     def choose(self):
         _ = self.w
         lang = core.lang(self.c)
-        lands, zones = core.countries()
-        lands.sort(key=lambda l: core.order(l[lang], lang))
+        lands, zones = core.countries(lang)
+        lands.sort(key=lambda l: core.order(l["name"], lang))
         dlg = Adw.Dialog(title=_("Choose a country"), content_width=400, content_height=560)
         nav = Adw.NavigationView()
         dlg.set_child(nav)
 
-        def pick_city(line, land):
-            self.c["city"] = core.city(land, line, zones)
+        def pick_city(name, line, land):
+            self.c["city"] = core.city(land, line, zones, name, lang)
             core.save(self.c)
             self.key = None
             self.show_now(time.time())
@@ -187,15 +185,14 @@ class Window(Adw.ApplicationWindow):
             dlg.close()
 
         def pick_land(land, _x=None):
-            near = lambda l: l.replace("(near ", "(nära ", 1) if lang == "sv" else l
-            items = [Item(near(l).split(";", 1)[0], core.plain(l.split(";", 1)[0]) + " " + (l.split(";") + [""])[4], near(l)) for l in land["cities"]]
+            items = [Item(name, find, (name, line)) for name, find, line in core.cities(land, _)]
             items.sort(key=lambda i: core.order(i.text, lang))
-            nav.push(self.page(land[lang], _("Search city"), items, lambda it: pick_city(it.value, land)))
+            nav.push(self.page(land["name"], _("Search city"), items, lambda it: pick_city(*it.value, land)))
 
-        items = [Item(l[lang], core.plain(l["en"] + " " + l["sv"]) + " " + l["code"].lower(), l) for l in lands]
+        items = [Item(l["name"], core.find_key(l["name"]) + " " + core.plain(l["en"]) + " " + l["code"].lower(), l) for l in lands]
         near = self.guess(lands, zones)
         if near:
-            items.insert(0, Item(near[lang], "\0", near, _("Near you")))
+            items.insert(0, Item(near["name"], "\0", near, _("Near you")))
         nav.add(self.page(_("Choose a country"), _("Search country"), items, lambda it: pick_land(it.value)))
         dlg.present(self)
         self.dlg, self.pick_land, self.lands = dlg, pick_land, lands
@@ -277,7 +274,7 @@ class Window(Adw.ApplicationWindow):
     def show_new(self):
         self.up.set_visible(bool(self.new) and not self.busy)
         if self.new:
-            self.up.set_label(self.w("Version {v} is ready").format(v=self.new) + " · " + self.w("Update"))
+            self.up.set_label(self.w("Version {0} is ready", self.new) + " · " + self.w("Update"))
 
     def update(self):
         if not updater.can_update():
@@ -289,7 +286,7 @@ class Window(Adw.ApplicationWindow):
 
         def step(f, what):
             def show():
-                self.bar.set_text(self.w("Installing…") if what == "install" else self.w("Downloading… {p} %").format(p=int((f or 0) * 100)))
+                self.bar.set_text(self.w("Installing…") if what == "install" else self.w("Downloading… {0} %", int((f or 0) * 100)))
                 self.bar.set_fraction(1 if what == "install" else f or 0)
             GLib.idle_add(show)
 
@@ -317,7 +314,7 @@ class Window(Adw.ApplicationWindow):
         g = Adw.PreferencesGroup(title=_("Calculation"), description=_("Times are calculated. Your mosque may differ by some minutes."))
         ids = ["auto"] + list(times.METHODS)
         auto = times.METHODS[c["city"]["method"] if c["city"] else "mwl"][0]
-        m = Adw.ComboRow(title=_("Method"), model=Gtk.StringList.new([_("Automatic ({m})").format(m=auto)] + [v[0] for v in times.METHODS.values()]))
+        m = Adw.ComboRow(title=_("Method"), model=Gtk.StringList.new([_("Automatic ({0})", auto)] + [v[0] for v in times.METHODS.values()]))
         m.set_selected(ids.index(c["method"]))
         m.connect("notify::selected", lambda r, _p: self.put("method", ids[r.get_selected()]))
         h = Adw.SwitchRow(title=_("Later Asr (Hanafi)"), subtitle=_("When a shadow is twice as long as the object"),
@@ -330,23 +327,23 @@ class Window(Adw.ApplicationWindow):
         r.connect("notify::active", lambda r, _p: (self.put("remind", r.get_active()), self.helper()))
         k = Adw.SwitchRow(title=_("12-hour clock"), active=c["h12"])
         k.connect("notify::active", lambda r, _p: self.put("h12", r.get_active()))
-        langs = ["auto", "en", "sv"]
-        l = Adw.ComboRow(title=_("Language"), model=Gtk.StringList.new([_("Automatic"), "English", "Svenska"]))
+        langs = ["auto"] + list(core.languages())
+        l = Adw.ComboRow(title=_("Language"), model=Gtk.StringList.new([_("Automatic")] + [x.name for x in core.languages().values()]))
         l.set_selected(langs.index(c["lang"]))
 
         def new_lang(row, _p):
             self.put("lang", langs[row.get_selected()])
-            self.w = core.words(self.c)
+            self.speak()
             dlg.close()
             self.build()
             self.show_now(time.time())
         l.connect("notify::selected", new_lang)
-        u = Adw.ActionRow(title=f"Prayer Times {core.VERSION}", subtitle=_("Prayer Times looks for new versions by itself"))
+        u = Adw.ActionRow(title=f"{_('Prayer Times')} {core.VERSION}", subtitle=_("Prayer Times looks for new versions by itself"))
         ub = Gtk.Button(label=_("Check for updates"), valign=Gtk.Align.CENTER)
 
         def answer(v, ok):
             ub.set_sensitive(True)
-            u.set_subtitle(_("Version {v} is ready").format(v=v) if v else _("You have the latest version") if ok else _("No answer. Check your internet."))
+            u.set_subtitle(_("Version {0} is ready", v) if v else _("You have the latest version") if ok else _("No answer. Check your internet."))
             if v:
                 ub.set_label(_("Update"))
 
@@ -362,8 +359,12 @@ class Window(Adw.ApplicationWindow):
         if self.new:
             answer(self.new, True)
         u.add_suffix(ub)
+        d = Adw.ActionRow(title=_("Donate"), subtitle=_("The app is free. A gift helps it grow."))
+        db = Gtk.Button(label="♥ " + _("Donate"), valign=Gtk.Align.CENTER, css_classes=["suggested-action"])
+        db.connect("clicked", lambda *_a: Gio.AppInfo.launch_default_for_uri("https://ko-fi.com/dazfasta", None))
+        d.add_suffix(db)
         g3 = Adw.PreferencesGroup(description=_("City list: GeoNames (CC BY 4.0)"))
-        for x in (r, k, l, u):
+        for x in (r, k, l, u, d):
             g2.add(x)
         for x in (g, g2, g3):
             pg.add(x)
