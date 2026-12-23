@@ -1,0 +1,64 @@
+name: Build
+# Builds and checks all versions. On a release the files are attached to it.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**"]
+  pull_request:
+  release:
+    types: [published]
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  TAG: ${{ github.event.release.tag_name }}
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check.py && git diff --exit-code tests/reference.txt
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq rpm && sh packaging/build.sh dist
+      - name: Install it and open the window once
+        run: |
+          sudo apt-get install -y -qq ./dist/*.deb xvfb
+          timeout 12 xvfb-run -a prayer-times > log.txt 2>&1 || test $? = 124
+          cat log.txt; ! grep -q Traceback log.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: linux, path: dist }
+      - if: github.event_name == 'release'
+        run: gh release upload "$TAG" dist/*.deb dist/*.rpm --clobber
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: cmd
+        run: windows\build.cmd
+      - shell: pwsh
+        run: |
+          Start-Process windows\PrayerTimes.exe "--check","$pwd\tests\reference.txt","$pwd\answer.txt" -Wait
+          Get-Content answer.txt; if (-not (Select-String -Quiet '3000 checked, 0 wrong' answer.txt)) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: windows/PrayerTimes.exe }
+      - if: github.event_name == 'release'
+        shell: bash
+        run: gh release upload "$TAG" windows/PrayerTimes.exe --clobber
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mac/build.sh
+          APP="mac/build/Prayer Times.app/Contents/MacOS/PrayerTimes"
+          "$APP" --check tests/reference.txt
+          mkdir pictures; "$APP" --pictures "$PWD/pictures"
+          ditto -c -k --norsrc --noextattr --keepParent "mac/build/Prayer Times.app" PrayerTimes-macOS.zip
+          mv mac/build/PrayerTimes.dmg .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: |
+            PrayerTimes*
+            pictures
+      - if: github.event_name == 'release'
+        run: gh release upload "$TAG" PrayerTimes-macOS.zip PrayerTimes.dmg --clobber

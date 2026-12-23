@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Prayer Times
+Name[sv]=Bönetider
+Comment=Prayer times for cities all over the world
+Comment[sv]=Bönetider för städer i hela världen
+Exec=prayer-times
+Icon=io.github.dazfasta.PrayerTimes
+Terminal=false
+Type=Application
+Categories=GNOME;GTK;Utility;Clock;
+Keywords=prayer;salah;namaz;islam;adhan;bön;
+StartupNotify=true

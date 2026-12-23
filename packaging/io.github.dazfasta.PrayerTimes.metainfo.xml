@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.dazfasta.PrayerTimes</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Prayer Times</name>
+  <summary>Prayer times for cities all over the world</summary>
+  <developer id="io.github.dazfasta"><name>Dazfasta</name></developer>
+  <description>
+    <p>Choose a country, then a city, and see the six times of the day with a countdown to the next prayer. Over 32,000 cities. Everything is worked out on your computer, so it works without internet.</p>
+  </description>
+  <launchable type="desktop-id">io.github.dazfasta.PrayerTimes.desktop</launchable>
+  <url type="homepage">https://github.com/Dazfasta/prayer-times</url>
+  <url type="bugtracker">https://github.com/Dazfasta/prayer-times/issues</url>
+  <screenshots><screenshot type="default"><image>https://raw.githubusercontent.com/Dazfasta/prayer-times/main/docs/linux.png</image></screenshot></screenshots>
+  <content_rating type="oars-1.1"/>
+  <releases><release version="@VERSION@"/></releases>
+</component>
