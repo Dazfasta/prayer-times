@@ -172,7 +172,10 @@ struct Ruta: View {
 // Country first, then city, in a window of its own.
 final class Lista: ObservableObject {
     struct Rad: Identifiable { let id: Int; let text, find, sub: String; let gor: () -> Void }
-    @Published var titel = "", hint = "", q = "", land = false
+    @Published var titel = ""
+    @Published var hint = ""
+    @Published var q = ""
+    @Published var land = false
     @Published var rader = [Rad]()
     private var lander = [Land](), zoner = [String]()
     var klar: () -> Void = {}

@@ -44,7 +44,7 @@ jobs:
         shell: bash
         run: gh release upload "$TAG" windows/PrayerTimes.exe --clobber
   macos:
-    runs-on: macos-15
+    runs-on: macos-26      # the first one that knows Liquid Glass
     steps:
       - uses: actions/checkout@v4
       - run: |
