@@ -38,7 +38,7 @@
 ## 0.2.6 – 2026-12-23
 
 - **One notification instead of an alarm and a notification.** With the bell you choose when it comes: when the prayer begins, 5, 10, 15 or 30
-  minutes before, or your own time. The alarm is gone (Windows and Linux; the Mac follows)
+  minutes before, or your own time. The alarm is gone. (The Mac version came on 2026-12-24)
 - Windows: "Start at login" is written only when you turn it on, not every time the app starts. Microsoft Defender could mistake that for something
   harmful
 

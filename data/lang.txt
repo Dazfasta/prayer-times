@@ -26,9 +26,6 @@ Automatic
 Later Asr (Hanafi)
 When a shadow is twice as long as the object
 12-hour clock
-Reminder at each prayer
-Also when the window is closed, and after you log in
-Sound at each prayer
 Start at login
 Language
 Show less
@@ -59,9 +56,7 @@ Minutes before, for example 10, 5. Leave it empty for none.
 Save
 Listen
 Turn on notifications
-Alarm
 Notification
-Notify before the prayer
 {0} minutes before
 Your own time
 When it begins
@@ -116,9 +111,6 @@ Eid al-Adha
 العصر المتأخر (الحنفي)
 عندما يصير ظل الشيء مثليه
 نظام 12 ساعة
-تذكير عند كل صلاة
-حتى عندما تكون النافذة مغلقة وبعد تسجيل الدخول
-صوت عند كل صلاة
 التشغيل عند تسجيل الدخول
 اللغة
 عرض أقل
@@ -149,9 +141,7 @@ Eid al-Adha
 حفظ
 استماع
 تشغيل الإشعارات
-منبّه
 إشعار
-إشعار قبل الصلاة
 قبل {0} دقيقة
 وقت من اختيارك
 عند دخول الوقت
@@ -206,9 +196,6 @@ Eid al-Adha
 দেরিতে আসর (হানাফি)
 যখন ছায়া বস্তুর দ্বিগুণ হয়
 ১২ ঘণ্টার ঘড়ি
-প্রতি নামাজে মনে করিয়ে দিন
-জানালা বন্ধ থাকলেও এবং লগ ইন করার পরেও
-প্রতি নামাজে শব্দ
 লগ ইন করলে চালু করুন
 ভাষা
 কম দেখান
@@ -239,9 +226,7 @@ Eid al-Adha
 সংরক্ষণ
 শুনুন
 নোটিফিকেশন চালু করুন
-অ্যালার্ম
 নোটিফিকেশন
-নামাজের আগে জানান
 {0} মিনিট আগে
 নিজের সময়
 সময় শুরু হলে
@@ -296,9 +281,6 @@ Automatski
 Kasnija ikindija (hanefijska)
 Kada je sjena dvostruko duža od predmeta
 12-satni prikaz
-Podsjetnik za svaki namaz
-I kada je prozor zatvoren i nakon prijave
-Zvuk za svaki namaz
 Pokreni pri prijavi
 Jezik
 Prikaži manje
@@ -329,9 +311,7 @@ Koliko minuta prije, npr. 10, 5. Ostavite prazno ako ne želite.
 Sačuvaj
 Poslušaj
 Uključi obavještenja
-Alarm
 Obavještenje
-Obavijesti prije namaza
 {0} minuta prije
 Vlastito vrijeme
 Kad nastupi
@@ -386,9 +366,6 @@ Automatisch
 Späteres Asr (hanafitisch)
 Wenn der Schatten doppelt so lang ist wie der Gegenstand
 12-Stunden-Uhr
-Erinnerung bei jedem Gebet
-Auch wenn das Fenster geschlossen ist und nach dem Anmelden
-Ton bei jedem Gebet
 Beim Anmelden starten
 Sprache
 Weniger anzeigen
@@ -419,9 +396,7 @@ Minuten vorher, zum Beispiel 10, 5. Leer lassen für keine.
 Speichern
 Anhören
 Mitteilungen einschalten
-Wecker
 Mitteilung
-Mitteilung vor dem Gebet
 {0} Minuten vorher
 Eigene Zeit
 Wenn es beginnt
@@ -476,9 +451,6 @@ Automático
 Asr más tarde (hanafí)
 Cuando la sombra mide el doble que el objeto
 Reloj de 12 horas
-Aviso en cada oración
-También con la ventana cerrada y después de iniciar sesión
-Sonido en cada oración
 Abrir al iniciar sesión
 Idioma
 Mostrar menos
@@ -509,9 +481,7 @@ Minutos antes, por ejemplo 10, 5. Déjalo vacío para no recibir ninguno.
 Guardar
 Escuchar
 Activar las notificaciones
-Alarma
 Notificación
-Avisar antes de la oración
 {0} minutos antes
 Tiempo propio
 Cuando empieza
@@ -566,9 +536,6 @@ Eid al-Adha
 عصر دیرتر (حنفی)
 وقتی سایه دو برابر جسم شود
 ساعت ۱۲ ساعته
-یادآوری در هر نماز
-حتی وقتی پنجره بسته است و پس از ورود به سیستم
-صدا در هر نماز
 اجرا هنگام ورود
 زبان
 نمایش کمتر
@@ -599,9 +566,7 @@ Eid al-Adha
 ذخیره
 شنیدن
 روشن کردن اعلان‌ها
-زنگ
 اعلان
-اعلان پیش از نماز
 {0} دقیقه پیش
 زمان دلخواه
 هنگام فرا رسیدن
@@ -656,9 +621,6 @@ Automatique
 Asr plus tardif (hanafite)
 Quand l’ombre est deux fois plus longue que l’objet
 Horloge sur 12 heures
-Rappel à chaque prière
-Même quand la fenêtre est fermée et après l’ouverture de session
-Son à chaque prière
 Lancer à l’ouverture de session
 Langue
 Afficher moins
@@ -689,9 +651,7 @@ Minutes avant, par exemple 10, 5. Laissez vide pour aucun.
 Enregistrer
 Écouter
 Activer les notifications
-Alarme
 Notification
-Prévenir avant la prière
 {0} minutes avant
 Autre durée
 Quand elle commence
@@ -746,9 +706,6 @@ Aïd al-Adha
 देर से अस्र (हनफ़ी)
 जब छाया वस्तु से दोगुनी हो
 12 घंटे की घड़ी
-हर नमाज़ पर याद दिलाएँ
-विंडो बंद होने पर और लॉग इन के बाद भी
-हर नमाज़ पर आवाज़
 लॉग इन पर शुरू करें
 भाषा
 कम दिखाएँ
@@ -779,9 +736,7 @@ Aïd al-Adha
 सहेजें
 सुनें
 सूचनाएँ चालू करें
-अलार्म
 सूचना
-नमाज़ से पहले सूचना
 {0} मिनट पहले
 अपना समय
 समय शुरू होने पर
@@ -836,9 +791,6 @@ Otomatis
 Asar lebih akhir (Hanafi)
 Saat bayangan dua kali panjang bendanya
 Jam 12 jam
-Pengingat setiap waktu salat
-Juga saat jendela ditutup dan setelah Anda masuk
-Suara setiap waktu salat
 Jalankan saat masuk
 Bahasa
 Tampilkan lebih sedikit
@@ -869,9 +821,7 @@ Menit sebelumnya, misalnya 10, 5. Kosongkan jika tidak perlu.
 Simpan
 Dengarkan
 Aktifkan notifikasi
-Alarm
 Notifikasi
-Beri tahu sebelum salat
 {0} menit sebelumnya
 Waktu sendiri
 Saat masuk waktu
@@ -926,9 +876,6 @@ Automatico
 Asr più tardi (hanafita)
 Quando l’ombra è lunga il doppio dell’oggetto
 Orologio a 12 ore
-Promemoria a ogni preghiera
-Anche a finestra chiusa e dopo l’accesso
-Suono a ogni preghiera
 Apri all’accesso
 Lingua
 Mostra meno
@@ -959,9 +906,7 @@ Minuti prima, per esempio 10, 5. Lascia vuoto per nessuno.
 Salva
 Ascolta
 Attiva le notifiche
-Sveglia
 Notifica
-Avvisa prima della preghiera
 {0} minuti prima
 Tempo a scelta
 Quando inizia
@@ -1016,9 +961,6 @@ Automatik
 Asar lewat (Hanafi)
 Apabila bayang dua kali panjang objek
 Jam 12 jam
-Peringatan setiap waktu solat
-Juga apabila tetingkap ditutup dan selepas anda log masuk
-Bunyi setiap waktu solat
 Mula semasa log masuk
 Bahasa
 Tunjukkan kurang
@@ -1049,9 +991,7 @@ Minit sebelumnya, contohnya 10, 5. Biarkan kosong jika tidak perlu.
 Simpan
 Dengar
 Hidupkan pemberitahuan
-Penggera
 Pemberitahuan
-Beritahu sebelum solat
 {0} minit sebelumnya
 Masa sendiri
 Apabila masuk waktu
@@ -1106,9 +1046,6 @@ Automatisch
 Latere Asr (hanafi)
 Als de schaduw twee keer zo lang is als het voorwerp
 12-uursklok
-Herinnering bij elk gebed
-Ook als het venster dicht is en nadat je bent ingelogd
-Geluid bij elk gebed
 Starten bij inloggen
 Taal
 Minder tonen
@@ -1139,9 +1076,7 @@ Minuten ervoor, bijvoorbeeld 10, 5. Laat leeg voor geen.
 Opslaan
 Luisteren
 Meldingen inschakelen
-Alarm
 Melding
-Melding vóór het gebed
 {0} minuten ervoor
 Eigen tijd
 Als het begint
@@ -1196,9 +1131,6 @@ Automatycznie
 Późniejszy Asr (hanaficki)
 Gdy cień jest dwa razy dłuższy od przedmiotu
 Zegar 12-godzinny
-Przypomnienie przy każdej modlitwie
-Także gdy okno jest zamknięte i po zalogowaniu
-Dźwięk przy każdej modlitwie
 Uruchamiaj po zalogowaniu
 Język
 Pokaż mniej
@@ -1229,9 +1161,7 @@ Ile minut wcześniej, na przykład 10, 5. Puste pole wyłącza.
 Zapisz
 Posłuchaj
 Włącz powiadomienia
-Alarm
 Powiadomienie
-Powiadom przed modlitwą
 {0} min wcześniej
 Własny czas
 Gdy się zacznie
@@ -1286,9 +1216,6 @@ Automático
 Asr mais tarde (hanafita)
 Quando a sombra tem o dobro do tamanho do objeto
 Relógio de 12 horas
-Lembrete em cada oração
-Também com a janela fechada e depois de iniciar a sessão
-Som em cada oração
 Abrir ao iniciar a sessão
 Idioma
 Mostrar menos
@@ -1319,9 +1246,7 @@ Minutos antes, por exemplo 10, 5. Deixe vazio para nenhum.
 Salvar
 Ouvir
 Ativar notificações
-Alarme
 Notificação
-Avisar antes da oração
 {0} minutos antes
 Tempo próprio
 Quando começa
@@ -1376,9 +1301,6 @@ Eid al-Adha
 Поздний Аср (ханафитский)
 Когда тень вдвое длиннее предмета
 12-часовой формат
-Напоминание о каждом намазе
-Даже когда окно закрыто и после входа в систему
-Звук при каждом намазе
 Запускать при входе
 Язык
 Показать меньше
@@ -1409,9 +1331,7 @@ Eid al-Adha
 Сохранить
 Прослушать
 Включить уведомления
-Будильник
 Уведомление
-Уведомить до молитвы
 За {0} мин
 Своё время
 Когда наступит
@@ -1466,9 +1386,6 @@ Si toos ah
 Casar dambe (Xanafi)
 Marka hoosku laba jeer ka dheeraado shayga
 Saacad 12-saac ah
-Xusuusin salaad kasta
-Xitaa marka daaqaddu xiran tahay iyo marka aad gasho kaddib
-Cod salaad kasta
 Fur marka aad gasho
 Luqadda
 Wax yar tus
@@ -1499,9 +1416,7 @@ Daqiiqado ka hor, tusaale 10, 5. Ka tag madhan haddaadan rabin.
 Kaydi
 Dhageyso
 Shid ogeysiisyada
-Digniin
 Ogeysiis
-Ogeysii salaadda ka hor
 {0} daqiiqo ka hor
 Waqti kuu gaar ah
 Marka uu galo
@@ -1556,9 +1471,6 @@ Automatike
 Ikindia më vonë (hanefi)
 Kur hija është dy herë më e gjatë se objekti
 Ora 12-orëshe
-Kujtesë për çdo namaz
-Edhe kur dritarja është e mbyllur dhe pas hyrjes
-Tingull për çdo namaz
 Nise pas hyrjes
 Gjuha
 Shfaq më pak
@@ -1589,9 +1501,7 @@ Minuta para, për shembull 10, 5. Lëre bosh për asnjë.
 Ruaj
 Dëgjo
 Aktivizo njoftimet
-Alarm
 Njoftim
-Njofto para namazit
 {0} minuta para
 Koha jote
 Kur hyn
@@ -1646,9 +1556,6 @@ Automatiskt
 Senare Asr (hanafi)
 När skuggan är dubbelt så lång som föremålet
 12-timmarsklocka
-Påminnelse vid varje bön
-Även när fönstret är stängt och efter inloggning
-Ljud vid varje bön
 Starta vid inloggning
 Språk
 Visa mindre
@@ -1679,9 +1586,7 @@ Minuter före, till exempel 10, 5. Lämna tomt för ingen.
 Spara
 Lyssna
 Slå på notiser
-Larm
 Notis
-Notis före bönen
 {0} minuter innan
 Egen tid
 Går in
@@ -1736,9 +1641,6 @@ Otomatik
 Geç ikindi (Hanefi)
 Gölge, cismin iki katı olduğunda
 12 saatlik saat
-Her namazda hatırlat
-Pencere kapalıyken ve oturum açtıktan sonra da
-Her namazda ses
 Oturum açılınca başlat
 Dil
 Daha az göster
@@ -1769,9 +1671,7 @@ Kaç dakika önce, örneğin 10, 5. İstemiyorsan boş bırak.
 Kaydet
 Dinle
 Bildirimleri aç
-Alarm
 Bildirim
-Namazdan önce bildir
 {0} dakika önce
 Kendi süren
 Vakit girince
@@ -1826,9 +1726,6 @@ Kurban Bayramı
 عصر دیر سے (حنفی)
 جب سایہ چیز سے دوگنا ہو جائے
 12 گھنٹے کی گھڑی
-ہر نماز پر یاد دہانی
-کھڑکی بند ہونے پر اور لاگ اِن کے بعد بھی
-ہر نماز پر آواز
 لاگ اِن پر شروع کریں
 زبان
 کم دکھائیں
@@ -1859,9 +1756,7 @@ Kurban Bayramı
 محفوظ کریں
 سنیں
 اطلاعات آن کریں
-الارم
 اطلاع
-نماز سے پہلے اطلاع
 {0} منٹ پہلے
 اپنا وقت
 وقت شروع ہونے پر
@@ -1916,9 +1811,6 @@ Kurban Bayramı
 较晚的晡礼（哈乃斐）
 影子为物体两倍长时
 12 小时制
-每次礼拜时提醒
-窗口关闭时和登录后也会提醒
-每次礼拜时播放声音
 登录时启动
 语言
 显示更少
@@ -1949,9 +1841,7 @@ Kurban Bayramı
 保存
 试听
 打开通知
-闹钟
 通知
-礼拜前通知
 提前 {0} 分钟
 自定时间
 到时

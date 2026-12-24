@@ -65,7 +65,14 @@ final class Tider: ObservableObject {
     var tz: TimeZone { city.flatMap { TimeZone(identifier: $0.tz) } ?? .current }
     var h12: Bool { get { store.bool(forKey: "h12") } set { store.set(newValue, forKey: "h12"); om() } }
     var remind: Bool { get { store.bool(forKey: "remind") } set { store.set(newValue, forKey: "remind"); om(); fraga() } }
-    var sound: Bool { get { store.bool(forKey: "sound") } set { store.set(newValue, forKey: "sound"); om() } }
+    var borjar: Bool { get { store.object(forKey: "start") as? Bool ?? true } set { store.set(newValue, forKey: "start"); om() } }        // told when it begins
+    var sager: Bool { remind && (borjar || !innan.isEmpty) }                // the bell is faint when nothing will be told
+    static func flytta() {                                   // from when the alarm and the notification were two choices
+        if store.object(forKey: "start") != nil { return }
+        let bor = store.bool(forKey: "remind") || store.bool(forKey: "sound"), innan = !(store.array(forKey: "before") ?? []).isEmpty
+        store.set(bor || !innan, forKey: "start"); if bor || innan { store.set(true, forKey: "remind") }
+        store.removeObject(forKey: "sound")
+    }
     var metod: String { get { store.string(forKey: "method") ?? "auto" } set { store.set(newValue, forKey: "method"); om() } }
     var hanafi: Bool { get { store.object(forKey: "hanafi") as? Bool ?? city?.hanafi ?? false } set { store.set(newValue, forKey: "hanafi"); om() } }
     func om() { minut = -1; rev += 1; tick() }
@@ -158,10 +165,10 @@ final class Tider: ObservableObject {
         return (0..<6).filter { $0 != 1 }.map { ($0, d.t[$0]) } + [(0, m.t[0])]
     }
     func snart(_ s: Double) {
-        for (n, t) in framme { for m in innan {
+        if remind { for (n, t) in framme { for m in innan {
             let vid = t - Double(m * 60)
-            if fore < vid, vid <= s, s - vid < 90 { notis(T("{0} in {1} min", T(PRAYERS[n]), String(m)), (city?.name ?? "") + ", " + klocka(t), .default) }
-        } }
+            if fore < vid, vid <= s, s - vid < 90 { notis(T("{0} in {1} min", T(PRAYERS[n]), String(m)), (city?.name ?? "") + ", " + klocka(t)) }
+        } } }
         fore = s
     }
     func innanRuta() {
@@ -180,18 +187,16 @@ final class Tider: ObservableObject {
         }
     }
     func fraga() {                                           // the Mac only asks once somebody wants notifications
-        if remind || !innan.isEmpty { UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in Tider.shared.kollaNotiser() } }
+        if remind { UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in Tider.shared.kollaNotiser() } }
     }
     func slaPa() { NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension?id=io.github.dazfasta.PrayerTimes")!) }
-    func notis(_ rubrik: String, _ text: String, _ ljud: UNNotificationSound?) {
-        let c = UNMutableNotificationContent(); c.title = rubrik; c.body = text; c.sound = ljud
+    func notis(_ rubrik: String, _ text: String) {
+        let c = UNMutableNotificationContent(); c.title = rubrik; c.body = text; c.sound = .default
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: UUID().uuidString, content: c, trigger: nil))
     }
     func annonsera(_ n: Int) {
         puls = n
-        if sound { NSSound(named: "alarm")?.play() }                 // by itself, so it is heard even if notifications are off
-        if !remind { return }
-        notis(T("It is time for {0}", T(PRAYERS[n])), city?.name ?? "", nil)
+        if remind && borjar { notis(T("It is time for {0}", T(PRAYERS[n])), city?.name ?? "") }
     }
 
     // updates: looks by itself, installs when asked to
@@ -216,55 +221,54 @@ struct Nedrakning: View {
     var body: some View { Text(Tider.shared.kvar).font(.system(size: 32, weight: .bold)).monospacedDigit().foregroundStyle(gron) }
 }
 
-// The bell: the alarm and the reminders, the same on every system.
-final class Prov: ObservableObject {
-    static let shared = Prov()
+// The bell: one notification, when a prayer begins and as many minutes before as you like. The same on every system.
+final class Klocka: ObservableObject {
+    static let shared = Klocka()
     @Published var oppen = false
-    @Published var spelar = ""
-    private var ljud: NSSound?, nr = 0
-    func spela(_ vad: String) {
-        let samma = spelar == vad
-        ljud?.stop(); ljud = nil; nr += 1; spelar = ""
-        if samma { return }
-        if vad == "larm" { ljud = NSSound(named: "alarm"); ljud?.play() } else { let t = Tider.shared; t.notis(T("{0} in {1} min", T("Asr"), String(t.innan.first ?? 10)), t.city?.name ?? "", .default) }
-        spelar = vad; let n = nr
-        DispatchQueue.main.asyncAfter(deadline: .now() + (vad == "larm" ? 4.5 : 1.2)) { if self.nr == n { self.spelar = "" } }
+    @Published var visar = false
+    func prova() {
+        if visar { return }
+        visar = true; let t = Tider.shared
+        t.notis(T("{0} in {1} min", T("Asr"), String(t.innan.first ?? 10)), t.city?.name ?? "")
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { self.visar = false }
     }
-    func tyst() { if !spelar.isEmpty { spela(spelar) } }
 }
-struct LarmVy: View {
+struct KlockVy: View {
     @ObservedObject var t = Tider.shared
-    @ObservedObject var p = Prov.shared
+    @ObservedObject var k = Klocka.shared
     var body: some View {
+        let pa = t.remind
         VStack(alignment: .leading, spacing: 8) {
-            rad("larm", T("Alarm"), Binding(get: { t.sound }, set: { t.sound = $0 }))
-            rad("notis", T("Notification"), Binding(get: { t.remind }, set: { t.remind = $0 }))
-            if t.nekad && (t.remind || !t.innan.isEmpty) { Button { t.slaPa() } label: { Label(T("Turn on notifications") + "…", systemImage: "exclamationmark.triangle.fill").font(.system(size: 13, weight: .medium)).foregroundStyle(.yellow) }.buttonStyle(.plain) }
-            HStack(spacing: 8) { Text(T("Notify before the prayer")).font(.system(size: 12)).foregroundStyle(.white.opacity(0.5)).fixedSize(); Rectangle().fill(.white.opacity(0.14)).frame(height: 1) }
-            ForEach(Array(Set([5, 10, 15, 30] + t.innan)).sorted(), id: \.self) { m in
-                Button { t.innan = t.innan.contains(m) ? t.innan.filter { $0 != m } : Array((t.innan + [m]).sorted(by: >).prefix(5)) } label: {
-                    HStack(spacing: 8) { Image(systemName: "checkmark").font(.system(size: 11, weight: .bold)).opacity(t.innan.contains(m) ? 1 : 0).frame(width: 16); Text(T("{0} minutes before", String(m))).font(.system(size: 14)); Spacer() }.contentShape(Rectangle())
-                }.buttonStyle(.plain)
+            HStack(spacing: 10) {
+                Button { k.prova() } label: {
+                    Image(systemName: "play.fill").font(.system(size: 10)).foregroundStyle(k.visar ? Color(red: 18/255, green: 48/255, blue: 31/255) : .white.opacity(0.85))
+                        .frame(width: 26, height: 26).background(Circle().fill(k.visar ? gron : .white.opacity(0.12))).contentShape(Circle())
+                }.buttonStyle(.plain).help(T("Listen")).animation(.easeInOut(duration: 0.2), value: k.visar)
+                Text(T("Notification")).font(.system(size: 14)); Spacer()
+                Toggle("", isOn: Binding(get: { t.remind }, set: { t.remind = $0 })).toggleStyle(.switch).labelsHidden().controlSize(.small).tint(Color(red: 53/255, green: 132/255, blue: 228/255))
             }
-            Button { t.innanRuta() } label: { HStack { Text(T("Your own time") + "…").font(.system(size: 13)).foregroundStyle(.white.opacity(0.6)); Spacer() }.padding(.horizontal, 10).padding(.vertical, 6).background(RoundedRectangle(cornerRadius: 7).fill(.white.opacity(0.1))) }.buttonStyle(.plain)
+            if t.nekad && pa { Button { t.slaPa() } label: { Label(T("Turn on notifications") + "…", systemImage: "exclamationmark.triangle.fill").font(.system(size: 13, weight: .medium)).foregroundStyle(.yellow).fixedSize(horizontal: false, vertical: true) }.buttonStyle(.plain) }
+            Rectangle().fill(.white.opacity(0.14)).frame(height: 1)
+            VStack(alignment: .leading, spacing: 8) {
+                val(T("When it begins"), t.borjar) { t.borjar.toggle() }
+                ForEach(Array(Set([5, 10, 15, 30] + t.innan)).sorted(), id: \.self) { m in
+                    val(T("{0} minutes before", String(m)), t.innan.contains(m)) { t.innan = t.innan.contains(m) ? t.innan.filter { $0 != m } : Array((t.innan + [m]).sorted(by: >).prefix(5)) }
+                }
+            }.opacity(pa ? 1 : 0.45).disabled(!pa).animation(.easeInOut(duration: 0.15), value: pa)
+            Button { t.innanRuta() } label: { HStack { Text(T("Your own time") + "…").font(.system(size: 13)).foregroundStyle(.white.opacity(0.6)); Spacer() }.padding(.horizontal, 10).padding(.vertical, 6).background(RoundedRectangle(cornerRadius: 7).fill(.white.opacity(0.1))).contentShape(Rectangle()) }.buttonStyle(.plain)
         }
         .padding(12).background(RoundedRectangle(cornerRadius: 12).fill(.black.opacity(0.28))).overlay(RoundedRectangle(cornerRadius: 12).stroke(.white.opacity(0.1), lineWidth: 1))
     }
-    func rad(_ vad: String, _ namn: String, _ pa: Binding<Bool>) -> some View {
-        HStack(spacing: 10) {
-            Button { p.spela(vad) } label: {
-                Image(systemName: p.spelar == vad ? "stop.fill" : "play.fill").font(.system(size: 10)).foregroundStyle(p.spelar == vad ? Color(red: 18/255, green: 48/255, blue: 31/255) : .white.opacity(0.85))
-                    .frame(width: 26, height: 26).background(Circle().fill(p.spelar == vad ? Color(red: 127/255, green: 224/255, blue: 168/255) : .white.opacity(0.12))).contentShape(Circle())
-            }.buttonStyle(.plain).help(T("Listen")).animation(.easeInOut(duration: 0.2), value: p.spelar)
-            Text(namn).font(.system(size: 14)); Spacer()
-            Toggle("", isOn: pa).toggleStyle(.switch).labelsHidden().controlSize(.small).tint(Color(red: 53/255, green: 132/255, blue: 228/255))
-        }
+    func val(_ namn: String, _ pa: Bool, _ byt: @escaping () -> Void) -> some View {
+        Button(action: byt) {
+            HStack(spacing: 8) { Image(systemName: "checkmark").font(.system(size: 11, weight: .bold)).opacity(pa ? 1 : 0).frame(width: 16); Text(namn).font(.system(size: 14)).fixedSize(horizontal: false, vertical: true); Spacer() }.contentShape(Rectangle())
+        }.buttonStyle(.plain)
     }
 }
 
 struct Ruta: View {
     @ObservedObject var t = Tider.shared
-    @ObservedObject var p2 = Prov.shared
+    @ObservedObject var p2 = Klocka.shared
     @ObservedObject var p = Pulsar.shared
     var body: some View {
         let nasta = t.nasta, s = t.nu.timeIntervalSince1970
@@ -273,9 +277,9 @@ struct Ruta: View {
                 Button { Valjare.shared.visa() } label: { HStack(spacing: 5) { Text(t.city?.name ?? T("Choose a city")).font(.system(size: 16, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7); Image(systemName: "chevron.down").font(.system(size: 10, weight: .bold)) }.contentShape(Rectangle()) }
                     .buttonStyle(.plain).help(T("Choose a city"))
                 Spacer()
-                Button { if p2.oppen { p2.tyst() }; p2.oppen.toggle(); DispatchQueue.main.async { Meny.shared.storlek() } } label: {
-                    Image(systemName: t.sound ? "alarm" : t.remind || !t.innan.isEmpty ? "bell" : "bell.slash").foregroundStyle(.white.opacity(p2.oppen ? 1 : 0.75)).frame(width: 20, height: 20).contentShape(Rectangle())
-                }.buttonStyle(.plain).help(T("Alarm"))
+                Button { p2.oppen.toggle(); DispatchQueue.main.async { Meny.shared.storlek() } } label: {
+                    Image(systemName: t.sager ? "bell" : "bell.slash").foregroundStyle(.white.opacity(p2.oppen ? 1 : 0.75)).frame(width: 20, height: 20).contentShape(Rectangle())
+                }.buttonStyle(.plain).help(T("Notification"))
                 Menu {
                     Menu(T("Method")) {
                         val(T("Automatic ({0})", method(t.city?.method ?? "mwl").name), t.metod == "auto") { t.metod = "auto" }
@@ -294,7 +298,7 @@ struct Ruta: View {
                     Button(T("Quit")) { NSApp.terminate(nil) }
                 } label: { Image(systemName: "ellipsis.circle") }.menuStyle(.borderlessButton).fixedSize().help(T("Settings"))
             }
-            if p2.oppen { LarmVy() }
+            if p2.oppen { KlockVy() }
             Text(t.datum).font(.system(size: 13)).foregroundStyle(.white.opacity(0.6))
             if t.puls >= 0 {
                 Text(T("It is time for {0}", T(PRAYERS[t.puls]))).font(.system(size: 15, weight: .bold)).foregroundStyle(gron)
@@ -579,7 +583,7 @@ final class Meny: NSObject, NSWindowDelegate {
 
 final class App: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ n: Notification) {
-        Tider.shared.fraga()
+        Tider.flytta(); Tider.shared.fraga()
         Meny.shared.setup()
         let t = Tider.shared; t.stadPaSprak(); t.tick()
         t.lyssna(); t.plan()
@@ -620,7 +624,7 @@ func bilder(_ mapp: String) {
         if a.count > 2, a[1] == "--check" { exit(check(a[2])) }
         L.use(store.string(forKey: "lang"))
         let app = NSApplication.shared; app.setActivationPolicy(.accessory)
-        if a.count > 2, a[1] == "--pictures" { Prov.shared.oppen = a.contains("--bell"); bilder(a[2]); exit(0) }
+        if a.count > 2, a[1] == "--pictures" { Klocka.shared.oppen = a.contains("--bell"); bilder(a[2]); exit(0) }
         let me = ProcessInfo.processInfo.processIdentifier
         if NSRunningApplication.runningApplications(withBundleIdentifier: "io.github.dazfasta.PrayerTimes").contains(where: { $0.processIdentifier != me }) { return }
         let d = App(); app.delegate = d; app.run()
