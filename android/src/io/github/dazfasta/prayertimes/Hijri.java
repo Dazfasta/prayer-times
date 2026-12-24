@@ -6,7 +6,7 @@ import java.time.temporal.ChronoField;
 
 /**
  * The Hijri calendar (Umm al-Qura). Ramadan and Eid are never guessed: they begin the day after the new moon was sighted, which moon.txt tells,
- * or when the month before has had its 30 days, because then it is certain. Days are epoch days, 0 = not known.
+ * or when it is certain anyway: a day after the calendar, because some countries began the month before a day later, and Eid after 30 days. Days are epoch days, 0 = not known.
  */
 final class Hijri {
     int move; long start, end;
@@ -16,7 +16,7 @@ final class Hijri {
     private boolean knowsStart(int year) { return start != 0 && Math.abs(start - first(year, 9).toEpochDay()) <= 4; }
     private boolean knowsEnd(int year) { return end != 0 && Math.abs(end - first(year, 10).toEpochDay()) <= 4 && end > start(year).toEpochDay(); }
     /** The first day of the fast, and Eid. */
-    LocalDate start(int year) { return knowsStart(year) ? LocalDate.ofEpochDay(start) : first(year, 8).plusDays(30); }
+    LocalDate start(int year) { return knowsStart(year) ? LocalDate.ofEpochDay(start) : first(year, 9).plusDays(1); }
     LocalDate end(int year) { return knowsEnd(year) ? LocalDate.ofEpochDay(end) : start(year).plusDays(30); }
 
     /** {day, month, year} */
@@ -31,11 +31,13 @@ final class Hijri {
     int sighted(LocalDate d) { int y = year(d); return knowsStart(y) && d.equals(start(y)) ? 1 : knowsEnd(y) && d.equals(end(y)) ? 2 : 0; }
     /** Could this day be the first of the month, with nothing heard yet? */
     boolean waiting(LocalDate d) {
-        int y = year(d); LocalDate a = first(y, 8).plusDays(29), b = start(y).plusDays(29);
-        return !knowsStart(y) && (d.equals(a) || d.equals(a.plusDays(1))) || !knowsEnd(y) && (d.equals(b) || d.equals(b.plusDays(1)));
+        int y = year(d);
+        return !knowsStart(y) && !d.isBefore(first(y, 8).plusDays(29)) && !d.isAfter(start(y)) || !knowsEnd(y) && !d.isBefore(eid(y)) && !d.isAfter(end(y));
     }
-    /** Is tomorrow the fast or Eid? Not known yet this evening. */
-    boolean open(LocalDate d) { int y = year(d); return !knowsEnd(y) && d.equals(start(y).plusDays(29)); }
+    /** The first day that can be Eid: after 29 days, one less if nobody said when the fast began. */
+    private LocalDate eid(int year) { return start(year).plusDays(knowsStart(year) ? 29 : 28); }
+    /** Is this day still the fast, or Eid? Nobody has said. */
+    boolean open(LocalDate d) { int y = year(d); return !knowsEnd(y) && !d.isBefore(eid(y)) && d.isBefore(end(y)); }
     /** The lines of moon.txt: month, first day, countries. The last one for this country counts. True if something is new. */
     boolean read(String text, String country) {
         long s = start, e = end;

@@ -1,5 +1,9 @@
 # Changelog
 
+## Android 0.2.10 – 2026-12-24
+
+- Without word of the new moon the app waits one more day before the countdown to iftar begins, so that it is certain in every country
+
 ## Android 0.2.9 – 2026-12-24
 
 - **Ramadan and Eid follow the moon:** when the new moon has been sighted a notification says so, and only then the countdown begins. Without word the month has 30 days. The app looks for it on those evenings only

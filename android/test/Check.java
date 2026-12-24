@@ -14,9 +14,9 @@ final class Check {
             if ((m < 8 || m > 10) && (o[0] != x.get(java.time.temporal.ChronoField.DAY_OF_MONTH) || o[1] != m) || o[1] == 9 && m == 8) { if (bad++ < 5) System.out.println("hijri " + d); }
         }
         LocalDate sure = h.start(1448); System.out.println("Ramadan 1448 without a word " + sure + " to " + h.end(1448));
-        for (int early = 0; early < 2; early++) for (int days = 29; days < 31; days++) {
+        for (int early = 0; early < 3; early++) for (int days = 29; days < 31; days++) {
             h = new Hijri(); LocalDate b = sure.minusDays(early), e = b.plusDays(days);
-            if (!h.waiting(sure.minusDays(1)) || h.waiting(sure.minusDays(2)) || h.ramadan(sure.minusDays(1))) { bad++; System.out.println("waiting for Ramadan"); }
+            if (!h.waiting(sure.minusDays(1)) || h.waiting(sure.minusDays(3)) || !h.waiting(sure) || h.open(sure.plusDays(27)) || !h.open(sure.plusDays(28)) || !h.open(sure.plusDays(29)) || h.open(sure.plusDays(30)) || h.ramadan(sure.minusDays(1))) { bad++; System.out.println("waiting for Ramadan"); }
             if (h.read("# x\n9 " + b + " NO\nrubbish\n9 2027-99-99 SE", "SE") || !h.read("9 " + b + " NO,SE", "SE") || h.read("9 " + b + " *", "SE")) { bad++; System.out.println("read"); }
             if (h.sighted(b) != 1 || h.waiting(b) || !h.ramadan(b) || h.ramadan(b.minusDays(1)) || h.waiting(b.plusDays(28)) || !h.waiting(b.plusDays(29)) || !h.open(b.plusDays(29))) { bad++; System.out.println("start " + b); }
             h.read("9 " + b + " SE\n10 " + e + " SE", "SE");
