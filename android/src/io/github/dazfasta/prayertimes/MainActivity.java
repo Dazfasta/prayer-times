@@ -21,7 +21,6 @@ import android.text.Editable;
 import android.text.InputType;
 import android.text.TextWatcher;
 import android.view.Gravity;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -69,7 +68,7 @@ public final class MainActivity extends Activity {
     private static java.lang.ref.WeakReference<MainActivity> me = new java.lang.ref.WeakReference<>(null);
     static MainActivity now() { return me.get(); }
     private boolean waiting; private TextView step, button;               // waiting: at Android's page for allowing it
-    @Override protected void onStart() { super.onStart(); day = 0; me = new java.lang.ref.WeakReference<>(this); }
+    @Override protected void onStart() { super.onStart(); me = new java.lang.ref.WeakReference<>(this); }
     @Override protected void onStop() { super.onStop(); if (me.get() == this) me.clear(); }
 
     /** Every time the app is opened, and from the menu (where it also says that there is nothing new). */
@@ -151,17 +150,8 @@ public final class MainActivity extends Activity {
         else if (s.hasCity()) {
             now = s.now(System.currentTimeMillis() / 1000);
             LinearLayout top = column(); top.setPadding(dp(12), dp(26), dp(12), dp(20));
-            LocalDate date = now.date.plusDays(day); LinearLayout dates = row(), two = column();
-            two.addView(text(s.w.date(date), 16, SOFT, false)); String h = s.hijri(date); if (!h.isEmpty()) { TextView x = text(h, 14, SOFT, false); x.setPadding(0, dp(2), 0, 0); two.addView(x); }
-            dates.addView(two, new LinearLayout.LayoutParams(0, -2, 1));
-            ImageView back = button(R.drawable.down, "Back", v -> go(-1)), on1 = button(R.drawable.down, "Show more", v -> go(1)); back.setRotation(s.w.rtl ? -90 : 90); on1.setRotation(s.w.rtl ? 90 : -90);
-            back.setVisibility(day > 0 ? View.VISIBLE : View.INVISIBLE); on1.setVisibility(day < LAST ? View.VISIBLE : View.INVISIBLE); dates.addView(back, size(44, 44)); dates.addView(on1, size(44, 44)); top.addView(dates);
+            top.addView(text(s.w.date(now.date), 16, SOFT, false)); String h = s.hijri(now.date); if (!h.isEmpty()) { TextView x = text(h, 14, SOFT, false); x.setPadding(0, dp(2), 0, 0); top.addView(x); }
             watch = null; fast = null;
-            if (day > 0) {                                      // tomorrow: a press goes back to today
-                String n = android.icu.text.RelativeDateTimeFormatter.getInstance(new android.icu.util.ULocale(s.w.code)).format(android.icu.text.RelativeDateTimeFormatter.Direction.NEXT, android.icu.text.RelativeDateTimeFormatter.AbsoluteUnit.DAY);
-                TextView b = big(ACCENT); b.setAutoSizeTextTypeUniformWithConfiguration(20, 42, 1, android.util.TypedValue.COMPLEX_UNIT_SP); b.setText(n.substring(0, 1).toUpperCase(new Locale(s.w.code)) + n.substring(1)); b.setOnClickListener(v -> go(-day));
-                LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, dp(64)); p.topMargin = dp(12); top.addView(b, p);
-            } else {
             if (s.watch()) { watch = big(TEXT); LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, dp(76)); p.topMargin = dp(6); top.addView(watch, p); }
             TextView next = text(s.next(now), 18, TEXT, false); next.setPadding(0, dp(s.watch() ? 4 : 18), 0, 0); top.addView(next);
             left = big(ACCENT);
@@ -172,44 +162,29 @@ public final class MainActivity extends Activity {
                 LinearLayout n = column(); n.setPaddingRelative(dp(10), 0, 0, 0); n.addView(text(s.w.t(f[1] == 1 ? "Iftar" : "The fast begins"), 16, TEXT, true)); n.addView(text(s.clock(f[0]), 14, SOFT, false)); r.addView(n, new LinearLayout.LayoutParams(0, -2, 1));
                 fast = text("", 20, ACCENT, true); fast.setFontFeatureSettings("tnum"); r.addView(fast); LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2); p.topMargin = dp(12); top.addView(r, p);
             }
-            }
             LinearLayout list = page;
             if (wide) {                                         // an unfolded phone, a tablet, or on its side: two halves with the fold between them
                 LinearLayout both = row(); list = column(); top.setPaddingRelative(dp(12), 0, dp(20), 0); list.setPaddingRelative(dp(20), 0, 0, 0); both.setBaselineAligned(false);
                 both.addView(top, new LinearLayout.LayoutParams(0, -2, 1)); both.addView(list, new LinearLayout.LayoutParams(0, -2, 1)); page.addView(both, new LinearLayout.LayoutParams(-1, 0, 1));
             } else page.addView(top);
-            long t = System.currentTimeMillis() / 1000; Times.Day other = day > 0 ? s.day(date) : null; long[] six = day > 0 ? other.t : now.six;
+            long t = System.currentTimeMillis() / 1000;
             for (int i = 0; i < 6; i++) {
-                boolean on = day == 0 && !now.tomorrow && i == now.next, past = six[i] <= t; int color = on ? Color.WHITE : past ? PAST : TEXT;
+                boolean on = !now.tomorrow && i == now.next, past = now.six[i] <= t; int color = on ? Color.WHITE : past ? PAST : TEXT;
                 LinearLayout r = row(); r.setMinimumHeight(dp(56)); r.setPadding(dp(16), 0, dp(16), 0);
                 r.addView(text(s.w.t(Times.NAMES[i]), 19, color, on), new LinearLayout.LayoutParams(0, -2, 1));
-                TextView at = text(s.clock(six[i]), 19, color, true); at.setFontFeatureSettings("tnum"); r.addView(at);
+                TextView at = text(s.clock(now.six[i]), 19, color, true); at.setFontFeatureSettings("tnum"); r.addView(at);
                 r.setBackground(new RippleDrawable(ColorStateList.valueOf(getColor(R.color.field)), on ? getDrawable(R.drawable.next) : null, getDrawable(R.drawable.next)));
-                int which = i; r.setOnClickListener(v -> left(at, six[which], which));
+                int which = i; r.setOnClickListener(v -> left(at, now.six[which], which));
                 list.addView(r);
             }
-            if (day > 0 ? other.near : now.near) { TextView x = text(s.w.t("The sun does not rise or set there today, so the times follow the nearest place where it does."), 13, SOFT, false); x.setPadding(dp(16), dp(16), dp(16), 0); list.addView(x); }
+            if (now.near) { TextView x = text(s.w.t("The sun does not rise or set there today, so the times follow the nearest place where it does."), 13, SOFT, false); x.setPadding(dp(16), dp(16), dp(16), 0); list.addView(x); }
         }
         LinearLayout all = column(); side(all); ScrollView v = new ScrollView(this); v.setFillViewport(true); v.setVerticalScrollBarEnabled(false); v.addView(page);
         all.addView(v, new LinearLayout.LayoutParams(-1, 0, 1)); all.addView(tabs(), new LinearLayout.LayoutParams(-1, dp(68)));
         all.setOnApplyWindowInsetsListener((x, i) -> { inset(x, i); return i; }); setContentView(all);
-        if (s.hasCity() && tab == 0 && day == 0) tick();
+        if (s.hasCity() && tab == 0) tick();
     }
-    // ---------------------------------------------------------------- tomorrow: swipe, or the arrow
-    private static final int LAST = 1; private int day; private float x0, y0; private TextView fast; private long fastAt;
-    private void go(int days) {
-        int to = Math.max(0, Math.min(LAST, day + days)); if (to == day) return;
-        float from = (to > day) == s.w.rtl ? -dp(48) : dp(48); day = to; draw();
-        View v = ((ViewGroup) ((ViewGroup) findViewById(android.R.id.content)).getChildAt(0)).getChildAt(0); v.setTranslationX(from); v.setAlpha(0); v.animate().translationX(0).alpha(1).setDuration(200).start();
-    }
-    @Override public boolean dispatchTouchEvent(MotionEvent e) {
-        if (e.getActionMasked() == MotionEvent.ACTION_DOWN) { x0 = e.getX(); y0 = e.getY(); }
-        if (e.getActionMasked() == MotionEvent.ACTION_UP && tab == 0 && s.hasCity()) {
-            float dx = e.getX() - x0, dy = e.getY() - y0;
-            if (Math.abs(dx) > dp(56) && Math.abs(dx) > 2 * Math.abs(dy)) { MotionEvent c = MotionEvent.obtain(e); c.setAction(MotionEvent.ACTION_CANCEL); super.dispatchTouchEvent(c); c.recycle(); go((dx < 0) != s.w.rtl ? 1 : -1); return true; }
-        }
-        return super.dispatchTouchEvent(e);
-    }
+    private TextView fast; private long fastAt;
     private boolean wide() { return getResources().getConfiguration().screenWidthDp >= 600; }
     private int sheetWidth() { return wide() ? dp(480) : -1; }
     @Override public void onConfigurationChanged(android.content.res.Configuration c) {     // folded, unfolded or turned while open
@@ -229,11 +204,11 @@ public final class MainActivity extends Activity {
             int which = i; boolean on = i == tab; LinearLayout t = column(); t.setGravity(Gravity.CENTER);
             ImageView v = icon(icon[i], 22); v.setImageTintList(ColorStateList.valueOf(on ? ACCENT : SOFT)); if (on) v.setBackgroundResource(R.drawable.round); t.addView(v, size(56, 30));
             TextView n = text(s.w.t(name[i]), 12, on ? ACCENT : SOFT, on); n.setMaxLines(1); n.setPadding(0, dp(3), 0, 0); n.setTextAlignment(View.TEXT_ALIGNMENT_CENTER); t.addView(n);
-            t.setOnClickListener(x -> { if (tab != which || day != 0) { tab = which; day = 0; draw(); } }); t.setSelected(on); t.setContentDescription(s.w.t(name[i])); bar.addView(t, new LinearLayout.LayoutParams(wide() ? dp(160) : 0, -1, wide() ? 0 : 1));
+            t.setOnClickListener(x -> { if (tab != which) { tab = which; draw(); } }); t.setSelected(on); t.setContentDescription(s.w.t(name[i])); bar.addView(t, new LinearLayout.LayoutParams(wide() ? dp(160) : 0, -1, wide() ? 0 : 1));
         }
         return bar;
     }
-    @Override public void onBackPressed() { if (day != 0) go(-day); else if (tab != 0) { tab = 0; draw(); } else super.onBackPressed(); }
+    @Override public void onBackPressed() { if (tab != 0) { tab = 0; draw(); } else super.onBackPressed(); }
     private void qibla(LinearLayout page) {
         LinearLayout box = column(); box.setGravity(Gravity.CENTER); page.addView(box, new LinearLayout.LayoutParams(-1, 0, 1));
         Compass c = new Compass(this, Double.parseDouble(s.p.getString("lat", "0")), Double.parseDouble(s.p.getString("lon", "0"))); c.setKeepScreenOn(true);

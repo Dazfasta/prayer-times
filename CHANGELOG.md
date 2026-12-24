@@ -2,7 +2,7 @@
 
 ## Android 0.2.9 – 2026-12-24
 
-- Swiping goes to tomorrow and back, no further
+- Swiping to other days is gone: the app shows today, nothing else
 
 ## Android 0.2.8 – 2026-12-24
 
