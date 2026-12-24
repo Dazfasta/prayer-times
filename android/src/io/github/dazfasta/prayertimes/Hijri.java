@@ -27,6 +27,10 @@ final class Hijri {
         return d;
     }
 
+    /** The days everyone marks: month, day. */
+    static final int[][] FEASTS = {{1, 1}, {1, 10}, {9, 1}, {10, 1}, {12, 9}, {12, 10}};
+    static final String[] FEAST = {"Islamic new year", "Ashura", "Ramadan", "Eid al-Fitr", "Day of Arafah", "Eid al-Adha"};
+
     /** {day, month, year} */
     int[] of(LocalDate d) {
         HijrahDate h = HijrahDate.from(d.plusDays(move)); int y = h.get(ChronoField.YEAR), m = h.get(ChronoField.MONTH_OF_YEAR);

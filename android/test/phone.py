@@ -69,7 +69,7 @@ subprocess.run(["adb", "emu", "sensor", "set", "acceleration", "0:0:9.81"]); sub
 where["Inställningar"] = ("978", where["Inställningar"][1]); shot("52-huvud")
 rec = subprocess.Popen(["adb", "shell", "screenrecord", "--time-limit", "6", "/sdcard/r.mp4"]); time.sleep(2.5); sh("input", "tap", "540", "1660"); rec.wait(); time.sleep(1)
 subprocess.run(["adb", "pull", "/sdcard/r.mp4", OUT + "/tryck.mp4"], capture_output=True); shot("54-tillbaka")
-sh("input", "tap", "405", str(2400 - 63 - 90)); time.sleep(2); shot("80-kalender"); sh("input", "swipe", "900", "1300", "200", "1310", "150"); time.sleep(1.5); sh("input", "swipe", "900", "1300", "200", "1310", "150"); time.sleep(1.5); shot("81-ramadan")
+sh("input", "tap", "405", str(2400 - 63 - 90)); time.sleep(2); shot("80-kalender"); sh("input", "tap", "540", "1000"); time.sleep(2); shot("84-dag"); sh("input", "keyevent", "4"); time.sleep(1); sh("input", "swipe", "900", "1300", "200", "1310", "150"); time.sleep(1.5); sh("input", "swipe", "900", "1300", "200", "1310", "150"); time.sleep(1.5); shot("81-ramadan")
 sh("input", "tap", "675", str(2400 - 63 - 90)); time.sleep(3); shot("55-qibla")
 print("compass on:", PKG in sh("dumpsys", "sensorservice"))
 subprocess.run(["adb", "emu", "sensor", "set", "magnetic-field", "-13:-17:-43"]); time.sleep(3); shot("56-qibla-vriden"); sh("input", "keyevent", "4"); time.sleep(1)
