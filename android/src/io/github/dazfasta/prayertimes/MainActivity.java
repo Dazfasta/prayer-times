@@ -239,7 +239,7 @@ public final class MainActivity extends Activity {
                 boolean now = d.equals(today), feast = false; for (int[] f : Hijri.FEASTS) feast |= f[0] == m && d.equals(from.plusDays(f[1] - 1)); String big1 = "" + Math.min(30, d.toEpochDay() - from.toEpochDay() + 1), under = d.getDayOfMonth() == 1 ? "1 " + d.format(java.time.format.DateTimeFormatter.ofPattern("LLL", l)) : "" + d.getDayOfMonth();
                 android.text.SpannableString x = new android.text.SpannableString(big1 + "\n" + under); int n = big1.length();
                 x.setSpan(new android.text.style.RelativeSizeSpan(0.62f), n, x.length(), 0); x.setSpan(new android.text.style.ForegroundColorSpan(now ? Color.WHITE : SOFT), n, x.length(), 0); x.setSpan(new android.text.style.StyleSpan(Typeface.NORMAL), n, x.length(), 0);
-                TextView v = cell("", 18, now ? Color.WHITE : feast ? ACCENT : TEXT, now || feast); v.setText(x); v.setContentDescription(big1 + " " + name + ", " + s.w.date(d)); LocalDate that = d; press(v, w -> times(that)); if (now || feast) v.setBackground(new RippleDrawable(ColorStateList.valueOf(getColor(R.color.round)), getDrawable(now ? R.drawable.next : R.drawable.field), null)); week.addView(v, p);
+                TextView v = cell("", 18, now ? Color.WHITE : feast ? ACCENT : TEXT, now || feast); v.setText(x); v.setContentDescription(big1 + " " + name + ", " + s.w.date(d)); LocalDate that = d; String its = big1 + " " + name; press(v, w -> times(that, its)); if (now || feast) v.setBackground(new RippleDrawable(ColorStateList.valueOf(getColor(R.color.round)), getDrawable(now ? R.drawable.next : R.drawable.field), null)); week.addView(v, p);
             }
         }
         View gap = new View(this); gap.setBackgroundColor(getColor(R.color.field)); LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(-1, dp(1)); gp.setMargins(dp(8), dp(14), dp(8), dp(6)); box.addView(gap, gp);
@@ -250,8 +250,8 @@ public final class MainActivity extends Activity {
         }
         TextView note = text(s.w.t("The dates are worked out. The moon decides, so a month can differ by a day."), 13, SOFT, false); note.setTextAlignment(View.TEXT_ALIGNMENT_CENTER); note.setPadding(dp(16), dp(14), dp(16), 0); box.addView(note);
     }
-    private void times(LocalDate d) {                           // a day in the calendar: its prayer times
-        LinearLayout box = column(); Dialog k = sheet(box); TextView a = text(s.w.date(d) + " " + d.getYear(), 20, TEXT, true), b = text(s.hijri(d), 15, SOFT, false); a.setPadding(dp(8), 0, dp(8), 0); b.setPadding(dp(8), dp(2), dp(8), dp(10)); box.addView(a); box.addView(b);
+    private void times(LocalDate d, String hijri) {                           // a day in the calendar: its prayer times
+        LinearLayout box = column(); Dialog k = sheet(box); TextView a = text(s.w.date(d) + " " + d.getYear(), 20, TEXT, true), b = text(hijri, 15, SOFT, false); a.setPadding(dp(8), 0, dp(8), 0); b.setPadding(dp(8), dp(2), dp(8), dp(10)); box.addView(a); box.addView(b);
         long[] six = s.day(d).t;
         for (int i = 0; i < 6; i++) {
             LinearLayout r = row(); r.setMinimumHeight(dp(44)); r.setPadding(dp(8), 0, dp(8), 0); r.addView(text(s.w.t(Times.NAMES[i]), 18, i == 1 ? SOFT : TEXT, false), new LinearLayout.LayoutParams(0, -2, 1));
