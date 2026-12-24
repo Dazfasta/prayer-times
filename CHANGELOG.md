@@ -1,6 +1,6 @@
 # Changelog
 
-## Android 0.2.11
+## Android 0.2.11 – 2026-12-24
 
 - **The Muslim calendar**, a tab of its own: swipe between the months, with the ordinary date under each day and the year's special days. Press a day for its prayer times
 - The notifications say it in a few different ways, never the same twice in a row, and always with the prayer first
