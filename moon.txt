@@ -1,0 +1,2 @@
+# The app looks here the evenings the new moon is looked for. One line for each time it has been sighted:
+# 9 = Ramadan or 10 = Eid, the first day, and the countries it holds for (codes with commas between, or * for all).

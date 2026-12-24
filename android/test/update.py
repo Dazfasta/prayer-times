@@ -29,4 +29,20 @@ if version() != "0.0.2":
 if version() != "0.0.2": bad.append("first update")
 offer("0.0.3"); go(); shot("37-popup2"); sh("wm", "size", "2076x2152"); sh("wm", "density", "390"); time.sleep(5); shot("40-fold-uppdatera"); sh("wm", "size", "reset"); sh("wm", "density", "reset"); time.sleep(4); sh("input", "tap", *button); time.sleep(12); shot("38-efter2"); print("second update:", version())
 if version() != "0.0.3": bad.append("second update")
-go(); shot("39-klar"); print(sh("logcat", "-d", "-b", "crash")[:3000]); print("bad:", bad); sys.exit(bool(bad))
+go(); shot("39-klar")
+# the new moon: nothing until moon.txt says so, then a notification and the countdown
+def moon(t): open("serve/moon.txt", "w").write("# test\n" + t)
+def day(d, wait=2): at(d); sh("am", "broadcast", "-a", "android.intent.action.TIME_SET"); time.sleep(wait)
+def heard(): return [x for x in re.findall(r"android.(?:title|text)=String \((.*?)\)", sh("dumpsys", "notification", "--noredact")) if "skådats" in x or "i morgon" in x]
+moon(""); sh("pm", "grant", PKG, "android.permission.POST_NOTIFICATIONS"); tap("Notis"); w = [n for n in nodes() if n[1] == "Notis"]
+if w: sh("input", "tap", str((w[-1][2] + w[-1][4]) // 2), str((w[-1][3] + w[-1][5]) // 2)); time.sleep(2)
+sh("input", "keyevent", "4"); sh("input", "keyevent", "3"); time.sleep(1)
+day("020715002027.00"); day("020720002027.00"); go(); shot("70-inget-besked"); sh("input", "keyevent", "3"); print("before the moon:", heard())
+if heard(): bad.append("too soon")
+day("020715002027.00", 4); moon("9 2027-02-08 SE\n"); day("020716192027.50", 25); print("moon:", heard())
+if len(heard()) < 2: bad.append("moon")
+sh("cmd", "statusbar", "expand-notifications"); time.sleep(2); shot("71-notis"); sh("cmd", "statusbar", "collapse"); time.sleep(1); go(); shot("72-manen")
+sh("input", "keyevent", "3"); day("020812002027.00"); go(); shot("73-iftar"); sh("input", "keyevent", "3")
+day("030820002027.00"); go(); shot("74-dag29"); sh("input", "keyevent", "3"); moon("9 2027-02-08 SE\n10 2027-03-09 SE\n"); time.sleep(5); go(); shot("75-eid"); sh("input", "keyevent", "3")
+day("030912002027.00"); go(); shot("76-eid-dagen")
+print(sh("logcat", "-d", "-b", "crash")[:3000]); print("bad:", bad); sys.exit(bool(bad))

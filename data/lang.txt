@@ -75,12 +75,9 @@ Hold the phone flat. If it points wrong, move it in an 8.
 Hijri date
 Iftar
 The fast begins
-Does Ramadan begin tomorrow?
-Does Ramadan begin today?
-Is it Eid tomorrow?
-Is it Eid today?
-Yes
-No
+The new moon has been sighted
+Ramadan begins tomorrow
+It is Eid tomorrow
 @ar|العربية|rtl|ص|م|{0}، {1} {2}|الاثنين,الثلاثاء,الأربعاء,الخميس,الجمعة,السبت,الأحد|يناير,فبراير,مارس,أبريل,مايو,يونيو,يوليو,أغسطس,سبتمبر,أكتوبر,نوفمبر,ديسمبر
 مواقيت الصلاة
 الفجر
@@ -158,12 +155,9 @@ No
 التاريخ الهجري
 الإفطار
 يبدأ الصيام
-هل يبدأ رمضان غدًا؟
-هل يبدأ رمضان اليوم؟
-هل العيد غدًا؟
-هل العيد اليوم؟
-نعم
-لا
+تم رؤية هلال الشهر الجديد
+يبدأ رمضان غدًا
+العيد غدًا
 @bn|বাংলা|ltr|AM|PM|{0}, {1} {2}|সোমবার,মঙ্গলবার,বুধবার,বৃহস্পতিবার,শুক্রবার,শনিবার,রবিবার|জানুয়ারি,ফেব্রুয়ারি,মার্চ,এপ্রিল,মে,জুন,জুলাই,আগস্ট,সেপ্টেম্বর,অক্টোবর,নভেম্বর,ডিসেম্বর
 নামাজের সময়
 ফজর
@@ -241,12 +235,9 @@ No
 হিজরি তারিখ
 ইফতার
 রোজা শুরু
-রমজান কি আগামীকাল শুরু?
-রমজান কি আজ শুরু?
-আগামীকাল কি ঈদ?
-আজ কি ঈদ?
-হ্যাঁ
-না
+নতুন চাঁদ দেখা গেছে
+রমজান আগামীকাল শুরু
+আগামীকাল ঈদ
 @bs|Bosanski|ltr|a. m.|p. m.|{0}, {1}. {2}|ponedjeljak,utorak,srijeda,četvrtak,petak,subota,nedjelja|januar,februar,mart,april,maj,juni,juli,august,septembar,oktobar,novembar,decembar
 Vrijeme namaza
 Zora
@@ -324,12 +315,9 @@ Drži telefon vodoravno. Ako pokazuje pogrešno, pomjeraj ga u obliku broja 8.
 Hidžretski datum
 Iftar
 Post počinje
-Da li Ramazan počinje sutra?
-Da li Ramazan počinje danas?
-Da li je sutra Bajram?
-Da li je danas Bajram?
-Da
-Ne
+Mlađak je viđen
+Ramazan počinje sutra
+Sutra je Bajram
 @de|Deutsch|ltr|AM|PM|{0}, {1}. {2}|Montag,Dienstag,Mittwoch,Donnerstag,Freitag,Samstag,Sonntag|Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember
 Gebetszeiten
 Fadschr
@@ -407,12 +395,9 @@ Halte das Handy flach. Zeigt es falsch, bewege es in einer 8.
 Hidschri-Datum
 Iftar
 Das Fasten beginnt
-Beginnt Ramadan morgen?
-Beginnt Ramadan heute?
-Ist morgen Eid?
-Ist heute Eid?
-Ja
-Nein
+Der Neumond wurde gesichtet
+Ramadan beginnt morgen
+Morgen ist Eid
 @es|Español|ltr|a. m.|p. m.|{0}, {1} de {2}|lunes,martes,miércoles,jueves,viernes,sábado,domingo|enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre
 Horarios de oración
 Fayr
@@ -490,12 +475,9 @@ Mantén el móvil plano. Si apunta mal, muévelo en forma de 8.
 Fecha hégira
 Iftar
 Empieza el ayuno
-¿Empieza Ramadán mañana?
-¿Empieza Ramadán hoy?
-¿Es mañana el Eid?
-¿Es hoy el Eid?
-Sí
-No
+Se ha avistado la luna nueva
+Ramadán empieza mañana
+Mañana es el Eid
 @fa|فارسی|rtl|ق.ظ.|ب.ظ.|{0} {1} {2}|دوشنبه,سه‌شنبه,چهارشنبه,پنجشنبه,جمعه,شنبه,یکشنبه|ژانویه,فوریه,مارس,آوریل,مه,ژوئن,ژوئیه,اوت,سپتامبر,اکتبر,نوامبر,دسامبر
 اوقات نماز
 صبح
@@ -573,12 +555,9 @@ No
 تاریخ هجری قمری
 افطار
 آغاز روزه
-آیا رمضان فردا آغاز می‌شود؟
-آیا رمضان امروز آغاز می‌شود؟
-آیا فردا عید است؟
-آیا امروز عید است؟
-بله
-خیر
+هلال ماه نو رؤیت شد
+رمضان فردا آغاز می‌شود
+فردا عید است
 @fr|Français|ltr|AM|PM|{0} {1} {2}|lundi,mardi,mercredi,jeudi,vendredi,samedi,dimanche|janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre
 Heures de prière
 Fajr
@@ -656,12 +635,9 @@ Tenez le téléphone à plat. S'il indique mal, bougez-le en forme de 8.
 Date hégirienne
 Iftar
 Le jeûne commence
-Le Ramadan commence-t-il demain ?
-Le Ramadan commence-t-il aujourd’hui ?
-Est-ce l’Aïd demain ?
-Est-ce l’Aïd aujourd’hui ?
-Oui
-Non
+Le croissant de lune a été observé
+Le Ramadan commence demain
+Demain, c’est l’Aïd
 @hi|हिन्दी|ltr|am|pm|{0}, {1} {2}|सोमवार,मंगलवार,बुधवार,गुरुवार,शुक्रवार,शनिवार,रविवार|जनवरी,फ़रवरी,मार्च,अप्रैल,मई,जून,जुलाई,अगस्त,सितंबर,अक्टूबर,नवंबर,दिसंबर
 नमाज़ का समय
 फ़ज्र
@@ -739,12 +715,9 @@ Non
 हिजरी तारीख़
 इफ़्तार
 रोज़ा शुरू
-क्या रमज़ान कल शुरू है?
-क्या रमज़ान आज शुरू है?
-क्या कल ईद है?
-क्या आज ईद है?
-हाँ
-नहीं
+नया चाँद दिख गया है
+रमज़ान कल से शुरू है
+कल ईद है
 @id|Bahasa Indonesia|ltr|AM|PM|{0}, {1} {2}|Senin,Selasa,Rabu,Kamis,Jumat,Sabtu,Minggu|Januari,Februari,Maret,April,Mei,Juni,Juli,Agustus,September,Oktober,November,Desember
 Waktu Salat
 Subuh
@@ -822,12 +795,9 @@ Pegang ponsel mendatar. Jika arahnya salah, gerakkan membentuk angka 8.
 Tanggal Hijriah
 Buka puasa
 Puasa dimulai
-Apakah Ramadan dimulai besok?
-Apakah Ramadan dimulai hari ini?
-Apakah besok Idulfitri?
-Apakah hari ini Idulfitri?
-Ya
-Tidak
+Hilal telah terlihat
+Ramadan dimulai besok
+Besok Idulfitri
 @it|Italiano|ltr|AM|PM|{0} {1} {2}|lunedì,martedì,mercoledì,giovedì,venerdì,sabato,domenica|gennaio,febbraio,marzo,aprile,maggio,giugno,luglio,agosto,settembre,ottobre,novembre,dicembre
 Orari di preghiera
 Fajr
@@ -905,12 +875,9 @@ Tieni il telefono in piano. Se indica male, muovilo a forma di 8.
 Data islamica
 Iftar
 Inizia il digiuno
-Il Ramadan inizia domani?
-Il Ramadan inizia oggi?
-Domani è Eid?
-Oggi è Eid?
-Sì
-No
+La luna nuova è stata avvistata
+Il Ramadan inizia domani
+Domani è Eid
 @ms|Bahasa Melayu|ltr|PG|PTG|{0}, {1} {2}|Isnin,Selasa,Rabu,Khamis,Jumaat,Sabtu,Ahad|Januari,Februari,Mac,April,Mei,Jun,Julai,Ogos,September,Oktober,November,Disember
 Waktu Solat
 Subuh
@@ -988,12 +955,9 @@ Pegang telefon mendatar. Jika arahnya salah, gerakkan dalam bentuk 8.
 Tarikh Hijrah
 Berbuka puasa
 Puasa bermula
-Adakah Ramadan bermula esok?
-Adakah Ramadan bermula hari ini?
-Adakah esok Hari Raya?
-Adakah hari ini Hari Raya?
-Ya
-Tidak
+Anak bulan telah kelihatan
+Ramadan bermula esok
+Esok Hari Raya
 @nl|Nederlands|ltr|a.m.|p.m.|{0} {1} {2}|maandag,dinsdag,woensdag,donderdag,vrijdag,zaterdag,zondag|januari,februari,maart,april,mei,juni,juli,augustus,september,oktober,november,december
 Gebedstijden
 Fajr
@@ -1071,12 +1035,9 @@ Houd de telefoon plat. Wijst hij verkeerd, beweeg hem dan in een 8.
 Hijri-datum
 Iftar
 Het vasten begint
-Begint Ramadan morgen?
-Begint Ramadan vandaag?
-Is het morgen Eid?
-Is het vandaag Eid?
-Ja
-Nee
+De nieuwe maan is gezien
+Ramadan begint morgen
+Morgen is het Eid
 @pl|Polski|ltr|AM|PM|{0}, {1} {2}|poniedziałek,wtorek,środa,czwartek,piątek,sobota,niedziela|stycznia,lutego,marca,kwietnia,maja,czerwca,lipca,sierpnia,września,października,listopada,grudnia
 Godziny modlitw
 Fadżr
@@ -1154,12 +1115,9 @@ Trzymaj telefon poziomo. Jeśli wskazuje źle, zatocz nim ósemkę.
 Data hidżry
 Iftar
 Początek postu
-Czy ramadan zaczyna się jutro?
-Czy ramadan zaczyna się dzisiaj?
-Czy jutro jest Eid?
-Czy dzisiaj jest Eid?
-Tak
-Nie
+Zaobserwowano nowy księżyc
+Ramadan zaczyna się jutro
+Jutro jest Eid
 @pt|Português|ltr|AM|PM|{0}, {1} de {2}|segunda-feira,terça-feira,quarta-feira,quinta-feira,sexta-feira,sábado,domingo|janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro
 Horários de oração
 Fajr
@@ -1237,12 +1195,9 @@ Segure o telemóvel na horizontal. Se apontar mal, mova-o em forma de 8.
 Data hegírica
 Iftar
 O jejum começa
-O Ramadã começa amanhã?
-O Ramadã começa hoje?
-O Eid é amanhã?
-O Eid é hoje?
-Sim
-Não
+A lua nova foi avistada
+O Ramadã começa amanhã
+Amanhã é o Eid
 @ru|Русский|ltr|AM|PM|{0}, {1} {2}|понедельник,вторник,среда,четверг,пятница,суббота,воскресенье|января,февраля,марта,апреля,мая,июня,июля,августа,сентября,октября,ноября,декабря
 Время намаза
 Фаджр
@@ -1320,12 +1275,9 @@ Não
 Дата по хиджре
 Ифтар
 Начало поста
-Рамадан начинается завтра?
-Рамадан начинается сегодня?
-Завтра Ид аль-Фитр?
-Сегодня Ид аль-Фитр?
-Да
-Нет
+Новолуние замечено
+Рамадан начинается завтра
+Завтра Ид аль-Фитр
 @so|Soomaali|ltr|GH|GD|{0}, {2} {1}|Isniin,Talaado,Arbaco,Khamiis,Jimco,Sabti,Axad|Janaayo,Febraayo,Maarso,Abriil,Maayo,Juun,Luulyo,Agosto,Sebtembar,Oktoobar,Noofeembar,Diseembar
 Waqtiyada Salaadda
 Fajar
@@ -1403,12 +1355,9 @@ Taleefanka si siman u hay. Haddii uu khaldan yahay, u dhaqaaji sida 8.
 Taariikhda Hijriga
 Afurka
 Soonku wuxuu bilaabmayaa
-Ramadaanku ma berri buu bilaabmayaa?
-Ramadaanku ma maanta buu bilaabmayaa?
-Ma berri baa Ciid ah?
-Ma maanta baa Ciid ah?
-Haa
-Maya
+Bisha cusub waa la arkay
+Ramadaanku berri buu bilaabmayaa
+Berri waa Ciid
 @sq|Shqip|ltr|p.d.|m.d.|{0}, {1} {2}|e hënë,e martë,e mërkurë,e enjte,e premte,e shtunë,e diel|janar,shkurt,mars,prill,maj,qershor,korrik,gusht,shtator,tetor,nëntor,dhjetor
 Kohët e namazit
 Sabahu
@@ -1486,12 +1435,9 @@ Mbaje telefonin rrafsh. Nëse tregon gabim, lëvize në formë 8.
 Data hixhri
 Iftari
 Fillon agjërimi
-A fillon Ramazani nesër?
-A fillon Ramazani sot?
-A është nesër Bajrami?
-A është sot Bajrami?
-Po
-Jo
+Hëna e re është parë
+Ramazani fillon nesër
+Nesër është Bajrami
 @sv|Svenska|ltr|fm|em|{0} {1} {2}|måndag,tisdag,onsdag,torsdag,fredag,lördag,söndag|januari,februari,mars,april,maj,juni,juli,augusti,september,oktober,november,december
 Bönetider
 Fajr
@@ -1569,12 +1515,9 @@ Håll mobilen platt. Pekar den fel, rör den som en åtta.
 Hijri-datum
 Iftar
 Fastan börjar
-Börjar Ramadan i morgon?
-Börjar Ramadan i dag?
-Är det Eid i morgon?
-Är det Eid i dag?
-Ja
-Nej
+Nymånen har skådats
+Ramadan börjar i morgon
+Det är Eid i morgon
 @tr|Türkçe|ltr|ÖÖ|ÖS|{1} {2} {0}|Pazartesi,Salı,Çarşamba,Perşembe,Cuma,Cumartesi,Pazar|Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık
 Namaz Vakitleri
 İmsak
@@ -1652,12 +1595,9 @@ Telefonu düz tut. Yanlış gösterirse 8 çizerek hareket ettir.
 Hicri tarih
 İftar
 Oruç başlıyor
-Ramazan yarın mı başlıyor?
-Ramazan bugün mü başlıyor?
-Yarın bayram mı?
-Bugün bayram mı?
-Evet
-Hayır
+Hilal görüldü
+Ramazan yarın başlıyor
+Yarın bayram
 @ur|اردو|rtl|AM|PM|{0}، {1} {2}|پیر,منگل,بدھ,جمعرات,جمعہ,ہفتہ,اتوار|جنوری,فروری,مارچ,اپریل,مئی,جون,جولائی,اگست,ستمبر,اکتوبر,نومبر,دسمبر
 نماز کے اوقات
 فجر
@@ -1735,12 +1675,9 @@ Hayır
 ہجری تاریخ
 افطار
 روزہ شروع
-کیا رمضان کل شروع ہے؟
-کیا رمضان آج شروع ہے؟
-کیا کل عید ہے؟
-کیا آج عید ہے؟
-ہاں
-نہیں
+نیا چاند نظر آ گیا ہے
+رمضان کل سے شروع ہے
+کل عید ہے
 @zh|中文|ltr|上午|下午|{2}月{1}日{0}|星期一,星期二,星期三,星期四,星期五,星期六,星期日|1,2,3,4,5,6,7,8,9,10,11,12
 礼拜时间
 晨礼
@@ -1818,9 +1755,6 @@ Hayır
 伊斯兰历日期
 开斋
 斋戒开始
-斋月明天开始吗？
-斋月今天开始吗？
-明天是开斋节吗？
-今天是开斋节吗？
-是
-不是
+新月已现
+斋月明天开始
+明天是开斋节

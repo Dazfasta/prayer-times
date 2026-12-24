@@ -11,7 +11,7 @@ cp -r ../data/cities.txt ../data/lang.txt ../data/names build/assets/
 "$BT/aapt2" compile --dir res -o build/res.zip
 cp -r src AndroidManifest.xml build/
 if [ -n "${SITE:-}" ]; then                  # only for test/update.py: updates from this computer
-    sed -i "s|https://github.com/Dazfasta/prayer-times/releases/latest/download/|$SITE|" build/src/io/github/dazfasta/prayertimes/Update.java
+    sed -i "s|https://github.com/Dazfasta/prayer-times/releases/latest/download/|$SITE|; s|https://raw.githubusercontent.com/Dazfasta/prayer-times/main/|$SITE|" build/src/io/github/dazfasta/prayertimes/Update.java
     sed -i "s|<application |<application android:usesCleartextTraffic=\"true\" |" build/AndroidManifest.xml; fi
 "$BT/aapt2" link -I "$LIB" --manifest build/AndroidManifest.xml --java build/gen -A build/assets --min-sdk-version 26 --target-sdk-version 36 \
     --version-code $((a * 10000 + b * 100 + c)) --version-name "$V" -o build/app.zip build/res.zip

@@ -112,7 +112,7 @@ public final class MainActivity extends Activity {
     @Override protected void onResume() {
         super.onResume(); changed(); long t = android.os.SystemClock.elapsedRealtime();
         if (waiting) { waiting = false; if (getPackageManager().canRequestPackageInstalls()) fetch(); }
-        else if (newer == null && t - looked > 5000) { looked = t; look(null); }
+        else if (newer == null && t - looked > 5000) { looked = t; look(null); moon(); }
     }
     private long looked = -5000;
     @Override protected void onPause() { super.onPause(); clock.removeCallbacks(tick); }
@@ -180,26 +180,19 @@ public final class MainActivity extends Activity {
         if (s.hasCity() && tab == 0) tick();
     }
     private TextView fast; private long fastAt;
-    /** Ramadan, a line of its own: the question the evening the moon is looked for, or the countdown. The rest of the year nothing. */
+    /** Ramadan, a line of its own: the new moon the evening it was sighted, and the countdown. The rest of the year nothing. */
     private void ramadan(LinearLayout top) {
-        long now = System.currentTimeMillis() / 1000; LocalDate moon = s.moonDay(now); int q = s.question(now); long[] f = q == 0 ? s.fast(now) : null;
-        if (q == 0 && f == null) return;
-        LinearLayout r = row(); r.setPaddingRelative(dp(14), dp(10), dp(14), dp(10)); r.setMinimumHeight(dp(56)); r.setBackgroundResource(R.drawable.field); r.addView(icon(R.drawable.moon, 22), size(30, 30));
+        long now = System.currentTimeMillis() / 1000; int moon = s.sighted(now); long[] f = s.fast(now);
+        if (moon == 0 && f == null) return;
+        LinearLayout r = row(); r.setPaddingRelative(dp(14), dp(10), dp(16), dp(10)); r.setMinimumHeight(dp(56)); r.setBackgroundResource(R.drawable.field); r.addView(icon(R.drawable.moon, 22), size(30, 30));
         LinearLayout n = column(); n.setPaddingRelative(dp(10), 0, dp(6), 0); r.addView(n, new LinearLayout.LayoutParams(0, -2, 1));
-        if (q > 0) {
-            boolean tomorrow = moon.isAfter(s.today(now)); n.addView(text(s.w.t(q == 1 ? tomorrow ? "Does Ramadan begin tomorrow?" : "Does Ramadan begin today?" : tomorrow ? "Is it Eid tomorrow?" : "Is it Eid today?"), 16, TEXT, true));
-            LinearLayout b = row(); LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(-1, dp(44)); bp.topMargin = dp(8); n.addView(b, bp);
-            for (boolean yes : new boolean[]{true, false}) {
-                TextView t = text(s.w.t(yes ? "Yes" : "No"), 16, TEXT, true); t.setGravity(Gravity.CENTER); t.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY); chip(t, yes); if (!yes) t.setTextColor(TEXT);
-                t.setOnClickListener(v -> { Hijri h = s.hijri(); h.answer(moon, yes); s.hijri(h); changed(); });
-                LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, -1, 1); p.setMarginEnd(dp(8)); b.addView(t, p);
-            }
-        } else {
-            fastAt = f[0]; n.addView(text(s.w.t(f[1] == 1 ? "Iftar" : "The fast begins"), 16, TEXT, true)); n.addView(text(s.clock(f[0]), 14, SOFT, false));
-            fast = text("", 20, ACCENT, true); fast.setFontFeatureSettings("tnum"); r.addView(fast);
-        }
-        if (q == 0 && s.hijri().canUndo(moon)) r.setOnClickListener(v -> { Hijri h = s.hijri(); h.undo(moon); s.hijri(h); changed(); });      // pressed the wrong one: the question again
+        n.addView(text(s.w.t(moon > 0 ? "The new moon has been sighted" : f[1] == 1 ? "Iftar" : "The fast begins"), 16, TEXT, true));
+        n.addView(text(moon == 1 ? s.w.t("Ramadan begins tomorrow") : moon == 2 ? s.w.t("It is Eid tomorrow") : s.clock(f[0]), 14, SOFT, false));
+        if (f != null) { fastAt = f[0]; fast = text("", 20, ACCENT, true); fast.setFontFeatureSettings("tnum"); r.addView(fast); }
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2); p.topMargin = dp(12); top.addView(r, p);
+    }
+    private void moon() {                                       // opened an evening the moon is looked for: has it been sighted?
+        if (s.waiting(System.currentTimeMillis() / 1000)) new Thread(() -> { if (new Store(getApplicationContext()).fetchMoon()) runOnUiThread(this::changed); }).start();
     }
     private boolean wide() { return getResources().getConfiguration().screenWidthDp >= 600; }
     private int sheetWidth() { return wide() ? dp(480) : -1; }

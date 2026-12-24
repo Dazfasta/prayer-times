@@ -14,7 +14,7 @@ import java.util.List;
 
 /** Nothing runs between the prayers: Android wakes this for a moment when a time has come, and it asks for the next one. */
 public final class Events extends BroadcastReceiver {
-    private static final String TELL = "tell", DRAW = "draw", CHANNEL = "prayer";
+    private static final String TELL = "tell", DRAW = "draw", MOON = "moon", CHANNEL = "prayer";
 
     @Override public void onReceive(Context c, Intent i) {
         if (Update.DONE.equals(i.getAction())) {
@@ -28,6 +28,14 @@ public final class Events extends BroadcastReceiver {
             for (Store.Tell t : s.tells(Math.max(s.p.getLong("told", 0), now - 900))) if (t.when <= now) show(s, t);
         }
         update(s);
+        if (MOON.equals(i.getAction()) && s.waiting(now)) {
+            PendingResult wait = goAsync();
+            new Thread(() -> { try { if (s.fetchMoon()) { sighted(s); update(s); } } finally { wait.finish(); } }).start();
+        }
+    }
+    private static void sighted(Store s) {
+        int what = s.sighted(System.currentTimeMillis() / 1000);
+        if (what > 0) show(s, 2, s.w.t("The new moon has been sighted"), s.w.t(what == 1 ? "Ramadan begins tomorrow" : "It is Eid tomorrow"));
     }
 
     /** Call after every change: draws the widgets and sets the two alarms. */
@@ -38,6 +46,8 @@ public final class Events extends BroadcastReceiver {
         List<Store.Tell> next = s.tells(now);
         PendingIntent tell = intent(s.c, TELL), draw = intent(s.c, DRAW);
         if (next.isEmpty()) a.cancel(tell); else set(a, AlarmManager.RTC_WAKEUP, next.get(0).when, tell);
+        long look = s.look(now); PendingIntent moon = intent(s.c, MOON);
+        if (look == 0) a.cancel(moon); else set(a, AlarmManager.RTC_WAKEUP, look, moon);
         // the widgets: only while the phone is awake anyway
         if (s.hasCity() && Widget.draw(s)) { Store.Now n = s.now(now); set(a, AlarmManager.RTC, Math.min(n.at, n.midnight), draw); } else a.cancel(draw);
     }
@@ -51,7 +61,6 @@ public final class Events extends BroadcastReceiver {
     }
 
     static void show(Store s, Store.Tell t) {
-        if (t.ask > 0) { show(s, 2, s.w.t(t.ask == 1 ? "Does Ramadan begin tomorrow?" : "Is it Eid tomorrow?"), s.city()); return; }
         String name = s.w.t(Times.NAMES[t.prayer]);
         show(s, t.before == 0 ? s.w.t("It is time for {0}", name) : s.w.t("{0} in {1} min", name, t.before), t.before == 0 ? s.city() : s.city() + ", " + s.clock(t.at));
     }

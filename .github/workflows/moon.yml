@@ -1,0 +1,19 @@
+name: The new moon has been sighted
+on:
+  workflow_dispatch:
+    inputs:
+      what: {description: "What begins tomorrow", type: choice, options: [Ramadan, Eid], required: true}
+      countries: {description: "Countries, for example SE or SE,NO,DK", default: "SE", required: true}
+permissions: {contents: write}
+jobs:
+  tell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {WHAT: "${{ inputs.what }}", LANDS: "${{ inputs.countries }}"}
+        run: |
+          [[ $LANDS =~ ^([A-Z]{2}(,[A-Z]{2})*|\*)$ ]] || { echo "Countries look like SE or SE,NO"; exit 1; }
+          export TZ=Europe/Stockholm; DAY=$(date -d "$([ "$(date +%H)" -lt 12 ] && echo today || echo tomorrow)" +%F)      # after midnight it is already today
+          echo "$([ "$WHAT" = Eid ] && echo 10 || echo 9) $DAY $LANDS" >> moon.txt; tail -1 moon.txt
+          git config user.name Dazfasta; git config user.email Dazfasta@users.noreply.github.com
+          git commit -qam "The new moon has been sighted: $WHAT begins $DAY"; git push

@@ -4,45 +4,48 @@ import java.time.LocalDate;
 import java.time.chrono.HijrahDate;
 import java.time.temporal.ChronoField;
 
-/** The Hijri calendar (Umm al-Qura), and what your mosque said: Ramadan begins when the new moon is seen, so the app asks. Days are epoch days, 0 = not known. */
+/**
+ * The Hijri calendar (Umm al-Qura). Ramadan and Eid are never guessed: they begin the day after the new moon was sighted, which moon.txt tells,
+ * or when the month before has had its 30 days, because then it is certain. Days are epoch days, 0 = not known.
+ */
 final class Hijri {
-    int move; long start, end, answered; boolean sure;
+    int move; long start, end;
 
     private LocalDate first(int year, int month) { return LocalDate.from(HijrahDate.of(year, month, 1)).minusDays(move); }
     private int year(LocalDate d) { return HijrahDate.from(d.plusDays(move)).get(ChronoField.YEAR); }
-    private boolean mine(int year) { return start != 0 && Math.abs(start - first(year, 9).toEpochDay()) <= 4; }
+    private boolean knowsStart(int year) { return start != 0 && Math.abs(start - first(year, 9).toEpochDay()) <= 4; }
+    private boolean knowsEnd(int year) { return end != 0 && Math.abs(end - first(year, 10).toEpochDay()) <= 4 && end > start(year).toEpochDay(); }
     /** The first day of the fast, and Eid. */
-    LocalDate start(int year) { return mine(year) ? LocalDate.ofEpochDay(start) : first(year, 9); }
-    private boolean knowsEnd(int year) { long n = end - start(year).toEpochDay(); return end != 0 && (n == 29 || n == 30); }
-    LocalDate end(int year) { return knowsEnd(year) ? LocalDate.ofEpochDay(end) : start(year).plusDays(first(year, 10).toEpochDay() - first(year, 9).toEpochDay()); }
+    LocalDate start(int year) { return knowsStart(year) ? LocalDate.ofEpochDay(start) : first(year, 8).plusDays(30); }
+    LocalDate end(int year) { return knowsEnd(year) ? LocalDate.ofEpochDay(end) : start(year).plusDays(30); }
 
     /** {day, month, year} */
     int[] of(LocalDate d) {
-        HijrahDate h = HijrahDate.from(d.plusDays(move)); int y = h.get(ChronoField.YEAR), m = h.get(ChronoField.MONTH_OF_YEAR); LocalDate s = start(y), e = end(y);
+        HijrahDate h = HijrahDate.from(d.plusDays(move)); int y = h.get(ChronoField.YEAR), m = h.get(ChronoField.MONTH_OF_YEAR);
         if (m < 8 || m > 10) return new int[]{h.get(ChronoField.DAY_OF_MONTH), m, y};
-        LocalDate from = d.isBefore(s) ? first(y, 8) : d.isBefore(e) ? s : e;
+        LocalDate s = start(y), e = end(y), from = d.isBefore(s) ? first(y, 8) : d.isBefore(e) ? s : e;
         return new int[]{(int) Math.min(30, d.toEpochDay() - from.toEpochDay() + 1), d.isBefore(s) ? 8 : d.isBefore(e) ? 9 : 10, y};
     }
     boolean ramadan(LocalDate d) { return of(d)[1] == 9; }
-
-    /** What to ask about a day: 1 does Ramadan begin then, 2 is it Eid, 0 nothing. */
-    int question(LocalDate d) {
-        int y = year(d); LocalDate s = start(y);
-        if (d.equals(s) && !(sure && mine(y)) && !s.isAfter(first(y, 9).plusDays(1))) return 1;
-        return d.equals(s.plusDays(29)) && !knowsEnd(y) ? 2 : 0;
+    /** The moon was sighted the evening before this day: 1 it is the first of Ramadan, 2 it is Eid, 0 neither. */
+    int sighted(LocalDate d) { int y = year(d); return knowsStart(y) && d.equals(start(y)) ? 1 : knowsEnd(y) && d.equals(end(y)) ? 2 : 0; }
+    /** Could this day be the first of the month, with nothing heard yet? */
+    boolean waiting(LocalDate d) {
+        int y = year(d); LocalDate a = first(y, 8).plusDays(29), b = start(y).plusDays(29);
+        return !knowsStart(y) && (d.equals(a) || d.equals(a.plusDays(1))) || !knowsEnd(y) && (d.equals(b) || d.equals(b.plusDays(1)));
     }
-    void answer(LocalDate d, boolean yes) {
-        int q = question(d); long x = d.toEpochDay(); if (q == 0) return;
-        if (q == 1) { start = yes ? x : x + 1; sure = yes; end = 0; } else end = yes ? x : x + 1;      // no moon after 29 days: the month has 30
-        answered = x;
-    }
-    /** Pressed the wrong one: ask again. */
-    boolean canUndo(LocalDate d) { return answered != 0 && answered == d.toEpochDay(); }
-    void undo(LocalDate d) {
-        if (!canUndo(d)) return;
-        if (end != 0) end = 0; else { start = answered; sure = false; }
-        answered = 0;
+    /** Is tomorrow the fast or Eid? Not known yet this evening. */
+    boolean open(LocalDate d) { int y = year(d); return !knowsEnd(y) && d.equals(start(y).plusDays(29)); }
+    /** The lines of moon.txt: month, first day, countries. The last one for this country counts. True if something is new. */
+    boolean read(String text, String country) {
+        long s = start, e = end;
+        for (String l : text.split("\n")) try {
+            String[] p = l.trim().split("\\s+"); if (l.startsWith("#") || p.length < 3) continue;
+            if (!p[2].equals("*") && !java.util.Arrays.asList(p[2].split(",")).contains(country)) continue;
+            long d = LocalDate.parse(p[1]).toEpochDay(); if (p[0].equals("9")) s = d; else if (p[0].equals("10")) e = d;
+        } catch (RuntimeException x) { }                            // a line it does not understand
+        boolean news = s != start || e != end; start = s; end = e; return news;
     }
     /** Today is another date where you live. */
-    void shift(int days) { if (Math.abs(move + days) > 3) return; move += days; if (start != 0) start -= days; if (end != 0) end -= days; answered = 0; }
+    void shift(int days) { if (Math.abs(move + days) > 3) return; move += days; if (start != 0) start -= days; if (end != 0) end -= days; }
 }

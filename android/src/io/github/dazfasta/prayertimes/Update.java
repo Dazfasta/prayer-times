@@ -13,9 +13,9 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.Scanner;
 
-/** The only thing that uses the internet: is there a newer version, and fetch it when you say so. Android checks that it is signed with the same key. */
+/** The only thing that uses the internet: is there a newer version, and fetch it when you say so; and, two evenings a year, has the new moon been sighted. Android checks that it is signed with the same key. */
 final class Update {
-    static final String SITE = "https://github.com/Dazfasta/prayer-times/releases/latest/download/", DONE = "installed";
+    static final String SITE = "https://github.com/Dazfasta/prayer-times/releases/latest/download/", DONE = "installed", MOON = "https://raw.githubusercontent.com/Dazfasta/prayer-times/main/moon.txt";
     interface Step { void to(int percent); }
 
     private static HttpURLConnection open(String file) throws IOException {
@@ -23,6 +23,14 @@ final class Update {
         c.setConnectTimeout(10000); c.setReadTimeout(20000); c.setUseCaches(false);
         if (c.getResponseCode() != 200) throw new IOException("answer " + c.getResponseCode());
         return c;
+    }
+    static String moon() throws IOException {
+        HttpURLConnection h = (HttpURLConnection) new URL(MOON).openConnection(); h.setConnectTimeout(8000); h.setReadTimeout(8000); h.setUseCaches(false);
+        try (InputStream in = h.getInputStream()) {
+            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream(); byte[] b = new byte[4096];
+            for (int n; (n = in.read(b)) > 0 && out.size() < 100000; ) out.write(b, 0, n);
+            return out.toString("UTF-8");
+        } finally { h.disconnect(); }
     }
     /** The name of the newer version, or null if this is the latest. */
     static String look(Context c) throws IOException {

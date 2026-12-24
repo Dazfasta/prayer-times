@@ -76,17 +76,6 @@ sh("cmd", "uimode", "night", "yes"); time.sleep(3); sh("input", "tap", "540", st
 sh("input", "tap", "900", str(2400 - 63 - 90)); time.sleep(2); shot("58-donera"); sh("input", "keyevent", "4"); time.sleep(1); shot("62-idag")
 tap("Notis"); sh("input", "tap", *next((str((n[2] + n[4]) // 2), str((n[3] + n[5]) // 2)) for n in nodes() if n[0] == "Asr")); time.sleep(1); shot("63-val"); sh("input", "keyevent", "4"); time.sleep(1)
 tap("Inställningar"); tap("Hijri-datum"); shot("64-hijri"); sh("input", "keyevent", "4"); time.sleep(1)
-def day(d, n): at(d); sh("am", "broadcast", "-a", "android.intent.action.TIME_SET"); time.sleep(1); sh("input", "keyevent", "3"); time.sleep(2); sh("am", "start", "-n", PKG + "/.MainActivity"); time.sleep(3); shot(n)
-def press(t, n):                                                # the page ticks, so it takes a few tries to read it
-    for _ in range(6):
-        for a, b, x, y, x2, y2 in nodes():
-            if a.startswith(t): sh("input", "tap", str((x + x2) // 2), str((y + y2) // 2)); time.sleep(1.5); shot(n); return
-    print("NOT FOUND:", t); bad.append(t)
-day("020716492027.57", "70-kvall"); time.sleep(6); n = re.findall(r"android.title=String \((.*?)\)", sh("dumpsys", "notification", "--noredact")); print("moon:", n)
-if not any("Ramadan" in x for x in n): bad.append("moon")
-sh("cmd", "statusbar", "expand-notifications"); time.sleep(2); shot("70-notis"); sh("cmd", "statusbar", "collapse"); time.sleep(1)
-day("020720002027.00", "71-fraga"); press("Nej", "72-nej"); day("020820002027.00", "73-igen"); press("Ja", "74-ja")
-day("030920002027.00", "75-eid"); press("Nej", "76-eid-nej"); press("Fastan", "77-eid-igen"); press("Ja", "78-eid-ja")
 for d, n in (("021012002027.00", "65-ramadan-iftar"), ("021020002027.00", "66-ramadan-kvall")):
     at(d); sh("am", "broadcast", "-a", "android.intent.action.TIME_SET"); time.sleep(1); sh("input", "keyevent", "3"); time.sleep(2); sh("am", "start", "-n", PKG + "/.MainActivity"); time.sleep(3); shot(n)
 sh("wm", "size", "2076x2152"); sh("wm", "density", "390"); time.sleep(5); shot("67-ramadan-fold"); sh("wm", "size", "1080x2400"); sh("wm", "density", "420"); time.sleep(4)

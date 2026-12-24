@@ -82,16 +82,14 @@ final class Store {
     String next(Now n) { return w.t(n.tomorrow ? "Next: {0} tomorrow at {1}" : "Next: {0} at {1}", w.t(Times.NAMES[n.next]), clock(n.at)); }
 
     /** One notification: when, which prayer, and how many minutes before it. */
-    static final class Tell { long when, at; int prayer, before, ask; }
+    static final class Tell { long when, at; int prayer, before; }
     /** Is this prayer one of those you want to hear about? All are, from the start. */
     boolean tells(int prayer) { return !p.getString("mute", "").contains("" + prayer); }
     void tells(int prayer, boolean on) { String m = p.getString("mute", "").replace("" + prayer, ""); set("mute", on ? m : m + prayer); }
 
     // ---------------------------------------------------------------- the Hijri date and Ramadan
-    Hijri hijri() {
-        Hijri h = new Hijri(); h.move = p.getInt("hijri", 0); h.start = p.getLong("fastStart", 0); h.end = p.getLong("fastEnd", 0); h.answered = p.getLong("fastAnswered", 0); h.sure = p.getBoolean("fastSure", false); return h;
-    }
-    void hijri(Hijri h) { p.edit().putInt("hijri", h.move).putLong("fastStart", h.start).putLong("fastEnd", h.end).putLong("fastAnswered", h.answered).putBoolean("fastSure", h.sure).apply(); }
+    Hijri hijri() { Hijri h = new Hijri(); h.move = p.getInt("hijri", 0); h.start = p.getLong("fastStart", 0); h.end = p.getLong("fastEnd", 0); return h; }
+    void hijri(Hijri h) { p.edit().putInt("hijri", h.move).putLong("fastStart", h.start).putLong("fastEnd", h.end).apply(); }
     String hijri(LocalDate d) {
         try {
             int[] h = hijri().of(d); android.icu.util.ULocale l = new android.icu.util.ULocale(w.code + "@calendar=islamic-umalqura;numbers=latn");
@@ -102,13 +100,28 @@ final class Store {
     LocalDate today(long now) { return Instant.ofEpochSecond(now).atZone(tz()).toLocalDate(); }
     /** The day the moon decides about now: tomorrow after Maghrib, otherwise today. */
     LocalDate moonDay(long now) { LocalDate d = today(now); return now >= day(d).t[4] ? d.plusDays(1) : d; }
-    int question(long now) { try { return hijri().question(moonDay(now)); } catch (RuntimeException e) { return 0; } }
-    /** In Ramadan: {when, 1 for iftar or 0 for the beginning of the fast}. Otherwise null. */
+    /** What was sighted this evening: 1 Ramadan begins tomorrow, 2 it is Eid tomorrow. */
+    int sighted(long now) { try { LocalDate d = moonDay(now); return d.equals(today(now)) ? 0 : hijri().sighted(d); } catch (RuntimeException e) { return 0; } }
+    boolean waiting(long now) { try { return hasCity() && hijri().waiting(moonDay(now)); } catch (RuntimeException e) { return false; } }
+    /** When to look at moon.txt next: every quarter from Maghrib and seven hours on, only the evenings the moon is looked for. 0 = not these days. */
+    long look(long now) {
+        if (!hasCity() || !remind()) return 0;
+        for (int k = -1; k < 45; k++) try {
+            LocalDate e = today(now).plusDays(k); if (!hijri().waiting(e.plusDays(1))) continue;
+            long t = day(e).t[4]; if (now < t) return t; if (now + 900 < t + 7 * 3600) return now + 900;
+        } catch (RuntimeException x) { }
+        return 0;
+    }
+    /** Fetches moon.txt. True if it said something new. */
+    boolean fetchMoon() {
+        try { Hijri h = hijri(); if (!h.read(Update.moon(), p.getString("country", ""))) return false; hijri(h); return true; } catch (java.io.IOException e) { return false; }
+    }
+    /** In Ramadan: {when, 1 for iftar or 0 for the beginning of the fast}. Otherwise, or as long as it is not known if tomorrow is Eid, null. */
     long[] fast(long now) {
         try {
             LocalDate d = today(now); Hijri h = hijri(); long[] t = day(d).t;
             if (h.ramadan(d)) { if (now < t[0]) return new long[]{t[0], 0}; if (now < t[4]) return new long[]{t[4], 1}; }
-            if (h.ramadan(d.plusDays(1)) && now >= t[4]) return new long[]{day(d.plusDays(1)).t[0], 0};
+            if (h.ramadan(d.plusDays(1)) && now >= t[4] && !h.open(d.plusDays(1))) return new long[]{day(d.plusDays(1)).t[0], 0};
         } catch (RuntimeException e) { }
         return null;
     }
@@ -124,10 +137,6 @@ final class Store {
             for (int i = 0; i < 6; i++) if (i != 1 && tells(i)) for (int m : min) if (six[i] - m * 60L > after) {
                 Tell t = new Tell(); t.at = six[i]; t.when = t.at - m * 60L; t.prayer = i; t.before = m; out.add(t);
             }
-        }
-        for (int k = -1; k < 3; k++) {                          // the evening the moon is looked for: half an hour after Maghrib, when the mosques have said
-            LocalDate e = d.plusDays(k); int q = 0; try { q = hijri().question(e.plusDays(1)); } catch (RuntimeException x) { }
-            Tell t = new Tell(); t.at = t.when = day(e).t[4] + 1800; t.ask = q; if (q > 0 && t.when > after) out.add(t);
         }
         out.sort((a, b) -> Long.compare(a.when, b.when));
         return out;
