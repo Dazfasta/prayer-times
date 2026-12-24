@@ -73,8 +73,6 @@ Dark
 Qibla
 Hold the phone flat. If it points wrong, move it in an 8.
 Hijri date
-Iftar
-The fast begins
 The new moon has been sighted
 Ramadan begins tomorrow
 It is Eid tomorrow
@@ -153,8 +151,6 @@ It is Eid tomorrow
 القبلة
 أمسك الهاتف بشكل مستوٍ. إذا أشار خطأً، حرّكه على شكل 8.
 التاريخ الهجري
-الإفطار
-يبدأ الصيام
 تم رؤية هلال الشهر الجديد
 يبدأ رمضان غدًا
 العيد غدًا
@@ -233,8 +229,6 @@ It is Eid tomorrow
 কিবলা
 ফোনটি সমতল রাখুন। ভুল দিক দেখালে ৮ আকারে নাড়ান।
 হিজরি তারিখ
-ইফতার
-রোজা শুরু
 নতুন চাঁদ দেখা গেছে
 রমজান আগামীকাল শুরু
 আগামীকাল ঈদ
@@ -313,8 +307,6 @@ Tamno
 Kibla
 Drži telefon vodoravno. Ako pokazuje pogrešno, pomjeraj ga u obliku broja 8.
 Hidžretski datum
-Iftar
-Post počinje
 Mlađak je viđen
 Ramazan počinje sutra
 Sutra je Bajram
@@ -393,8 +385,6 @@ Dunkel
 Qibla
 Halte das Handy flach. Zeigt es falsch, bewege es in einer 8.
 Hidschri-Datum
-Iftar
-Das Fasten beginnt
 Der Neumond wurde gesichtet
 Ramadan beginnt morgen
 Morgen ist Eid
@@ -473,8 +463,6 @@ Oscuro
 Qibla
 Mantén el móvil plano. Si apunta mal, muévelo en forma de 8.
 Fecha hégira
-Iftar
-Empieza el ayuno
 Se ha avistado la luna nueva
 Ramadán empieza mañana
 Mañana es el Eid
@@ -553,8 +541,6 @@ Mañana es el Eid
 قبله
 گوشی را صاف نگه دارید. اگر اشتباه نشان داد، آن را به شکل 8 حرکت دهید.
 تاریخ هجری قمری
-افطار
-آغاز روزه
 هلال ماه نو رؤیت شد
 رمضان فردا آغاز می‌شود
 فردا عید است
@@ -633,8 +619,6 @@ Sombre
 Qibla
 Tenez le téléphone à plat. S'il indique mal, bougez-le en forme de 8.
 Date hégirienne
-Iftar
-Le jeûne commence
 Le croissant de lune a été observé
 Le Ramadan commence demain
 Demain, c’est l’Aïd
@@ -713,8 +697,6 @@ Demain, c’est l’Aïd
 क़िबला
 फ़ोन को सपाट रखें। गलत दिशा दिखे तो उसे 8 के आकार में घुमाएँ।
 हिजरी तारीख़
-इफ़्तार
-रोज़ा शुरू
 नया चाँद दिख गया है
 रमज़ान कल से शुरू है
 कल ईद है
@@ -793,8 +775,6 @@ Gelap
 Kiblat
 Pegang ponsel mendatar. Jika arahnya salah, gerakkan membentuk angka 8.
 Tanggal Hijriah
-Buka puasa
-Puasa dimulai
 Hilal telah terlihat
 Ramadan dimulai besok
 Besok Idulfitri
@@ -873,8 +853,6 @@ Scuro
 Qibla
 Tieni il telefono in piano. Se indica male, muovilo a forma di 8.
 Data islamica
-Iftar
-Inizia il digiuno
 La luna nuova è stata avvistata
 Il Ramadan inizia domani
 Domani è Eid
@@ -953,8 +931,6 @@ Gelap
 Kiblat
 Pegang telefon mendatar. Jika arahnya salah, gerakkan dalam bentuk 8.
 Tarikh Hijrah
-Berbuka puasa
-Puasa bermula
 Anak bulan telah kelihatan
 Ramadan bermula esok
 Esok Hari Raya
@@ -1033,8 +1009,6 @@ Donker
 Qibla
 Houd de telefoon plat. Wijst hij verkeerd, beweeg hem dan in een 8.
 Hijri-datum
-Iftar
-Het vasten begint
 De nieuwe maan is gezien
 Ramadan begint morgen
 Morgen is het Eid
@@ -1113,8 +1087,6 @@ Ciemny
 Kibla
 Trzymaj telefon poziomo. Jeśli wskazuje źle, zatocz nim ósemkę.
 Data hidżry
-Iftar
-Początek postu
 Zaobserwowano nowy księżyc
 Ramadan zaczyna się jutro
 Jutro jest Eid
@@ -1193,8 +1165,6 @@ Escuro
 Qibla
 Segure o telemóvel na horizontal. Se apontar mal, mova-o em forma de 8.
 Data hegírica
-Iftar
-O jejum começa
 A lua nova foi avistada
 O Ramadã começa amanhã
 Amanhã é o Eid
@@ -1273,8 +1243,6 @@ Amanhã é o Eid
 Кибла
 Держите телефон горизонтально. Если показывает неверно, опишите им восьмёрку.
 Дата по хиджре
-Ифтар
-Начало поста
 Новолуние замечено
 Рамадан начинается завтра
 Завтра Ид аль-Фитр
@@ -1353,8 +1321,6 @@ Mugdi
 Qiblada
 Taleefanka si siman u hay. Haddii uu khaldan yahay, u dhaqaaji sida 8.
 Taariikhda Hijriga
-Afurka
-Soonku wuxuu bilaabmayaa
 Bisha cusub waa la arkay
 Ramadaanku berri buu bilaabmayaa
 Berri waa Ciid
@@ -1433,8 +1399,6 @@ E errët
 Kibla
 Mbaje telefonin rrafsh. Nëse tregon gabim, lëvize në formë 8.
 Data hixhri
-Iftari
-Fillon agjërimi
 Hëna e re është parë
 Ramazani fillon nesër
 Nesër është Bajrami
@@ -1513,8 +1477,6 @@ Mörkt
 Qibla
 Håll mobilen platt. Pekar den fel, rör den som en åtta.
 Hijri-datum
-Iftar
-Fastan börjar
 Nymånen har skådats
 Ramadan börjar i morgon
 Det är Eid i morgon
@@ -1593,8 +1555,6 @@ Koyu
 Kıble
 Telefonu düz tut. Yanlış gösterirse 8 çizerek hareket ettir.
 Hicri tarih
-İftar
-Oruç başlıyor
 Hilal görüldü
 Ramazan yarın başlıyor
 Yarın bayram
@@ -1673,8 +1633,6 @@ Yarın bayram
 قبلہ
 فون سیدھا رکھیں۔ غلط سمت دکھائے تو اسے 8 کی شکل میں گھمائیں۔
 ہجری تاریخ
-افطار
-روزہ شروع
 نیا چاند نظر آ گیا ہے
 رمضان کل سے شروع ہے
 کل عید ہے
@@ -1753,8 +1711,6 @@ Yarın bayram
 朝向（基卜拉）
 请平放手机。若指向不准，请以8字形晃动。
 伊斯兰历日期
-开斋
-斋戒开始
 新月已现
 斋月明天开始
 明天是开斋节

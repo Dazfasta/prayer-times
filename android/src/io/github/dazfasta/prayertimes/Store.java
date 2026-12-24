@@ -116,15 +116,6 @@ final class Store {
     boolean fetchMoon() {
         try { Hijri h = hijri(); if (!h.read(Update.moon(), p.getString("country", ""))) return false; hijri(h); return true; } catch (java.io.IOException e) { return false; }
     }
-    /** In Ramadan: {when, 1 for iftar or 0 for the beginning of the fast}. Otherwise, or as long as it is not known if tomorrow is Eid, null. */
-    long[] fast(long now) {
-        try {
-            LocalDate d = today(now); Hijri h = hijri(); long[] t = day(d).t;
-            if (h.ramadan(d)) { if (now < t[0]) return new long[]{t[0], 0}; if (now < t[4]) return new long[]{t[4], 1}; }
-            if (h.ramadan(d.plusDays(1)) && now >= t[4] && !h.open(d.plusDays(1))) return new long[]{day(d.plusDays(1)).t[0], 0};
-        } catch (RuntimeException e) { }
-        return null;
-    }
 
     /** Those after one moment, until the day after tomorrow, in order. */
     List<Tell> tells(long after) {

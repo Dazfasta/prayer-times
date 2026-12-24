@@ -36,8 +36,6 @@ final class Hijri {
     }
     /** The first day that can be Eid: after 29 days, one less if nobody said when the fast began. */
     private LocalDate eid(int year) { return start(year).plusDays(knowsStart(year) ? 29 : 28); }
-    /** Is this day still the fast, or Eid? Nobody has said. */
-    boolean open(LocalDate d) { int y = year(d); return !knowsEnd(y) && !d.isBefore(eid(y)) && d.isBefore(end(y)); }
     /** The lines of moon.txt: month, first day, countries. The last one for this country counts. True if something is new. */
     boolean read(String text, String country) {
         long s = start, e = end;

@@ -125,7 +125,6 @@ public final class MainActivity extends Activity {
         if (rest <= 0 || ms / 1000 >= now.midnight) { draw(); return; }
         left.setText(String.format(Locale.ROOT, "%02d:%02d:%02d", rest / 3600, rest / 60 % 60, rest % 60));
         if (watch != null) { java.time.LocalTime t = java.time.Instant.ofEpochMilli(ms).atZone(s.tz()).toLocalTime(); watch.setText(s.w.clock(t.getHour(), t.getMinute(), s.h12())); }
-        if (fast != null) { long f = fastAt - ms / 1000; if (f <= 0) { draw(); return; } fast.setText(String.format(Locale.ROOT, "%02d:%02d:%02d", f / 3600, f / 60 % 60, f % 60)); }
         clock.postDelayed(tick, 1000 - ms % 1000);
     }
 

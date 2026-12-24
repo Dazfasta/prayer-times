@@ -2,7 +2,8 @@
 
 ## Android 0.2.10 – 2026-12-24
 
-- Without word of the new moon the app waits one more day before the countdown to iftar begins, so that it is certain in every country
+- Ramadan and Eid: only the word that it begins tomorrow, and the date. No countdown of their own
+- Without word of the new moon the Hijri date waits one more day, so that it is certain in every country
 
 ## Android 0.2.9 – 2026-12-24
 

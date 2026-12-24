@@ -16,11 +16,11 @@ final class Check {
         LocalDate sure = h.start(1448); System.out.println("Ramadan 1448 without a word " + sure + " to " + h.end(1448));
         for (int early = 0; early < 3; early++) for (int days = 29; days < 31; days++) {
             h = new Hijri(); LocalDate b = sure.minusDays(early), e = b.plusDays(days);
-            if (!h.waiting(sure.minusDays(1)) || h.waiting(sure.minusDays(3)) || !h.waiting(sure) || h.open(sure.plusDays(27)) || !h.open(sure.plusDays(28)) || !h.open(sure.plusDays(29)) || h.open(sure.plusDays(30)) || h.ramadan(sure.minusDays(1))) { bad++; System.out.println("waiting for Ramadan"); }
+            if (!h.waiting(sure.minusDays(1)) || h.waiting(sure.minusDays(3)) || !h.waiting(sure) || h.ramadan(sure.minusDays(1))) { bad++; System.out.println("waiting for Ramadan"); }
             if (h.read("# x\n9 " + b + " NO\nrubbish\n9 2027-99-99 SE", "SE") || !h.read("9 " + b + " NO,SE", "SE") || h.read("9 " + b + " *", "SE")) { bad++; System.out.println("read"); }
-            if (h.sighted(b) != 1 || h.waiting(b) || !h.ramadan(b) || h.ramadan(b.minusDays(1)) || h.waiting(b.plusDays(28)) || !h.waiting(b.plusDays(29)) || !h.open(b.plusDays(29))) { bad++; System.out.println("start " + b); }
+            if (h.sighted(b) != 1 || h.waiting(b) || !h.ramadan(b) || h.ramadan(b.minusDays(1)) || h.waiting(b.plusDays(28)) || !h.waiting(b.plusDays(29))) { bad++; System.out.println("start " + b); }
             h.read("9 " + b + " SE\n10 " + e + " SE", "SE");
-            if (h.sighted(e) != 2 || h.ramadan(e) || !h.ramadan(e.minusDays(1)) || h.waiting(e) || h.open(e) || h.of(e)[0] != 1 || h.of(e)[1] != 10 || h.of(e.minusDays(1))[0] != days) { bad++; System.out.println("Eid " + e); }
+            if (h.sighted(e) != 2 || h.ramadan(e) || !h.ramadan(e.minusDays(1)) || h.waiting(e) || h.of(e)[0] != 1 || h.of(e)[1] != 10 || h.of(e.minusDays(1))[0] != days) { bad++; System.out.println("Eid " + e); }
             if (!h.start(1449).equals(new Hijri().start(1449)) || !h.waiting(h.start(1449))) { bad++; System.out.println("next year"); }
         }
         return bad;
