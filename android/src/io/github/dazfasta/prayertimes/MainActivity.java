@@ -151,12 +151,12 @@ public final class MainActivity extends Activity {
             now = s.now(System.currentTimeMillis() / 1000);
             LinearLayout top = column(); top.setPadding(dp(12), dp(26), dp(12), dp(20));
             top.addView(text(s.w.date(now.date), 16, SOFT, false)); String h = s.hijri(now.date); if (!h.isEmpty()) { TextView x = text(h, 14, SOFT, false); x.setPadding(0, dp(2), 0, 0); top.addView(x); }
-            watch = null; fast = null;
+            watch = null;
             if (s.watch()) { watch = big(TEXT); LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, dp(76)); p.topMargin = dp(6); top.addView(watch, p); }
             TextView next = text(s.next(now), 18, TEXT, false); next.setPadding(0, dp(s.watch() ? 4 : 18), 0, 0); top.addView(next);
             left = big(ACCENT);
             top.addView(left, new LinearLayout.LayoutParams(-1, dp(76)));
-            ramadan(top);
+            sighted(top);
             LinearLayout list = page;
             if (wide) {                                         // an unfolded phone, a tablet, or on its side: two halves with the fold between them
                 LinearLayout both = row(); list = column(); top.setPaddingRelative(dp(12), 0, dp(20), 0); list.setPaddingRelative(dp(20), 0, 0, 0); both.setBaselineAligned(false);
@@ -179,16 +179,12 @@ public final class MainActivity extends Activity {
         all.setOnApplyWindowInsetsListener((x, i) -> { inset(x, i); return i; }); setContentView(all);
         if (s.hasCity() && tab == 0) tick();
     }
-    private TextView fast; private long fastAt;
-    /** Ramadan, a line of its own: the new moon the evening it was sighted, and the countdown. The rest of the year nothing. */
-    private void ramadan(LinearLayout top) {
-        long now = System.currentTimeMillis() / 1000; int moon = s.sighted(now); long[] f = s.fast(now);
-        if (moon == 0 && f == null) return;
+    /** The evening the new moon was sighted: what begins tomorrow, and the date. The rest of the year nothing. */
+    private void sighted(LinearLayout top) {
+        long now = System.currentTimeMillis() / 1000; int what = s.sighted(now); if (what == 0) return;
         LinearLayout r = row(); r.setPaddingRelative(dp(14), dp(10), dp(16), dp(10)); r.setMinimumHeight(dp(56)); r.setBackgroundResource(R.drawable.field); r.addView(icon(R.drawable.moon, 22), size(30, 30));
-        LinearLayout n = column(); n.setPaddingRelative(dp(10), 0, dp(6), 0); r.addView(n, new LinearLayout.LayoutParams(0, -2, 1));
-        n.addView(text(s.w.t(moon > 0 ? "The new moon has been sighted" : f[1] == 1 ? "Iftar" : "The fast begins"), 16, TEXT, true));
-        n.addView(text(moon == 1 ? s.w.t("Ramadan begins tomorrow") : moon == 2 ? s.w.t("It is Eid tomorrow") : s.clock(f[0]), 14, SOFT, false));
-        if (f != null) { fastAt = f[0]; fast = text("", 20, ACCENT, true); fast.setFontFeatureSettings("tnum"); r.addView(fast); }
+        LinearLayout n = column(); n.setPaddingRelative(dp(10), 0, 0, 0); r.addView(n, new LinearLayout.LayoutParams(0, -2, 1));
+        n.addView(text(s.w.t(what == 1 ? "Ramadan begins tomorrow" : "It is Eid tomorrow"), 17, TEXT, true)); n.addView(text(s.w.date(s.moonDay(now)), 15, TEXT, false)); n.addView(text(s.w.t("The new moon has been sighted"), 14, SOFT, false));
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2); p.topMargin = dp(12); top.addView(r, p);
     }
     private void moon() {                                       // opened an evening the moon is looked for: has it been sighted?
