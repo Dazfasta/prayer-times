@@ -1,66 +1,104 @@
-<p align="center"><img src="mac/icon.iconset/icon_128x128.png" width="96" alt=""></p>
+<p align="center"><img src="mac/icon.iconset/icon_128x128@2x.png" width="104" alt=""></p>
 <h1 align="center">Prayer Times</h1>
-<p align="center">Prayer times for over 32,000 cities all over the world, with a countdown to the next prayer.<br>Free and open source, for Windows, Mac, Linux and Android. Works without internet.</p>
+<p align="center"><b>The next prayer, always in sight.</b><br>A small, calm app for your computer and your phone.</p>
+<p align="center">Free &nbsp;·&nbsp; No ads &nbsp;·&nbsp; No account &nbsp;·&nbsp; No GPS &nbsp;·&nbsp; Works offline</p>
 
 <p align="center"><a href="docs/demo.mp4"><img src="docs/demo.webp" alt="Prayer Times on the computer and on an Android phone: the countdown, light and dark, the Hijri calendar, the Qibla and the notifications"></a></p>
-<p align="center"><b>Free. No ads, no account, no tracking.</b></p>
 
-## Download
+<p align="center">
+<a href="https://github.com/Dazfasta/prayer-times/releases/latest/download/PrayerTimes.exe"><img src="docs/get-windows.png" width="200" alt="Download for Windows 10 and 11"></a>
+<a href="https://github.com/Dazfasta/prayer-times/releases/latest/download/PrayerTimes.apk"><img src="docs/get-android.png" width="200" alt="Download for Android 8 or newer"></a>
+<a href="https://github.com/Dazfasta/prayer-times/releases/latest/download/PrayerTimes.dmg"><img src="docs/get-mac.png" width="200" alt="Download for macOS 13 or newer"></a>
+<a href="https://github.com/Dazfasta/prayer-times/releases/latest"><img src="docs/get-linux.png" width="200" alt="Download for Linux"></a>
+</p>
+<p align="center"><a href="#installing">How to install it</a></p>
 
-| | |
-|---|---|
-| **Windows 10 / 11** | [PrayerTimes.exe](https://github.com/Dazfasta/prayer-times/releases/latest/download/PrayerTimes.exe) – one file, nothing to install |
-| **Android 8 or newer** | [PrayerTimes.apk](https://github.com/Dazfasta/prayer-times/releases/latest/download/PrayerTimes.apk) – open it on the phone and allow the browser to install it |
-| **macOS 13 or newer** (Apple silicon and Intel) | [PrayerTimes.dmg](https://github.com/Dazfasta/prayer-times/releases/latest/download/PrayerTimes.dmg) – open it and drag the app to Applications |
-| **Ubuntu 24.04+, Debian 13+, Mint 22+** | the `.deb` on the [release page](https://github.com/Dazfasta/prayer-times/releases/latest) |
-| **Fedora, openSUSE** | the `.rpm` on the [release page](https://github.com/Dazfasta/prayer-times/releases/latest) |
-| **Arch and others** | `git clone https://github.com/Dazfasta/prayer-times && ./prayer-times/install.sh` |
+## What it is
 
-The app is not signed, so the first time:
-**Windows** says "Windows protected your PC": press *More info*, then *Run anyway*.
-**Mac**: open it once, then go to *System Settings → Privacy & Security* and press *Open Anyway*.
+Choose your country and your city once. After that Prayer Times shows today's prayers, marks the next one and counts down to it, second by second. It stays small and out of the way.
 
-## What it does
+| What you get | |
+|:--|:--|
+| ⏳ **Countdown** | Today's times, and the time left to the next prayer. |
+| 🌍 **Over 32,000 cities** | In 246 countries and territories, each with its own local time. |
+| 🧭 **Your method** | The usual one for your country is chosen for you. Pick another of the 19 whenever you like, and later Asr (Hanafi). |
+| 🔔 **Quiet notifications** | When a prayer begins, or some minutes before. Off until you turn them on. |
+| 🗣️ **22 languages** | With Arabic, Persian and Urdu from right to left. |
+| 🔒 **Private** | You choose the city yourself, so it never asks where you are. It goes online only to look for a new version, and on Android for word that the moon of Ramadan or Eid has been sighted. |
 
-- **Country first, then city**, with search. 246 countries and territories.
-- **The city's own time**, summer time included. If you follow a city far away, its clock is shown too.
-- **The usual method for each country** is chosen for you: Umm al-Qura, Diyanet, Karachi, Egypt, ISNA, Muslim World League and more. You can pick another one, and later Asr (Hanafi).
-- **A notification** when it is time to pray, or a while before, for example 10 and 5 minutes. You choose with the bell.
-- **On Android** also a Hijri calendar with Ramadan and Eid, and a compass to the Qibla.
-- **Small**: a widget on the desktop in Windows, the menu bar on Mac, a little window on Linux that folds to just the countdown.
-- **Private**: no account, no ads, no tracking. It only goes online to ask GitHub for a new version.
-- **22 languages**, with the names of countries and larger cities too: Arabic, Bengali, Bosnian, Chinese, Dutch, English, French, German, Hindi, Indonesian, Italian, Malay, Persian, Polish, Portuguese, Russian, Somali, Spanish, Swedish, Turkish, Albanian and Urdu. Arabic, Persian and Urdu are shown from right to left.
+## On your phone
 
-<p align="center"><img src="docs/languages.png" alt="The app in Arabic, Turkish, Russian and French"></p>
-
-<p align="center"><img src="docs/windows.png" width="46%" alt="On the Windows desktop"> <img src="docs/mac.png" width="46%" alt="On Mac"></p>
 <p align="center"><img src="docs/android.png" alt="On Android: the times in dark and light, the Hijri calendar, the Qibla, the notifications"></p>
-<p align="center"><img src="docs/linux.png" alt="On Linux: choose a country, choose a city, and see the times"></p>
 
-## About the times
+The Android app also has a **Hijri calendar** with Ramadan, Eid and other special days, a **Qibla compass**, light and dark, and a widget for the home screen. You choose which prayers to be told about.
 
-The times are **calculated** from the position of the sun. Your mosque may use its own timetable and differ by some minutes. If it does, follow your mosque.
+## On your computer
 
-- **Where they come from:** the published angles of the authorities and organisations that Muslims already use: Umm al-Qura (Makkah), Muslim World League, Diyanet (Türkiye), the Egyptian General Authority, the University of Islamic Sciences in Karachi, ISNA (North America), JAKIM (Malaysia) and more, 19 methods in all.
-- **Automatic** picks the one that is usual in the country you choose, and its name is shown in the settings. You can always choose another one, and later Asr (Hanafi).
-- **Not 100 % exact:** methods differ, mostly for Fajr and Isha, and the times have not been compared with an official timetable in every country. **Please [tell me](https://github.com/Dazfasta/prayer-times/issues) if your city is wrong**, and by how much.
+<p align="center"><img src="docs/windows.png" width="49%" alt="On the Windows desktop"> <img src="docs/mac.png" width="49%" alt="On Mac"></p>
+
+On **Windows** it lies on the desktop, on **Mac** it lives in the menu bar, and on **Linux** it is a little window. It folds up to just the countdown when you want even less.
+
+## In your language
+
+<p align="center"><img src="docs/languages.png" alt="The app in Arabic, Turkish, Indonesian and French"></p>
+
+Albanian, Arabic, Bengali, Bosnian, Chinese, Dutch, English, French, German, Hindi, Indonesian, Italian, Malay, Persian, Polish, Portuguese, Russian, Somali, Spanish, Swedish, Turkish and Urdu.
+
+## Where the times come from
+
+The times are **calculated** from the position of the sun in your city, with the published angles of the authorities that Muslims already use.
+
+| Where | Method |
+|:--|:--|
+| Most countries, for example in Europe | Muslim World League |
+| Saudi Arabia | Umm al-Qura, Makkah |
+| Türkiye | Diyanet |
+| Egypt | Egyptian General Authority |
+| Pakistan, India, Bangladesh | University of Islamic Sciences, Karachi |
+| North America | ISNA |
+| Malaysia | JAKIM |
+
+There are 19 in all. The one in use is shown in the settings, and you can change it there.
+
+> [!NOTE]
+> **No calculation is 100 % exact for everyone.** Methods differ, mostly for Fajr and Isha, and your mosque may use its own timetable that differs by some minutes. If it does, follow your mosque. The dates in the Hijri calendar are calculated too, and the moon decides.
+
+Is your city wrong? Please [tell me](https://github.com/Dazfasta/prayer-times/issues), and by how much.
+
+<details>
+<summary><b>Light nights, midnight sun and polar night</b></summary>
+<br>
+
 - **Light nights:** where the sky never gets dark enough, Fajr and Isha are at most a part of the night from sunrise and sunset (the angle divided by 60).
 - **Midnight sun and polar night:** the times follow the nearest latitude where the sun rises and sets that day. The app tells you when it does this.
 
+</details>
+
+## Installing
+
+The app is free and not signed, so Windows and Mac ask you the first time.
+
+| System | What to do |
+|:--|:--|
+| **Windows 10 / 11** | Open [PrayerTimes.exe](https://github.com/Dazfasta/prayer-times/releases/latest/download/PrayerTimes.exe). It is one file, nothing to install. If it says "Windows protected your PC", press *More info*, then *Run anyway*. |
+| **Android 8 or newer** | Open [PrayerTimes.apk](https://github.com/Dazfasta/prayer-times/releases/latest/download/PrayerTimes.apk) on the phone and allow the browser to install it. |
+| **macOS 13 or newer** | Open [PrayerTimes.dmg](https://github.com/Dazfasta/prayer-times/releases/latest/download/PrayerTimes.dmg) and drag the app to Applications. Open it once, then go to *System Settings → Privacy & Security* and press *Open Anyway*. Apple silicon and Intel. |
+| **Ubuntu 24.04+, Debian 13+, Mint 22+** | The `.deb` on the [release page](https://github.com/Dazfasta/prayer-times/releases/latest). |
+| **Fedora, openSUSE** | The `.rpm` on the [release page](https://github.com/Dazfasta/prayer-times/releases/latest). |
+| **Arch and others** | `git clone https://github.com/Dazfasta/prayer-times && ./prayer-times/install.sh` |
+
 ## How it is made
 
-The ideas, the design choices and the testing are mine. The code is written with AI (Claude): Python and GTK 4 on Linux, C# on Windows, Swift on Mac. The three versions are checked against the same 3,000 times at every change.
-
-The city list comes from [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), shortened and with some names changed.
+The ideas, the design choices and the testing are mine. The code is written with AI (Claude): Python and GTK 4 on Linux, C# on Windows, Swift on Mac and Java on Android. All four are checked against the same 3,000 times.
 
 The translations are made with AI too, and have not been read by a native speaker of every language. If something sounds wrong, please [say so](https://github.com/Dazfasta/prayer-times/issues); all the words are in [one file](tools/words.txt).
 
+The city list comes from [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), shortened and with some names changed.
+
 ## Support
 
-If it is useful to you: <a href="https://ko-fi.com/dazfasta">Ko-fi</a>, or a ⭐ so that others find it.
+If it is useful to you: <a href="https://ko-fi.com/dazfasta">a gift on Ko-fi</a>, or a ⭐ so that others find it.
 
-Also by me: [Hypermouse](https://github.com/Dazfasta/hypermouse) (mouse buttons) and [Dayscape](https://github.com/Dazfasta/dayscape) (wallpapers that follow the sun).
+Also from me: [Hypermouse](https://github.com/Dazfasta/hypermouse) (mouse buttons) and [Dayscape](https://github.com/Dazfasta/dayscape) (wallpapers that follow the sun, like the one in the pictures).
 
-## License
-
-[GPL-3.0-or-later](LICENSE)
+Licensed under the [GPL-3.0-or-later](LICENSE).
