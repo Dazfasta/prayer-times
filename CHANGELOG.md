@@ -2,7 +2,7 @@
 
 ## Android 0.2.11
 
-- The notifications say it in a few different ways, never the same twice in a row
+- The notifications say it in a few different ways, never the same twice in a row, and always with the prayer first
 
 ## Android 0.2.10 – 2026-12-24
 

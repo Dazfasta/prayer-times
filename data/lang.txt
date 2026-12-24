@@ -77,11 +77,9 @@ The new moon has been sighted
 Ramadan begins tomorrow
 It is Eid tomorrow
 {0} has begun
-The time for {0} has come
-It is now {0}
-The time for {0} has begun
+{0} time has come
+{0} is now
 {0} begins in {1} minutes
-{1} minutes left until {0}
 @ar|العربية|rtl|ص|م|{0}، {1} {2}|الاثنين,الثلاثاء,الأربعاء,الخميس,الجمعة,السبت,الأحد|يناير,فبراير,مارس,أبريل,مايو,يونيو,يوليو,أغسطس,سبتمبر,أكتوبر,نوفمبر,ديسمبر
 مواقيت الصلاة
 الفجر
@@ -160,12 +158,10 @@ The time for {0} has begun
 تم رؤية هلال الشهر الجديد
 يبدأ رمضان غدًا
 العيد غدًا
-دخل وقت {0}
-حضر وقت {0}
-الآن وقت {0}
-بدأ وقت {0}
-يدخل وقت {0} بعد {1} دقيقة
-بقي {1} دقيقة على {0}
+{0}: دخل الوقت
+{0}: حان الوقت
+{0}: بدأ الوقت
+{0} يدخل بعد {1} دقيقة
 @bn|বাংলা|ltr|AM|PM|{0}, {1} {2}|সোমবার,মঙ্গলবার,বুধবার,বৃহস্পতিবার,শুক্রবার,শনিবার,রবিবার|জানুয়ারি,ফেব্রুয়ারি,মার্চ,এপ্রিল,মে,জুন,জুলাই,আগস্ট,সেপ্টেম্বর,অক্টোবর,নভেম্বর,ডিসেম্বর
 নামাজের সময়
 ফজর
@@ -223,7 +219,7 @@ The time for {0} has begun
 অ্যাপটি বিনামূল্যে। আপনার সহায়তা এটিকে উন্নত করে।
 প্রতিটি নামাজের আগে মনে করিয়ে দিন
 কত মিনিট আগে, যেমন 10, 5। না চাইলে খালি রাখুন।
-{1} মিনিট পর {0}
+{0}: {1} মিনিট পর
 সংরক্ষণ
 শুনুন
 নোটিফিকেশন চালু করুন
@@ -246,10 +242,8 @@ The time for {0} has begun
 আগামীকাল ঈদ
 {0} শুরু হয়েছে
 {0} নামাজের ওয়াক্ত হয়েছে
-এখন {0} নামাজের সময়
 {0} নামাজের সময় শুরু হয়েছে
-{1} মিনিট পর {0} শুরু
-{0} শুরু হতে {1} মিনিট বাকি
+{0} শুরু হবে {1} মিনিট পর
 @bs|Bosanski|ltr|a. m.|p. m.|{0}, {1}. {2}|ponedjeljak,utorak,srijeda,četvrtak,petak,subota,nedjelja|januar,februar,mart,april,maj,juni,juli,august,septembar,oktobar,novembar,decembar
 Vrijeme namaza
 Zora
@@ -328,12 +322,10 @@ Hidžretski datum
 Mlađak je viđen
 Ramazan počinje sutra
 Sutra je Bajram
-Počelo je vrijeme: {0}
-Došlo je vrijeme: {0}
-Sada je {0}
-Ušlo je vrijeme: {0}
+{0}: vrijeme je nastupilo
+{0}: počelo je vrijeme
+{0}: došlo je vrijeme
 {0} počinje za {1} min
-Još {1} min do: {0}
 @de|Deutsch|ltr|AM|PM|{0}, {1}. {2}|Montag,Dienstag,Mittwoch,Donnerstag,Freitag,Samstag,Sonntag|Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember
 Gebetszeiten
 Fadschr
@@ -413,11 +405,9 @@ Der Neumond wurde gesichtet
 Ramadan beginnt morgen
 Morgen ist Eid
 {0} hat begonnen
-Die Zeit für {0} ist gekommen
-Jetzt ist {0}
-Die Zeit für {0} hat begonnen
+{0} ist eingetreten
+{0} ist jetzt
 {0} beginnt in {1} Minuten
-Noch {1} Minuten bis {0}
 @es|Español|ltr|a. m.|p. m.|{0}, {1} de {2}|lunes,martes,miércoles,jueves,viernes,sábado,domingo|enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre
 Horarios de oración
 Fayr
@@ -497,11 +487,9 @@ Se ha avistado la luna nueva
 Ramadán empieza mañana
 Mañana es el Eid
 {0} ha comenzado
-Ha llegado la hora de {0}
-Ahora es {0}
-El tiempo de {0} ha comenzado
+{0} ha llegado
+{0} es ahora
 {0} comienza en {1} minutos
-Faltan {1} minutos para {0}
 @fa|فارسی|rtl|ق.ظ.|ب.ظ.|{0} {1} {2}|دوشنبه,سه‌شنبه,چهارشنبه,پنجشنبه,جمعه,شنبه,یکشنبه|ژانویه,فوریه,مارس,آوریل,مه,ژوئن,ژوئیه,اوت,سپتامبر,اکتبر,نوامبر,دسامبر
 اوقات نماز
 صبح
@@ -580,12 +568,10 @@ Faltan {1} minutos para {0}
 هلال ماه نو رؤیت شد
 رمضان فردا آغاز می‌شود
 فردا عید است
-وقت {0} فرا رسید
-وقت {0} رسیده است
-اکنون وقت {0} است
-وقت {0} آغاز شد
-وقت {0} تا {1} دقیقهٔ دیگر آغاز می‌شود
-{1} دقیقه تا {0} مانده است
+{0}: وقت نماز فرا رسید
+{0}: وقت نماز رسیده است
+{0}: وقت نماز آغاز شد
+{0} تا {1} دقیقهٔ دیگر آغاز می‌شود
 @fr|Français|ltr|AM|PM|{0} {1} {2}|lundi,mardi,mercredi,jeudi,vendredi,samedi,dimanche|janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre
 Heures de prière
 Fajr
@@ -664,12 +650,10 @@ Date hégirienne
 Le croissant de lune a été observé
 Le Ramadan commence demain
 Demain, c’est l’Aïd
-L’heure de {0} a commencé
-L’heure de {0} est arrivée
-C’est maintenant {0}
-Le temps de {0} a commencé
+{0} a commencé
+{0} : c’est l’heure
+{0}, c’est maintenant
 {0} commence dans {1} minutes
-Encore {1} minutes avant {0}
 @hi|हिन्दी|ltr|am|pm|{0}, {1} {2}|सोमवार,मंगलवार,बुधवार,गुरुवार,शुक्रवार,शनिवार,रविवार|जनवरी,फ़रवरी,मार्च,अप्रैल,मई,जून,जुलाई,अगस्त,सितंबर,अक्टूबर,नवंबर,दिसंबर
 नमाज़ का समय
 फ़ज्र
@@ -727,7 +711,7 @@ Encore {1} minutes avant {0}
 ऐप मुफ़्त है। आपका सहयोग इसे बेहतर बनाता है।
 हर नमाज़ से पहले याद दिलाएँ
 कितने मिनट पहले, जैसे 10, 5। न चाहिए तो खाली छोड़ें।
-{1} मिनट में {0}
+{0}: {1} मिनट में
 सहेजें
 सुनें
 सूचनाएँ चालू करें
@@ -750,10 +734,8 @@ Encore {1} minutes avant {0}
 कल ईद है
 {0} का समय शुरू हो गया है
 {0} का समय आ गया है
-अब {0} का समय है
 {0} का वक़्त हो गया है
 {0} का समय {1} मिनट में शुरू होगा
-{0} में {1} मिनट बाकी हैं
 @id|Bahasa Indonesia|ltr|AM|PM|{0}, {1} {2}|Senin,Selasa,Rabu,Kamis,Jumat,Sabtu,Minggu|Januari,Februari,Maret,April,Mei,Juni,Juli,Agustus,September,Oktober,November,Desember
 Waktu Salat
 Subuh
@@ -832,12 +814,10 @@ Tanggal Hijriah
 Hilal telah terlihat
 Ramadan dimulai besok
 Besok Idulfitri
-Waktu {0} telah masuk
-Waktu {0} telah tiba
-Sekarang waktu {0}
-Waktu {0} telah dimulai
-Waktu {0} masuk dalam {1} menit
-{1} menit lagi menuju {0}
+{0} telah masuk
+{0} telah tiba
+{0} telah dimulai
+{0} masuk dalam {1} menit
 @it|Italiano|ltr|AM|PM|{0} {1} {2}|lunedì,martedì,mercoledì,giovedì,venerdì,sabato,domenica|gennaio,febbraio,marzo,aprile,maggio,giugno,luglio,agosto,settembre,ottobre,novembre,dicembre
 Orari di preghiera
 Fajr
@@ -917,11 +897,9 @@ La luna nuova è stata avvistata
 Il Ramadan inizia domani
 Domani è Eid
 {0} è iniziata
-È arrivata l’ora di {0}
-Adesso è {0}
-Il tempo di {0} è iniziato
+{0} è arrivata
+{0} è adesso
 {0} inizia tra {1} minuti
-Mancano {1} minuti a {0}
 @ms|Bahasa Melayu|ltr|PG|PTG|{0}, {1} {2}|Isnin,Selasa,Rabu,Khamis,Jumaat,Sabtu,Ahad|Januari,Februari,Mac,April,Mei,Jun,Julai,Ogos,September,Oktober,November,Disember
 Waktu Solat
 Subuh
@@ -1000,12 +978,10 @@ Tarikh Hijrah
 Anak bulan telah kelihatan
 Ramadan bermula esok
 Esok Hari Raya
-Waktu {0} telah masuk
-Waktu {0} telah tiba
-Sekarang waktu {0}
-Waktu {0} telah bermula
-Waktu {0} masuk dalam {1} minit
-{1} minit lagi sebelum {0}
+{0} telah masuk
+{0} telah tiba
+{0} telah bermula
+{0} masuk dalam {1} minit
 @nl|Nederlands|ltr|a.m.|p.m.|{0} {1} {2}|maandag,dinsdag,woensdag,donderdag,vrijdag,zaterdag,zondag|januari,februari,maart,april,mei,juni,juli,augustus,september,oktober,november,december
 Gebedstijden
 Fajr
@@ -1085,11 +1061,9 @@ De nieuwe maan is gezien
 Ramadan begint morgen
 Morgen is het Eid
 {0} is begonnen
-De tijd voor {0} is aangebroken
-Het is nu {0}
-De tijd voor {0} is begonnen
+{0} is aangebroken
+{0} is nu
 {0} begint over {1} minuten
-Nog {1} minuten tot {0}
 @pl|Polski|ltr|AM|PM|{0}, {1} {2}|poniedziałek,wtorek,środa,czwartek,piątek,sobota,niedziela|stycznia,lutego,marca,kwietnia,maja,czerwca,lipca,sierpnia,września,października,listopada,grudnia
 Godziny modlitw
 Fadżr
@@ -1168,12 +1142,10 @@ Data hidżry
 Zaobserwowano nowy księżyc
 Ramadan zaczyna się jutro
 Jutro jest Eid
-Rozpoczął się czas: {0}
-Nadszedł czas: {0}
-Teraz: {0}
-Pora na modlitwę: {0}
+{0}: czas się rozpoczął
+{0}: nadszedł czas
+{0}: pora na modlitwę
 {0} zaczyna się za {1} min
-Pozostało {1} min do modlitwy: {0}
 @pt|Português|ltr|AM|PM|{0}, {1} de {2}|segunda-feira,terça-feira,quarta-feira,quinta-feira,sexta-feira,sábado,domingo|janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro
 Horários de oração
 Fajr
@@ -1253,11 +1225,9 @@ A lua nova foi avistada
 O Ramadã começa amanhã
 Amanhã é o Eid
 {0} começou
-Chegou a hora de {0}
-Agora é {0}
-O tempo de {0} começou
+{0} chegou
+{0} é agora
 {0} começa em {1} minutos
-Faltam {1} minutos para {0}
 @ru|Русский|ltr|AM|PM|{0}, {1} {2}|понедельник,вторник,среда,четверг,пятница,суббота,воскресенье|января,февраля,марта,апреля,мая,июня,июля,августа,сентября,октября,ноября,декабря
 Время намаза
 Фаджр
@@ -1336,12 +1306,10 @@ Faltam {1} minutos para {0}
 Новолуние замечено
 Рамадан начинается завтра
 Завтра Ид аль-Фитр
-Время {0} началось
-Время {0} пришло
-Сейчас {0}
-Началось время намаза: {0}
+{0}: время началось
+{0}: время пришло
+{0}: время наступило
 {0} начнётся через {1} мин
-До {0} осталось {1} мин
 @so|Soomaali|ltr|GH|GD|{0}, {2} {1}|Isniin,Talaado,Arbaco,Khamiis,Jimco,Sabti,Axad|Janaayo,Febraayo,Maarso,Abriil,Maayo,Juun,Luulyo,Agosto,Sebtembar,Oktoobar,Noofeembar,Diseembar
 Waqtiyada Salaadda
 Fajar
@@ -1420,12 +1388,10 @@ Taariikhda Hijriga
 Bisha cusub waa la arkay
 Ramadaanku berri buu bilaabmayaa
 Berri waa Ciid
-Waqtigii {0} wuu galay
-Waqtigii {0} waa la gaaray
-Hadda waa {0}
-Waqtigii {0} wuu bilaabmay
+{0}: waqtigii wuu galay
+{0}: waqtigii waa la gaaray
+{0}: waqtigii wuu bilaabmay
 {0} waxay gelaysaa {1} daqiiqo kadib
-{1} daqiiqo ayaa ka haray {0}
 @sq|Shqip|ltr|p.d.|m.d.|{0}, {1} {2}|e hënë,e martë,e mërkurë,e enjte,e premte,e shtunë,e diel|janar,shkurt,mars,prill,maj,qershor,korrik,gusht,shtator,tetor,nëntor,dhjetor
 Kohët e namazit
 Sabahu
@@ -1504,12 +1470,10 @@ Data hixhri
 Hëna e re është parë
 Ramazani fillon nesër
 Nesër është Bajrami
-Ka filluar koha: {0}
-Ka ardhur koha: {0}
-Tani është {0}
-Koha e namazit filloi: {0}
+{0}: hyri koha
+{0}: filloi koha
+{0}: erdhi koha
 {0} fillon për {1} minuta
-Edhe {1} minuta deri: {0}
 @sv|Svenska|ltr|fm|em|{0} {1} {2}|måndag,tisdag,onsdag,torsdag,fredag,lördag,söndag|januari,februari,mars,april,maj,juni,juli,augusti,september,oktober,november,december
 Bönetider
 Fajr
@@ -1591,9 +1555,7 @@ Det är Eid i morgon
 {0} har gått in
 {0} har inträtt
 {0} har inträffat
-Tiden för {0} har börjat
 {0} går in om {1} minuter
-{1} minuter kvar till {0}
 @tr|Türkçe|ltr|ÖÖ|ÖS|{1} {2} {0}|Pazartesi,Salı,Çarşamba,Perşembe,Cuma,Cumartesi,Pazar|Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık
 Namaz Vakitleri
 İmsak
@@ -1651,7 +1613,7 @@ Bağış yap
 Uygulama ücretsizdir. Desteğiniz gelişmesine yardımcı olur.
 Her namazdan önce hatırlatma
 Kaç dakika önce, örneğin 10, 5. İstemiyorsan boş bırak.
-{1} dk sonra {0}
+{0}: {1} dk sonra
 Kaydet
 Dinle
 Bildirimleri aç
@@ -1672,12 +1634,10 @@ Hicri tarih
 Hilal görüldü
 Ramazan yarın başlıyor
 Yarın bayram
+{0} vakti girdi
 {0} vakti geldi
 {0} vakti başladı
-Şimdi {0} vakti
-{0} vakti girmiştir
 {0} vaktine {1} dakika var
-{0} vaktine {1} dakika kaldı
 @ur|اردو|rtl|AM|PM|{0}، {1} {2}|پیر,منگل,بدھ,جمعرات,جمعہ,ہفتہ,اتوار|جنوری,فروری,مارچ,اپریل,مئی,جون,جولائی,اگست,ستمبر,اکتوبر,نومبر,دسمبر
 نماز کے اوقات
 فجر
@@ -1735,7 +1695,7 @@ Yarın bayram
 ایپ مفت ہے۔ آپ کا تعاون اسے بہتر بناتا ہے۔
 ہر نماز سے پہلے یاد دہانی
 کتنے منٹ پہلے، مثلاً 10, 5۔ نہ چاہیے تو خالی چھوڑ دیں۔
-{1} منٹ میں {0}
+{0}: {1} منٹ میں
 محفوظ کریں
 سنیں
 اطلاعات آن کریں
@@ -1758,10 +1718,8 @@ Yarın bayram
 کل عید ہے
 {0} کا وقت شروع ہو گیا ہے
 {0} کا وقت آ گیا ہے
-اب {0} کا وقت ہے
 {0} کا وقت داخل ہو گیا ہے
 {0} کا وقت {1} منٹ میں شروع ہوگا
-{0} میں {1} منٹ باقی ہیں
 @zh|中文|ltr|上午|下午|{2}月{1}日{0}|星期一,星期二,星期三,星期四,星期五,星期六,星期日|1,2,3,4,5,6,7,8,9,10,11,12
 礼拜时间
 晨礼
@@ -1819,7 +1777,7 @@ Yarın bayram
 本应用免费，您的捐赠有助于它不断改进。
 每次礼拜前提醒
 提前多少分钟，例如 10, 5。留空表示不提醒。
-{1} 分钟后{0}
+{0}：{1} 分钟后
 保存
 试听
 打开通知
@@ -1840,9 +1798,7 @@ Yarın bayram
 新月已现
 斋月明天开始
 明天是开斋节
+{0}时间到了
 {0}已开始
 {0}时间已到
-现在是{0}时间
-{0}时间已开始
 {0}将在 {1} 分钟后开始
-距离{0}还有 {1} 分钟
