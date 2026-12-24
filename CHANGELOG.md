@@ -1,5 +1,9 @@
 # Changelog
 
+## Android 0.2.9 – 2026-12-24
+
+- Swiping goes to tomorrow and back, no further
+
 ## Android 0.2.8 – 2026-12-24
 
 - **Choose which prayers** you want a notification for

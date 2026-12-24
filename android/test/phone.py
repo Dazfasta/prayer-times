@@ -72,7 +72,7 @@ print("compass on:", PKG in sh("dumpsys", "sensorservice"))
 subprocess.run(["adb", "emu", "sensor", "set", "magnetic-field", "-13:-17:-43"]); time.sleep(3); shot("56-qibla-vriden"); sh("input", "keyevent", "4"); time.sleep(1)
 sh("cmd", "uimode", "night", "yes"); time.sleep(3); sh("input", "tap", "540", str(2400 - 63 - 90)); time.sleep(3); shot("57-qibla-mork")
 sh("input", "tap", "900", str(2400 - 63 - 90)); time.sleep(2); shot("58-donera"); sh("input", "keyevent", "4"); time.sleep(1); sh("input", "swipe", "900", "1300", "200", "1310", "150"); time.sleep(1.5); shot("60-imorgon")
-sh("input", "swipe", "900", "1300", "200", "1310", "150"); time.sleep(1.5); shot("61-dag2"); sh("input", "keyevent", "4"); time.sleep(1.5); shot("62-idag")
+sh("input", "swipe", "900", "1300", "200", "1310", "150"); time.sleep(1.5); shot("61-stannar"); sh("input", "swipe", "200", "1300", "900", "1310", "150"); time.sleep(1.5); shot("62-idag")
 tap("Notis"); sh("input", "tap", *next((str((n[2] + n[4]) // 2), str((n[3] + n[5]) // 2)) for n in nodes() if n[0] == "Asr")); time.sleep(1); shot("63-val"); sh("input", "keyevent", "4"); time.sleep(1)
 tap("Inställningar"); tap("Hijri-datum"); shot("64-hijri"); sh("input", "keyevent", "4"); time.sleep(1)
 for d, n in (("021012002027.00", "65-ramadan-iftar"), ("021020002027.00", "66-ramadan-kvall")):

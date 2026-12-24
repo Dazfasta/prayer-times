@@ -157,8 +157,8 @@ public final class MainActivity extends Activity {
             ImageView back = button(R.drawable.down, "Back", v -> go(-1)), on1 = button(R.drawable.down, "Show more", v -> go(1)); back.setRotation(s.w.rtl ? -90 : 90); on1.setRotation(s.w.rtl ? 90 : -90);
             back.setVisibility(day > 0 ? View.VISIBLE : View.INVISIBLE); on1.setVisibility(day < LAST ? View.VISIBLE : View.INVISIBLE); dates.addView(back, size(44, 44)); dates.addView(on1, size(44, 44)); top.addView(dates);
             watch = null; fast = null;
-            if (day > 0) {                                      // another day: its name, and a press goes back to today
-                String n = day == 1 ? android.icu.text.RelativeDateTimeFormatter.getInstance(new android.icu.util.ULocale(s.w.code)).format(android.icu.text.RelativeDateTimeFormatter.Direction.NEXT, android.icu.text.RelativeDateTimeFormatter.AbsoluteUnit.DAY) : s.w.weekday(date);
+            if (day > 0) {                                      // tomorrow: a press goes back to today
+                String n = android.icu.text.RelativeDateTimeFormatter.getInstance(new android.icu.util.ULocale(s.w.code)).format(android.icu.text.RelativeDateTimeFormatter.Direction.NEXT, android.icu.text.RelativeDateTimeFormatter.AbsoluteUnit.DAY);
                 TextView b = big(ACCENT); b.setAutoSizeTextTypeUniformWithConfiguration(20, 42, 1, android.util.TypedValue.COMPLEX_UNIT_SP); b.setText(n.substring(0, 1).toUpperCase(new Locale(s.w.code)) + n.substring(1)); b.setOnClickListener(v -> go(-day));
                 LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, dp(64)); p.topMargin = dp(12); top.addView(b, p);
             } else {
@@ -195,8 +195,8 @@ public final class MainActivity extends Activity {
         all.setOnApplyWindowInsetsListener((x, i) -> { inset(x, i); return i; }); setContentView(all);
         if (s.hasCity() && tab == 0 && day == 0) tick();
     }
-    // ---------------------------------------------------------------- other days: swipe, or the arrows
-    private static final int LAST = 30; private int day; private float x0, y0; private TextView fast; private long fastAt;
+    // ---------------------------------------------------------------- tomorrow: swipe, or the arrow
+    private static final int LAST = 1; private int day; private float x0, y0; private TextView fast; private long fastAt;
     private void go(int days) {
         int to = Math.max(0, Math.min(LAST, day + days)); if (to == day) return;
         float from = (to > day) == s.w.rtl ? -dp(48) : dp(48); day = to; draw();
