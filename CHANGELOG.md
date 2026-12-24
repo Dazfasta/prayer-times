@@ -1,5 +1,9 @@
 # Changelog
 
+## Android 0.2.11
+
+- The notifications say it in a few different ways, never the same twice in a row
+
 ## Android 0.2.10 – 2026-12-24
 
 - Ramadan and Eid: only the word that it begins tomorrow, and the date. No countdown of their own

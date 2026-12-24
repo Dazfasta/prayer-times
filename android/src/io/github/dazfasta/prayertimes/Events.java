@@ -60,9 +60,14 @@ public final class Events extends BroadcastReceiver {
         else if (exact) a.setExactAndAllowWhileIdle(type, when * 1000, p); else a.setAndAllowWhileIdle(type, when * 1000, p);
     }
 
+    /** The same thing said in a few ways. */
+    static final String[] BEGINS = {"It is time for {0}", "{0} has begun", "The time for {0} has come", "It is now {0}", "The time for {0} has begun"}, BEFORE = {"{0} in {1} min", "{0} begins in {1} minutes", "{1} minutes left until {0}"};
     static void show(Store s, Store.Tell t) {
         String name = s.w.t(Times.NAMES[t.prayer]);
-        show(s, t.before == 0 ? s.w.t("It is time for {0}", name) : s.w.t("{0} in {1} min", name, t.before), t.before == 0 ? s.city() : s.city() + ", " + s.clock(t.at));
+        String[] ways = t.before == 0 ? BEGINS : BEFORE; int last = s.p.getInt("said" + ways.length, -1), i = t.before == 1 ? 0 : new java.util.Random().nextInt(ways.length);
+        if (i == last && t.before != 1) i = (i + 1) % ways.length;      // never the same twice in a row
+        s.p.edit().putInt("said" + ways.length, i).apply();
+        show(s, s.w.t(ways[i], name, t.before), t.before == 0 ? s.city() : s.city() + ", " + s.clock(t.at));
     }
     static void show(Store s, String title, String text) { show(s, 1, title, text); }
     private static void show(Store s, int id, String title, String text) {

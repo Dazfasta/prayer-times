@@ -48,7 +48,7 @@ at("122312322026.57"); sh("am", "broadcast", "-a", "android.intent.action.TIME_S
 print("10 before:", re.findall(r"android.title=String \((.*?)\)", sh("dumpsys", "notification", "--noredact")))
 at("122312422026.57"); sh("am", "broadcast", "-a", "android.intent.action.TIME_SET"); time.sleep(7); shot("12-gar-in")
 n = re.findall(r"android.title=String \((.*?)\)", sh("dumpsys", "notification", "--noredact")); print("begins:", n)
-if not any("dags" in x for x in n): bad.append("notification")
+if not any("Asr" in x and not re.search(r"\d", x) for x in n): bad.append("notification")
 time.sleep(20)
 pid = sh("pidof", PKG).strip(); print("pid", pid)
 if pid:
