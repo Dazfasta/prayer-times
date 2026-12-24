@@ -19,6 +19,14 @@ final class Hijri {
     LocalDate start(int year) { return knowsStart(year) ? LocalDate.ofEpochDay(start) : first(year, 9).plusDays(1); }
     LocalDate end(int year) { return knowsEnd(year) ? LocalDate.ofEpochDay(end) : start(year).plusDays(30); }
 
+    /** The first day of any month, for the calendar: worked out, but with what the moon has decided. */
+    LocalDate begin(int year, int month) {
+        LocalDate d = first(year, month);
+        if (month == 9 && knowsStart(year)) return start(year);
+        if (month == 10 && knowsEnd(year)) return end(year);
+        return d;
+    }
+
     /** {day, month, year} */
     int[] of(LocalDate d) {
         HijrahDate h = HijrahDate.from(d.plusDays(move)); int y = h.get(ChronoField.YEAR), m = h.get(ChronoField.MONTH_OF_YEAR);

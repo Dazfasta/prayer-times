@@ -13,6 +13,9 @@ final class Check {
             java.time.chrono.HijrahDate x = java.time.chrono.HijrahDate.from(d); int[] o = h.of(d); int m = x.get(java.time.temporal.ChronoField.MONTH_OF_YEAR);
             if ((m < 8 || m > 10) && (o[0] != x.get(java.time.temporal.ChronoField.DAY_OF_MONTH) || o[1] != m) || o[1] == 9 && m == 8) { if (bad++ < 5) System.out.println("hijri " + d); }
         }
+        for (int y = 1447; y < 1468; y++) for (int m = 1; m <= 12; m++) {
+            long n = (m == 12 ? h.begin(y + 1, 1) : h.begin(y, m + 1)).toEpochDay() - h.begin(y, m).toEpochDay(); if (n < 29 || n > 30) { bad++; System.out.println("calendar " + y + " " + m); }
+        }
         LocalDate sure = h.start(1448); System.out.println("Ramadan 1448 without a word " + sure + " to " + h.end(1448));
         for (int early = 0; early < 3; early++) for (int days = 29; days < 31; days++) {
             h = new Hijri(); LocalDate b = sure.minusDays(early), e = b.plusDays(days);

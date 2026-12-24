@@ -80,6 +80,8 @@ It is Eid tomorrow
 {0} time has come
 {0} is now
 {0} begins in {1} minutes
+Calendar
+The dates are worked out. The moon decides, so a month can differ by a day.
 @ar|العربية|rtl|ص|م|{0}، {1} {2}|الاثنين,الثلاثاء,الأربعاء,الخميس,الجمعة,السبت,الأحد|يناير,فبراير,مارس,أبريل,مايو,يونيو,يوليو,أغسطس,سبتمبر,أكتوبر,نوفمبر,ديسمبر
 مواقيت الصلاة
 الفجر
@@ -162,6 +164,8 @@ It is Eid tomorrow
 {0}: حان الوقت
 {0}: بدأ الوقت
 {0} يدخل بعد {1} دقيقة
+التقويم
+التواريخ محسوبة. الهلال هو الفيصل، لذا قد يختلف الشهر بيوم.
 @bn|বাংলা|ltr|AM|PM|{0}, {1} {2}|সোমবার,মঙ্গলবার,বুধবার,বৃহস্পতিবার,শুক্রবার,শনিবার,রবিবার|জানুয়ারি,ফেব্রুয়ারি,মার্চ,এপ্রিল,মে,জুন,জুলাই,আগস্ট,সেপ্টেম্বর,অক্টোবর,নভেম্বর,ডিসেম্বর
 নামাজের সময়
 ফজর
@@ -244,6 +248,8 @@ It is Eid tomorrow
 {0} নামাজের ওয়াক্ত হয়েছে
 {0} নামাজের সময় শুরু হয়েছে
 {0} শুরু হবে {1} মিনিট পর
+ক্যালেন্ডার
+তারিখগুলো হিসাব করা। চাঁদ দেখার ওপর নির্ভর করে, তাই এক দিনের পার্থক্য হতে পারে।
 @bs|Bosanski|ltr|a. m.|p. m.|{0}, {1}. {2}|ponedjeljak,utorak,srijeda,četvrtak,petak,subota,nedjelja|januar,februar,mart,april,maj,juni,juli,august,septembar,oktobar,novembar,decembar
 Vrijeme namaza
 Zora
@@ -326,6 +332,8 @@ Sutra je Bajram
 {0}: počelo je vrijeme
 {0}: došlo je vrijeme
 {0} počinje za {1} min
+Kalendar
+Datumi su izračunati. Mlađak odlučuje, pa se mjesec može razlikovati za dan.
 @de|Deutsch|ltr|AM|PM|{0}, {1}. {2}|Montag,Dienstag,Mittwoch,Donnerstag,Freitag,Samstag,Sonntag|Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember
 Gebetszeiten
 Fadschr
@@ -408,6 +416,8 @@ Morgen ist Eid
 {0} ist eingetreten
 {0} ist jetzt
 {0} beginnt in {1} Minuten
+Kalender
+Die Daten sind berechnet. Der Mond entscheidet, ein Monat kann um einen Tag abweichen.
 @es|Español|ltr|a. m.|p. m.|{0}, {1} de {2}|lunes,martes,miércoles,jueves,viernes,sábado,domingo|enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre
 Horarios de oración
 Fayr
@@ -490,6 +500,8 @@ Mañana es el Eid
 {0} ha llegado
 {0} es ahora
 {0} comienza en {1} minutos
+Calendario
+Las fechas están calculadas. La luna decide, así que un mes puede variar un día.
 @fa|فارسی|rtl|ق.ظ.|ب.ظ.|{0} {1} {2}|دوشنبه,سه‌شنبه,چهارشنبه,پنجشنبه,جمعه,شنبه,یکشنبه|ژانویه,فوریه,مارس,آوریل,مه,ژوئن,ژوئیه,اوت,سپتامبر,اکتبر,نوامبر,دسامبر
 اوقات نماز
 صبح
@@ -572,6 +584,8 @@ Mañana es el Eid
 {0}: وقت نماز رسیده است
 {0}: وقت نماز آغاز شد
 {0} تا {1} دقیقهٔ دیگر آغاز می‌شود
+تقویم
+تاریخ‌ها محاسبه شده‌اند. رؤیت ماه ملاک است، پس ممکن است یک روز تفاوت باشد.
 @fr|Français|ltr|AM|PM|{0} {1} {2}|lundi,mardi,mercredi,jeudi,vendredi,samedi,dimanche|janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre
 Heures de prière
 Fajr
@@ -654,6 +668,8 @@ Demain, c’est l’Aïd
 {0} : c’est l’heure
 {0}, c’est maintenant
 {0} commence dans {1} minutes
+Calendrier
+Les dates sont calculées. La lune décide : un mois peut différer d’un jour.
 @hi|हिन्दी|ltr|am|pm|{0}, {1} {2}|सोमवार,मंगलवार,बुधवार,गुरुवार,शुक्रवार,शनिवार,रविवार|जनवरी,फ़रवरी,मार्च,अप्रैल,मई,जून,जुलाई,अगस्त,सितंबर,अक्टूबर,नवंबर,दिसंबर
 नमाज़ का समय
 फ़ज्र
@@ -736,6 +752,8 @@ Demain, c’est l’Aïd
 {0} का समय आ गया है
 {0} का वक़्त हो गया है
 {0} का समय {1} मिनट में शुरू होगा
+कैलेंडर
+तारीख़ें गणना से हैं। फ़ैसला चाँद से होता है, इसलिए एक दिन का फ़र्क़ हो सकता है।
 @id|Bahasa Indonesia|ltr|AM|PM|{0}, {1} {2}|Senin,Selasa,Rabu,Kamis,Jumat,Sabtu,Minggu|Januari,Februari,Maret,April,Mei,Juni,Juli,Agustus,September,Oktober,November,Desember
 Waktu Salat
 Subuh
@@ -818,6 +836,8 @@ Besok Idulfitri
 {0} telah tiba
 {0} telah dimulai
 {0} masuk dalam {1} menit
+Kalender
+Tanggal dihitung. Hilal yang menentukan, jadi bulan bisa berbeda satu hari.
 @it|Italiano|ltr|AM|PM|{0} {1} {2}|lunedì,martedì,mercoledì,giovedì,venerdì,sabato,domenica|gennaio,febbraio,marzo,aprile,maggio,giugno,luglio,agosto,settembre,ottobre,novembre,dicembre
 Orari di preghiera
 Fajr
@@ -900,6 +920,8 @@ Domani è Eid
 {0} è arrivata
 {0} è adesso
 {0} inizia tra {1} minuti
+Calendario
+Le date sono calcolate. Decide la luna, quindi un mese può variare di un giorno.
 @ms|Bahasa Melayu|ltr|PG|PTG|{0}, {1} {2}|Isnin,Selasa,Rabu,Khamis,Jumaat,Sabtu,Ahad|Januari,Februari,Mac,April,Mei,Jun,Julai,Ogos,September,Oktober,November,Disember
 Waktu Solat
 Subuh
@@ -982,6 +1004,8 @@ Esok Hari Raya
 {0} telah tiba
 {0} telah bermula
 {0} masuk dalam {1} minit
+Kalendar
+Tarikh dikira. Anak bulan yang menentukan, jadi bulan boleh berbeza sehari.
 @nl|Nederlands|ltr|a.m.|p.m.|{0} {1} {2}|maandag,dinsdag,woensdag,donderdag,vrijdag,zaterdag,zondag|januari,februari,maart,april,mei,juni,juli,augustus,september,oktober,november,december
 Gebedstijden
 Fajr
@@ -1064,6 +1088,8 @@ Morgen is het Eid
 {0} is aangebroken
 {0} is nu
 {0} begint over {1} minuten
+Kalender
+De data zijn berekend. De maan beslist, dus een maand kan een dag verschillen.
 @pl|Polski|ltr|AM|PM|{0}, {1} {2}|poniedziałek,wtorek,środa,czwartek,piątek,sobota,niedziela|stycznia,lutego,marca,kwietnia,maja,czerwca,lipca,sierpnia,września,października,listopada,grudnia
 Godziny modlitw
 Fadżr
@@ -1146,6 +1172,8 @@ Jutro jest Eid
 {0}: nadszedł czas
 {0}: pora na modlitwę
 {0} zaczyna się za {1} min
+Kalendarz
+Daty są obliczone. Decyduje księżyc, więc miesiąc może różnić się o dzień.
 @pt|Português|ltr|AM|PM|{0}, {1} de {2}|segunda-feira,terça-feira,quarta-feira,quinta-feira,sexta-feira,sábado,domingo|janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro
 Horários de oração
 Fajr
@@ -1228,6 +1256,8 @@ Amanhã é o Eid
 {0} chegou
 {0} é agora
 {0} começa em {1} minutos
+Calendário
+As datas são calculadas. A lua decide, por isso um mês pode diferir um dia.
 @ru|Русский|ltr|AM|PM|{0}, {1} {2}|понедельник,вторник,среда,четверг,пятница,суббота,воскресенье|января,февраля,марта,апреля,мая,июня,июля,августа,сентября,октября,ноября,декабря
 Время намаза
 Фаджр
@@ -1310,6 +1340,8 @@ Amanhã é o Eid
 {0}: время пришло
 {0}: время наступило
 {0} начнётся через {1} мин
+Календарь
+Даты рассчитаны. Решает луна, поэтому месяц может отличаться на день.
 @so|Soomaali|ltr|GH|GD|{0}, {2} {1}|Isniin,Talaado,Arbaco,Khamiis,Jimco,Sabti,Axad|Janaayo,Febraayo,Maarso,Abriil,Maayo,Juun,Luulyo,Agosto,Sebtembar,Oktoobar,Noofeembar,Diseembar
 Waqtiyada Salaadda
 Fajar
@@ -1392,6 +1424,8 @@ Berri waa Ciid
 {0}: waqtigii waa la gaaray
 {0}: waqtigii wuu bilaabmay
 {0} waxay gelaysaa {1} daqiiqo kadib
+Jadwalka
+Taariikhaha waa la xisaabiyay. Bisha ayaa go’aamisa, markaa maalin baa isbeddeli karta.
 @sq|Shqip|ltr|p.d.|m.d.|{0}, {1} {2}|e hënë,e martë,e mërkurë,e enjte,e premte,e shtunë,e diel|janar,shkurt,mars,prill,maj,qershor,korrik,gusht,shtator,tetor,nëntor,dhjetor
 Kohët e namazit
 Sabahu
@@ -1474,6 +1508,8 @@ Nesër është Bajrami
 {0}: filloi koha
 {0}: erdhi koha
 {0} fillon për {1} minuta
+Kalendari
+Datat janë të llogaritura. Hëna vendos, prandaj një muaj mund të ndryshojë me një ditë.
 @sv|Svenska|ltr|fm|em|{0} {1} {2}|måndag,tisdag,onsdag,torsdag,fredag,lördag,söndag|januari,februari,mars,april,maj,juni,juli,augusti,september,oktober,november,december
 Bönetider
 Fajr
@@ -1556,6 +1592,8 @@ Det är Eid i morgon
 {0} har inträtt
 {0} har inträffat
 {0} går in om {1} minuter
+Kalender
+Datumen är uträknade. Månen avgör, så en månad kan skilja en dag.
 @tr|Türkçe|ltr|ÖÖ|ÖS|{1} {2} {0}|Pazartesi,Salı,Çarşamba,Perşembe,Cuma,Cumartesi,Pazar|Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık
 Namaz Vakitleri
 İmsak
@@ -1638,6 +1676,8 @@ Yarın bayram
 {0} vakti geldi
 {0} vakti başladı
 {0} vaktine {1} dakika var
+Takvim
+Tarihler hesaplanmıştır. Hilal belirleyicidir, bir ay bir gün farklı olabilir.
 @ur|اردو|rtl|AM|PM|{0}، {1} {2}|پیر,منگل,بدھ,جمعرات,جمعہ,ہفتہ,اتوار|جنوری,فروری,مارچ,اپریل,مئی,جون,جولائی,اگست,ستمبر,اکتوبر,نومبر,دسمبر
 نماز کے اوقات
 فجر
@@ -1720,6 +1760,8 @@ Yarın bayram
 {0} کا وقت آ گیا ہے
 {0} کا وقت داخل ہو گیا ہے
 {0} کا وقت {1} منٹ میں شروع ہوگا
+کیلنڈر
+تاریخیں حساب سے ہیں۔ فیصلہ چاند پر ہے، اس لیے مہینے میں ایک دن کا فرق ہو سکتا ہے۔
 @zh|中文|ltr|上午|下午|{2}月{1}日{0}|星期一,星期二,星期三,星期四,星期五,星期六,星期日|1,2,3,4,5,6,7,8,9,10,11,12
 礼拜时间
 晨礼
@@ -1802,3 +1844,5 @@ Yarın bayram
 {0}已开始
 {0}时间已到
 {0}将在 {1} 分钟后开始
+日历
+日期为推算结果，以新月为准，月份可能相差一天。

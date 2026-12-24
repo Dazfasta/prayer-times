@@ -92,10 +92,13 @@ final class Store {
     void hijri(Hijri h) { p.edit().putInt("hijri", h.move).putLong("fastStart", h.start).putLong("fastEnd", h.end).apply(); }
     String hijri(LocalDate d) {
         try {
-            int[] h = hijri().of(d); android.icu.util.ULocale l = new android.icu.util.ULocale(w.code + "@calendar=islamic-umalqura;numbers=latn");
-            android.icu.util.Calendar k = android.icu.util.Calendar.getInstance(android.icu.util.TimeZone.GMT_ZONE, l); k.clear(); k.set(h[2], h[1] - 1, 15, 12, 0);
-            android.icu.text.SimpleDateFormat f = new android.icu.text.SimpleDateFormat("MMMM y", l); f.setCalendar(k); return h[0] + " " + f.format(k);     // the day by itself: a month here can have a 30th that the calendar lacks
+            int[] h = hijri().of(d); return h[0] + " " + month(h[2], h[1]);     // the day by itself: a month here can have a 30th that the calendar lacks
         } catch (RuntimeException e) { return ""; }                 // outside the calendar's years
+    }
+    String month(int year, int month) {
+        android.icu.util.ULocale l = new android.icu.util.ULocale(w.code + "@calendar=islamic-umalqura;numbers=latn");
+        android.icu.util.Calendar k = android.icu.util.Calendar.getInstance(android.icu.util.TimeZone.GMT_ZONE, l); k.clear(); k.set(year, month - 1, 15, 12, 0);
+        android.icu.text.SimpleDateFormat f = new android.icu.text.SimpleDateFormat("MMMM y", l); f.setCalendar(k); return f.format(k);
     }
     LocalDate today(long now) { return Instant.ofEpochSecond(now).atZone(tz()).toLocalDate(); }
     /** The day the moon decides about now: tomorrow after Maghrib, otherwise today. */
