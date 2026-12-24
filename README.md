@@ -41,7 +41,9 @@ The app is not signed, so the first time:
 
 The times are **calculated** from the position of the sun. Your mosque may use its own timetable and differ by some minutes. If it does, follow your mosque.
 
-- With the Muslim World League method, the times were compared with [islam.nu](https://www.islam.nu/bonetider/) for six Swedish cities on 550 days in winter and summer. Most were the same and none differed by more than two minutes. Other methods follow their published angles and have not been compared with an official timetable yet. **Please [tell me](https://github.com/Dazfasta/prayer-times/issues) if your city is wrong**, and by how much.
+- **Where they come from:** the published angles of the authorities and organisations that Muslims already use: Umm al-Qura (Makkah), Muslim World League, Diyanet (Türkiye), the Egyptian General Authority, the University of Islamic Sciences in Karachi, ISNA (North America), JAKIM (Malaysia) and more, 19 methods in all.
+- **Automatic** picks the one that is usual in the country you choose, and its name is shown in the settings. You can always choose another one, and later Asr (Hanafi).
+- **Not 100 % exact:** methods differ, mostly for Fajr and Isha, and the times have not been compared with an official timetable in every country. **Please [tell me](https://github.com/Dazfasta/prayer-times/issues) if your city is wrong**, and by how much.
 - **Light nights:** where the sky never gets dark enough, Fajr and Isha are at most a part of the night from sunrise and sunset (the angle divided by 60).
 - **Midnight sun and polar night:** the times follow the nearest latitude where the sun rises and sets that day. The app tells you when it does this.
 
