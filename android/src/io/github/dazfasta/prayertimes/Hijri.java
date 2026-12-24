@@ -43,8 +43,6 @@ final class Hijri {
         if (end != 0) end = 0; else { start = answered; sure = false; }
         answered = 0;
     }
-    /** The week before, as long as nobody has seen the moon: when it probably begins. Otherwise null. */
-    LocalDate soon(LocalDate d) { int y = year(d); LocalDate s = start(y); return d.isBefore(s) && !d.isBefore(s.minusDays(7)) && !(sure && mine(y)) ? s : null; }
     /** Today is another date where you live. */
     void shift(int days) { if (Math.abs(move + days) > 3) return; move += days; if (start != 0) start -= days; if (end != 0) end -= days; answered = 0; }
 }

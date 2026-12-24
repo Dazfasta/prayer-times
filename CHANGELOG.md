@@ -2,7 +2,7 @@
 
 ## Android 0.2.9 – 2026-12-24
 
-- **Ramadan follows the moon:** the evening before, the app asks *Does Ramadan begin tomorrow?*, and after 29 days *Is it Eid tomorrow?* Answer what your mosque says. The week before it shows when it probably begins
+- **Ramadan follows the moon:** after Maghrib, when the moon has been looked for, the app asks *Does Ramadan begin tomorrow?*, and after 29 days *Is it Eid tomorrow?* Answer what your mosque says. With notifications on, the question comes as one too
 - Swiping to other days is gone: the app shows today, nothing else
 
 ## Android 0.2.8 – 2026-12-24

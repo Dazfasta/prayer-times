@@ -51,13 +51,15 @@ public final class Events extends BroadcastReceiver {
     }
 
     static void show(Store s, Store.Tell t) {
+        if (t.ask > 0) { show(s, 2, s.w.t(t.ask == 1 ? "Does Ramadan begin tomorrow?" : "Is it Eid tomorrow?"), s.city()); return; }
         String name = s.w.t(Times.NAMES[t.prayer]);
         show(s, t.before == 0 ? s.w.t("It is time for {0}", name) : s.w.t("{0} in {1} min", name, t.before), t.before == 0 ? s.city() : s.city() + ", " + s.clock(t.at));
     }
-    static void show(Store s, String title, String text) {
+    static void show(Store s, String title, String text) { show(s, 1, title, text); }
+    private static void show(Store s, int id, String title, String text) {
         NotificationManager m = s.c.getSystemService(NotificationManager.class);
         m.createNotificationChannel(new NotificationChannel(CHANNEL, s.w.t("Notification"), NotificationManager.IMPORTANCE_HIGH));
-        m.notify(1, new Notification.Builder(s.c, CHANNEL).setSmallIcon(R.drawable.moon).setColor(0xFF2EA06E).setContentTitle(title).setContentText(text)
+        m.notify(id, new Notification.Builder(s.c, CHANNEL).setSmallIcon(R.drawable.moon).setColor(0xFF2EA06E).setContentTitle(title).setContentText(text)
             .setAutoCancel(true).setShowWhen(true).setContentIntent(open(s.c)).build());
     }
     static PendingIntent open(Context c) { return PendingIntent.getActivity(c, 1, new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE); }

@@ -180,10 +180,10 @@ public final class MainActivity extends Activity {
         if (s.hasCity() && tab == 0) tick();
     }
     private TextView fast; private long fastAt;
-    /** Ramadan, a line of its own: when it probably begins, the question the evening the moon is looked for, or the countdown. The rest of the year nothing. */
+    /** Ramadan, a line of its own: the question the evening the moon is looked for, or the countdown. The rest of the year nothing. */
     private void ramadan(LinearLayout top) {
-        long now = System.currentTimeMillis() / 1000; LocalDate moon = s.moonDay(now), soon = s.soon(now); int q = s.question(now); long[] f = q == 0 ? s.fast(now) : null;
-        if (q == 0 && f == null && soon == null) return;
+        long now = System.currentTimeMillis() / 1000; LocalDate moon = s.moonDay(now); int q = s.question(now); long[] f = q == 0 ? s.fast(now) : null;
+        if (q == 0 && f == null) return;
         LinearLayout r = row(); r.setPaddingRelative(dp(14), dp(10), dp(14), dp(10)); r.setMinimumHeight(dp(56)); r.setBackgroundResource(R.drawable.field); r.addView(icon(R.drawable.moon, 22), size(30, 30));
         LinearLayout n = column(); n.setPaddingRelative(dp(10), 0, dp(6), 0); r.addView(n, new LinearLayout.LayoutParams(0, -2, 1));
         if (q > 0) {
@@ -194,10 +194,10 @@ public final class MainActivity extends Activity {
                 t.setOnClickListener(v -> { Hijri h = s.hijri(); h.answer(moon, yes); s.hijri(h); changed(); });
                 LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, -1, 1); p.setMarginEnd(dp(8)); b.addView(t, p);
             }
-        } else if (f != null) {
+        } else {
             fastAt = f[0]; n.addView(text(s.w.t(f[1] == 1 ? "Iftar" : "The fast begins"), 16, TEXT, true)); n.addView(text(s.clock(f[0]), 14, SOFT, false));
             fast = text("", 20, ACCENT, true); fast.setFontFeatureSettings("tnum"); r.addView(fast);
-        } else n.addView(text(s.w.t("Ramadan probably begins {0}", s.w.date(soon)), 16, TEXT, false));
+        }
         if (q == 0 && s.hijri().canUndo(moon)) r.setOnClickListener(v -> { Hijri h = s.hijri(); h.undo(moon); s.hijri(h); changed(); });      // pressed the wrong one: the question again
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2); p.topMargin = dp(12); top.addView(r, p);
     }

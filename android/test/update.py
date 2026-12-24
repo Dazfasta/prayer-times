@@ -13,6 +13,7 @@ for v in ("0.0.1", "0.0.2", "0.0.3"): build(v)
 class H(http.server.SimpleHTTPRequestHandler):
     def __init__(s, *a, **k): super().__init__(*a, directory="serve", **k)
 threading.Thread(target=http.server.ThreadingHTTPServer(("0.0.0.0", 8900), H).serve_forever, daemon=True).start()
+at("122312052026.00"); sh("am", "broadcast", "-a", "android.intent.action.TIME_SET"); time.sleep(2)
 offer("0.0.1"); print(subprocess.run(["adb", "install", "serve/0.0.1/PrayerTimes.apk"], capture_output=True, text=True).stdout)
 sh("cmd", "locale", "set-app-locales", PKG, "--locales", "sv-SE")
 go = lambda: (sh("am", "start", "-W", "-n", PKG + "/.MainActivity"), time.sleep(5))

@@ -82,7 +82,7 @@ final class Store {
     String next(Now n) { return w.t(n.tomorrow ? "Next: {0} tomorrow at {1}" : "Next: {0} at {1}", w.t(Times.NAMES[n.next]), clock(n.at)); }
 
     /** One notification: when, which prayer, and how many minutes before it. */
-    static final class Tell { long when, at; int prayer, before; }
+    static final class Tell { long when, at; int prayer, before, ask; }
     /** Is this prayer one of those you want to hear about? All are, from the start. */
     boolean tells(int prayer) { return !p.getString("mute", "").contains("" + prayer); }
     void tells(int prayer, boolean on) { String m = p.getString("mute", "").replace("" + prayer, ""); set("mute", on ? m : m + prayer); }
@@ -112,7 +112,6 @@ final class Store {
         } catch (RuntimeException e) { }
         return null;
     }
-    LocalDate soon(long now) { try { return hijri().soon(today(now)); } catch (RuntimeException e) { return null; } }
 
     /** Those after one moment, until the day after tomorrow, in order. */
     List<Tell> tells(long after) {
@@ -125,6 +124,10 @@ final class Store {
             for (int i = 0; i < 6; i++) if (i != 1 && tells(i)) for (int m : min) if (six[i] - m * 60L > after) {
                 Tell t = new Tell(); t.at = six[i]; t.when = t.at - m * 60L; t.prayer = i; t.before = m; out.add(t);
             }
+        }
+        for (int k = -1; k < 3; k++) {                          // the evening the moon is looked for: half an hour after Maghrib, when the mosques have said
+            LocalDate e = d.plusDays(k); int q = 0; try { q = hijri().question(e.plusDays(1)); } catch (RuntimeException x) { }
+            Tell t = new Tell(); t.at = t.when = day(e).t[4] + 1800; t.ask = q; if (q > 0 && t.when > after) out.add(t);
         }
         out.sort((a, b) -> Long.compare(a.when, b.when));
         return out;

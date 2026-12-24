@@ -75,7 +75,6 @@ Hold the phone flat. If it points wrong, move it in an 8.
 Hijri date
 Iftar
 The fast begins
-Ramadan probably begins {0}
 Does Ramadan begin tomorrow?
 Does Ramadan begin today?
 Is it Eid tomorrow?
@@ -159,7 +158,6 @@ No
 التاريخ الهجري
 الإفطار
 يبدأ الصيام
-من المتوقع أن يبدأ رمضان {0}
 هل يبدأ رمضان غدًا؟
 هل يبدأ رمضان اليوم؟
 هل العيد غدًا؟
@@ -243,7 +241,6 @@ No
 হিজরি তারিখ
 ইফতার
 রোজা শুরু
-রমজান সম্ভবত শুরু হবে {0}
 রমজান কি আগামীকাল শুরু?
 রমজান কি আজ শুরু?
 আগামীকাল কি ঈদ?
@@ -327,7 +324,6 @@ Drži telefon vodoravno. Ako pokazuje pogrešno, pomjeraj ga u obliku broja 8.
 Hidžretski datum
 Iftar
 Post počinje
-Ramazan vjerovatno počinje: {0}
 Da li Ramazan počinje sutra?
 Da li Ramazan počinje danas?
 Da li je sutra Bajram?
@@ -411,7 +407,6 @@ Halte das Handy flach. Zeigt es falsch, bewege es in einer 8.
 Hidschri-Datum
 Iftar
 Das Fasten beginnt
-Ramadan beginnt wahrscheinlich: {0}
 Beginnt Ramadan morgen?
 Beginnt Ramadan heute?
 Ist morgen Eid?
@@ -495,7 +490,6 @@ Mantén el móvil plano. Si apunta mal, muévelo en forma de 8.
 Fecha hégira
 Iftar
 Empieza el ayuno
-Ramadán empieza probablemente: {0}
 ¿Empieza Ramadán mañana?
 ¿Empieza Ramadán hoy?
 ¿Es mañana el Eid?
@@ -579,7 +573,6 @@ No
 تاریخ هجری قمری
 افطار
 آغاز روزه
-آغاز احتمالی رمضان: {0}
 آیا رمضان فردا آغاز می‌شود؟
 آیا رمضان امروز آغاز می‌شود؟
 آیا فردا عید است؟
@@ -663,7 +656,6 @@ Tenez le téléphone à plat. S'il indique mal, bougez-le en forme de 8.
 Date hégirienne
 Iftar
 Le jeûne commence
-Début probable du Ramadan : {0}
 Le Ramadan commence-t-il demain ?
 Le Ramadan commence-t-il aujourd’hui ?
 Est-ce l’Aïd demain ?
@@ -747,7 +739,6 @@ Non
 हिजरी तारीख़
 इफ़्तार
 रोज़ा शुरू
-रमज़ान की संभावित शुरुआत: {0}
 क्या रमज़ान कल शुरू है?
 क्या रमज़ान आज शुरू है?
 क्या कल ईद है?
@@ -831,7 +822,6 @@ Pegang ponsel mendatar. Jika arahnya salah, gerakkan membentuk angka 8.
 Tanggal Hijriah
 Buka puasa
 Puasa dimulai
-Ramadan kemungkinan dimulai {0}
 Apakah Ramadan dimulai besok?
 Apakah Ramadan dimulai hari ini?
 Apakah besok Idulfitri?
@@ -915,7 +905,6 @@ Tieni il telefono in piano. Se indica male, muovilo a forma di 8.
 Data islamica
 Iftar
 Inizia il digiuno
-Inizio probabile del Ramadan: {0}
 Il Ramadan inizia domani?
 Il Ramadan inizia oggi?
 Domani è Eid?
@@ -999,7 +988,6 @@ Pegang telefon mendatar. Jika arahnya salah, gerakkan dalam bentuk 8.
 Tarikh Hijrah
 Berbuka puasa
 Puasa bermula
-Ramadan mungkin bermula {0}
 Adakah Ramadan bermula esok?
 Adakah Ramadan bermula hari ini?
 Adakah esok Hari Raya?
@@ -1083,7 +1071,6 @@ Houd de telefoon plat. Wijst hij verkeerd, beweeg hem dan in een 8.
 Hijri-datum
 Iftar
 Het vasten begint
-Ramadan begint waarschijnlijk {0}
 Begint Ramadan morgen?
 Begint Ramadan vandaag?
 Is het morgen Eid?
@@ -1167,7 +1154,6 @@ Trzymaj telefon poziomo. Jeśli wskazuje źle, zatocz nim ósemkę.
 Data hidżry
 Iftar
 Początek postu
-Prawdopodobny początek ramadanu: {0}
 Czy ramadan zaczyna się jutro?
 Czy ramadan zaczyna się dzisiaj?
 Czy jutro jest Eid?
@@ -1251,7 +1237,6 @@ Segure o telemóvel na horizontal. Se apontar mal, mova-o em forma de 8.
 Data hegírica
 Iftar
 O jejum começa
-Início provável do Ramadã: {0}
 O Ramadã começa amanhã?
 O Ramadã começa hoje?
 O Eid é amanhã?
@@ -1335,7 +1320,6 @@ Não
 Дата по хиджре
 Ифтар
 Начало поста
-Рамадан, вероятно, начнётся: {0}
 Рамадан начинается завтра?
 Рамадан начинается сегодня?
 Завтра Ид аль-Фитр?
@@ -1419,7 +1403,6 @@ Taleefanka si siman u hay. Haddii uu khaldan yahay, u dhaqaaji sida 8.
 Taariikhda Hijriga
 Afurka
 Soonku wuxuu bilaabmayaa
-Ramadaanku wuxuu u badan yahay inuu bilaabmo {0}
 Ramadaanku ma berri buu bilaabmayaa?
 Ramadaanku ma maanta buu bilaabmayaa?
 Ma berri baa Ciid ah?
@@ -1503,7 +1486,6 @@ Mbaje telefonin rrafsh. Nëse tregon gabim, lëvize në formë 8.
 Data hixhri
 Iftari
 Fillon agjërimi
-Ramazani ndoshta fillon: {0}
 A fillon Ramazani nesër?
 A fillon Ramazani sot?
 A është nesër Bajrami?
@@ -1587,7 +1569,6 @@ Håll mobilen platt. Pekar den fel, rör den som en åtta.
 Hijri-datum
 Iftar
 Fastan börjar
-Ramadan börjar troligen {0}
 Börjar Ramadan i morgon?
 Börjar Ramadan i dag?
 Är det Eid i morgon?
@@ -1671,7 +1652,6 @@ Telefonu düz tut. Yanlış gösterirse 8 çizerek hareket ettir.
 Hicri tarih
 İftar
 Oruç başlıyor
-Ramazan'ın muhtemel başlangıcı: {0}
 Ramazan yarın mı başlıyor?
 Ramazan bugün mü başlıyor?
 Yarın bayram mı?
@@ -1755,7 +1735,6 @@ Hayır
 ہجری تاریخ
 افطار
 روزہ شروع
-رمضان کا متوقع آغاز: {0}
 کیا رمضان کل شروع ہے؟
 کیا رمضان آج شروع ہے؟
 کیا کل عید ہے؟
@@ -1839,7 +1818,6 @@ Hayır
 伊斯兰历日期
 开斋
 斋戒开始
-斋月预计开始：{0}
 斋月明天开始吗？
 斋月今天开始吗？
 明天是开斋节吗？
