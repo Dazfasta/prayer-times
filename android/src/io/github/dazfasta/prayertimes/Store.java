@@ -9,8 +9,6 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
-import java.time.chrono.HijrahDate;
-import java.time.temporal.ChronoField;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.TreeSet;
@@ -89,25 +87,32 @@ final class Store {
     boolean tells(int prayer) { return !p.getString("mute", "").contains("" + prayer); }
     void tells(int prayer, boolean on) { String m = p.getString("mute", "").replace("" + prayer, ""); set("mute", on ? m : m + prayer); }
 
-    // ---------------------------------------------------------------- the Hijri calendar (Umm al-Qura), moved a day if your country began the month then
-    int hijriMove() { return p.getInt("hijri", 0); }
-    private HijrahDate hijrah(LocalDate d) { return HijrahDate.from(d.plusDays(hijriMove())); }
+    // ---------------------------------------------------------------- the Hijri date and Ramadan
+    Hijri hijri() {
+        Hijri h = new Hijri(); h.move = p.getInt("hijri", 0); h.start = p.getLong("fastStart", 0); h.end = p.getLong("fastEnd", 0); h.answered = p.getLong("fastAnswered", 0); h.sure = p.getBoolean("fastSure", false); return h;
+    }
+    void hijri(Hijri h) { p.edit().putInt("hijri", h.move).putLong("fastStart", h.start).putLong("fastEnd", h.end).putLong("fastAnswered", h.answered).putBoolean("fastSure", h.sure).apply(); }
     String hijri(LocalDate d) {
         try {
-            HijrahDate h = hijrah(d); android.icu.util.ULocale l = new android.icu.util.ULocale(w.code + "@calendar=islamic-umalqura;numbers=latn");
-            android.icu.util.Calendar k = android.icu.util.Calendar.getInstance(android.icu.util.TimeZone.GMT_ZONE, l); k.clear();
-            k.set(h.get(ChronoField.YEAR), h.get(ChronoField.MONTH_OF_YEAR) - 1, h.get(ChronoField.DAY_OF_MONTH), 12, 0);
-            android.icu.text.SimpleDateFormat f = new android.icu.text.SimpleDateFormat("d MMMM y", l); f.setCalendar(k); return f.format(k);
+            int[] h = hijri().of(d); android.icu.util.ULocale l = new android.icu.util.ULocale(w.code + "@calendar=islamic-umalqura;numbers=latn");
+            android.icu.util.Calendar k = android.icu.util.Calendar.getInstance(android.icu.util.TimeZone.GMT_ZONE, l); k.clear(); k.set(h[2], h[1] - 1, 15, 12, 0);
+            android.icu.text.SimpleDateFormat f = new android.icu.text.SimpleDateFormat("MMMM y", l); f.setCalendar(k); return h[0] + " " + f.format(k);     // the day by itself: a month here can have a 30th that the calendar lacks
         } catch (RuntimeException e) { return ""; }                 // outside the calendar's years
     }
-    boolean ramadan(LocalDate d) { try { return hijrah(d).get(ChronoField.MONTH_OF_YEAR) == 9; } catch (RuntimeException e) { return false; } }
+    LocalDate today(long now) { return Instant.ofEpochSecond(now).atZone(tz()).toLocalDate(); }
+    /** The day the moon decides about now: tomorrow after Maghrib, otherwise today. */
+    LocalDate moonDay(long now) { LocalDate d = today(now); return now >= day(d).t[4] ? d.plusDays(1) : d; }
+    int question(long now) { try { return hijri().question(moonDay(now)); } catch (RuntimeException e) { return 0; } }
     /** In Ramadan: {when, 1 for iftar or 0 for the beginning of the fast}. Otherwise null. */
     long[] fast(long now) {
-        LocalDate d = Instant.ofEpochSecond(now).atZone(tz()).toLocalDate();
-        if (ramadan(d)) { long[] t = day(d).t; if (now < t[0]) return new long[]{t[0], 0}; if (now < t[4]) return new long[]{t[4], 1}; }
-        if (ramadan(d.plusDays(1)) && now >= day(d).t[4]) return new long[]{day(d.plusDays(1)).t[0], 0};
+        try {
+            LocalDate d = today(now); Hijri h = hijri(); long[] t = day(d).t;
+            if (h.ramadan(d)) { if (now < t[0]) return new long[]{t[0], 0}; if (now < t[4]) return new long[]{t[4], 1}; }
+            if (h.ramadan(d.plusDays(1)) && now >= t[4]) return new long[]{day(d.plusDays(1)).t[0], 0};
+        } catch (RuntimeException e) { }
         return null;
     }
+    LocalDate soon(long now) { try { return hijri().soon(today(now)); } catch (RuntimeException e) { return null; } }
 
     /** Those after one moment, until the day after tomorrow, in order. */
     List<Tell> tells(long after) {

@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 SDK=${ANDROID_HOME:?}; BT=$(ls -d "$SDK"/build-tools/3[5-9].*.* | grep -v rc | sort -V | tail -1); LIB=$SDK/platforms/android-36/android.jar
 V=${V:-$(cat VERSION)}; IFS=. read -r a b c <<< "$V"
 rm -rf build; mkdir -p build/{gen,classes,check,assets}
-javac -d build/check src/io/github/dazfasta/prayertimes/{Times,World}.java test/Check.java
+javac -d build/check src/io/github/dazfasta/prayertimes/{Times,World,Hijri}.java test/Check.java
 java -cp build/check io.github.dazfasta.prayertimes.Check ..
 cp -r ../data/cities.txt ../data/lang.txt ../data/names build/assets/
 "$BT/aapt2" compile --dir res -o build/res.zip

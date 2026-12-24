@@ -156,12 +156,7 @@ public final class MainActivity extends Activity {
             TextView next = text(s.next(now), 18, TEXT, false); next.setPadding(0, dp(s.watch() ? 4 : 18), 0, 0); top.addView(next);
             left = big(ACCENT);
             top.addView(left, new LinearLayout.LayoutParams(-1, dp(76)));
-            long[] f = s.fast(System.currentTimeMillis() / 1000);
-            if (f != null) {                                    // Ramadan: a line of its own
-                fastAt = f[0]; LinearLayout r = row(); r.setBackgroundResource(R.drawable.field); r.setPaddingRelative(dp(14), dp(10), dp(16), dp(10)); r.addView(icon(R.drawable.moon, 22), size(30, 30));
-                LinearLayout n = column(); n.setPaddingRelative(dp(10), 0, 0, 0); n.addView(text(s.w.t(f[1] == 1 ? "Iftar" : "The fast begins"), 16, TEXT, true)); n.addView(text(s.clock(f[0]), 14, SOFT, false)); r.addView(n, new LinearLayout.LayoutParams(0, -2, 1));
-                fast = text("", 20, ACCENT, true); fast.setFontFeatureSettings("tnum"); r.addView(fast); LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2); p.topMargin = dp(12); top.addView(r, p);
-            }
+            ramadan(top);
             LinearLayout list = page;
             if (wide) {                                         // an unfolded phone, a tablet, or on its side: two halves with the fold between them
                 LinearLayout both = row(); list = column(); top.setPaddingRelative(dp(12), 0, dp(20), 0); list.setPaddingRelative(dp(20), 0, 0, 0); both.setBaselineAligned(false);
@@ -185,6 +180,27 @@ public final class MainActivity extends Activity {
         if (s.hasCity() && tab == 0) tick();
     }
     private TextView fast; private long fastAt;
+    /** Ramadan, a line of its own: when it probably begins, the question the evening the moon is looked for, or the countdown. The rest of the year nothing. */
+    private void ramadan(LinearLayout top) {
+        long now = System.currentTimeMillis() / 1000; LocalDate moon = s.moonDay(now), soon = s.soon(now); int q = s.question(now); long[] f = q == 0 ? s.fast(now) : null;
+        if (q == 0 && f == null && soon == null) return;
+        LinearLayout r = row(); r.setPaddingRelative(dp(14), dp(10), dp(14), dp(10)); r.setMinimumHeight(dp(56)); r.setBackgroundResource(R.drawable.field); r.addView(icon(R.drawable.moon, 22), size(30, 30));
+        LinearLayout n = column(); n.setPaddingRelative(dp(10), 0, dp(6), 0); r.addView(n, new LinearLayout.LayoutParams(0, -2, 1));
+        if (q > 0) {
+            boolean tomorrow = moon.isAfter(s.today(now)); n.addView(text(s.w.t(q == 1 ? tomorrow ? "Does Ramadan begin tomorrow?" : "Does Ramadan begin today?" : tomorrow ? "Is it Eid tomorrow?" : "Is it Eid today?"), 16, TEXT, true));
+            LinearLayout b = row(); LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(-1, dp(44)); bp.topMargin = dp(8); n.addView(b, bp);
+            for (boolean yes : new boolean[]{true, false}) {
+                TextView t = text(s.w.t(yes ? "Yes" : "No"), 16, TEXT, true); t.setGravity(Gravity.CENTER); t.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY); chip(t, yes); if (!yes) t.setTextColor(TEXT);
+                t.setOnClickListener(v -> { Hijri h = s.hijri(); h.answer(moon, yes); s.hijri(h); changed(); });
+                LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, -1, 1); p.setMarginEnd(dp(8)); b.addView(t, p);
+            }
+        } else if (f != null) {
+            fastAt = f[0]; n.addView(text(s.w.t(f[1] == 1 ? "Iftar" : "The fast begins"), 16, TEXT, true)); n.addView(text(s.clock(f[0]), 14, SOFT, false));
+            fast = text("", 20, ACCENT, true); fast.setFontFeatureSettings("tnum"); r.addView(fast);
+        } else n.addView(text(s.w.t("Ramadan probably begins {0}", s.w.date(soon)), 16, TEXT, false));
+        if (q == 0 && s.hijri().canUndo(moon)) r.setOnClickListener(v -> { Hijri h = s.hijri(); h.undo(moon); s.hijri(h); changed(); });      // pressed the wrong one: the question again
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2); p.topMargin = dp(12); top.addView(r, p);
+    }
     private boolean wide() { return getResources().getConfiguration().screenWidthDp >= 600; }
     private int sheetWidth() { return wide() ? dp(480) : -1; }
     @Override public void onConfigurationChanged(android.content.res.Configuration c) {     // folded, unfolded or turned while open
@@ -316,12 +332,12 @@ public final class MainActivity extends Activity {
         d.show();
     }
     private void hijri(LocalDate today) {                       // the month can begin a day earlier or later where you live
-        LinearLayout box = column(); Dialog d = sheet(box); int mine = s.hijriMove();
+        LinearLayout box = column(); Dialog d = sheet(box);
         for (int i = -1; i <= 1; i++) {
-            int move = i; s.p.edit().putInt("hijri", i).apply(); TextView t = text(s.hijri(today), 17, i == mine ? ACCENT : TEXT, i == mine); t.setMinHeight(dp(48)); t.setGravity(Gravity.CENTER_VERTICAL | Gravity.START); t.setPadding(dp(8), 0, dp(8), 0);
-            press(t, v -> { s.p.edit().putInt("hijri", move).apply(); d.dismiss(); changed(); }); box.addView(t, new LinearLayout.LayoutParams(-1, -2));
+            int days = i; TextView t = text(s.hijri(today.plusDays(i)), 17, i == 0 ? ACCENT : TEXT, i == 0); t.setMinHeight(dp(48)); t.setGravity(Gravity.CENTER_VERTICAL | Gravity.START); t.setPadding(dp(8), 0, dp(8), 0);
+            press(t, v -> { Hijri h = s.hijri(); h.shift(days); s.hijri(h); d.dismiss(); changed(); }); box.addView(t, new LinearLayout.LayoutParams(-1, -2));
         }
-        s.p.edit().putInt("hijri", mine).apply(); d.show();
+        d.show();
     }
     private void methods() {
         List<String[]> l = new ArrayList<>(); l.add(new String[]{"auto", s.w.t("Automatic ({0})", s.landMethod().name)});
