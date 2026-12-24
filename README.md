@@ -2,7 +2,8 @@
 <h1 align="center">Prayer Times</h1>
 <p align="center">Prayer times for over 32,000 cities all over the world, with a countdown to the next prayer.<br>Free and open source, for Windows, Mac, Linux and Android. Works without internet.</p>
 
-<p align="center"><img src="docs/linux.png" alt="Choose a country, choose a city, and see the times"></p>
+<p align="center"><a href="docs/demo.mp4"><img src="docs/demo.webp" alt="Prayer Times on the computer and on an Android phone: the countdown, light and dark, the Hijri calendar, the Qibla and the notifications"></a></p>
+<p align="center"><b>Free. No ads, no account, no tracking.</b></p>
 
 ## Download
 
@@ -25,6 +26,7 @@ The app is not signed, so the first time:
 - **The city's own time**, summer time included. If you follow a city far away, its clock is shown too.
 - **The usual method for each country** is chosen for you: Umm al-Qura, Diyanet, Karachi, Egypt, ISNA, Muslim World League and more. You can pick another one, and later Asr (Hanafi).
 - **A notification** when it is time to pray, or a while before, for example 10 and 5 minutes. You choose with the bell.
+- **On Android** also a Hijri calendar with Ramadan and Eid, and a compass to the Qibla.
 - **Small**: a widget on the desktop in Windows, the menu bar on Mac, a little window on Linux that folds to just the countdown.
 - **Private**: no account, no ads, no tracking. It only goes online to ask GitHub for a new version.
 - **22 languages**, with the names of countries and larger cities too: Arabic, Bengali, Bosnian, Chinese, Dutch, English, French, German, Hindi, Indonesian, Italian, Malay, Persian, Polish, Portuguese, Russian, Somali, Spanish, Swedish, Turkish, Albanian and Urdu. Arabic, Persian and Urdu are shown from right to left.
@@ -32,7 +34,8 @@ The app is not signed, so the first time:
 <p align="center"><img src="docs/languages.png" alt="The app in Arabic, Turkish, Russian and French"></p>
 
 <p align="center"><img src="docs/windows.png" width="46%" alt="On the Windows desktop"> <img src="docs/mac.png" width="46%" alt="On Mac"></p>
-<p align="center"><img src="docs/android.png" alt="On Android: the times, light and dark, the Qibla, the notifications"></p>
+<p align="center"><img src="docs/android.png" alt="On Android: the times in dark and light, the Hijri calendar, the Qibla, the notifications"></p>
+<p align="center"><img src="docs/linux.png" alt="On Linux: choose a country, choose a city, and see the times"></p>
 
 ## About the times
 
