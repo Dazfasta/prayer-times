@@ -64,4 +64,5 @@ jobs:
             PrayerTimes*
             pictures
       - if: github.event_name == 'release'
-        run: gh release upload "$TAG" PrayerTimes-macOS.zip PrayerTimes.dmg --clobber
+        # a Mac file built with the macOS 27 tools is better than this one: never replace it
+        run: gh release view "$TAG" --json assets -q '.assets[].name' | grep -qx PrayerTimes.dmg || gh release upload "$TAG" PrayerTimes-macOS.zip PrayerTimes.dmg

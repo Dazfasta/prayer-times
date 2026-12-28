@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.7 – 2026-12-28
+
+- **macOS 27:** the panel is opened and closed the way the new menu bar wants it. The menu bar now knows when the panel is open and when it has closed
+- **Windows:** the list of countries and cities fits on the screen at 200 % too
+
 ## Android 0.2.11 – 2026-12-24
 
 - **The Muslim calendar**, a tab of its own: swipe between the months, with the ordinary date under each day and the year's special days. Press a day for its prayer times

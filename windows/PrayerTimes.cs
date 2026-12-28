@@ -24,8 +24,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("Prayer Times")]
 [assembly: AssemblyProduct("Prayer Times")]
 [assembly: AssemblyDescription("Prayer times for cities all over the world")]
-[assembly: AssemblyVersion("0.2.6.0")]
-[assembly: AssemblyFileVersion("0.2.6.0")]
+[assembly: AssemblyVersion("0.2.7.0")]
+[assembly: AssemblyFileVersion("0.2.7.0")]
 
 static class Program
 {
@@ -1059,7 +1059,7 @@ class Chooser : Window
     {
         this.klar = klar;
         Title = L.T("Choose a country");
-        Width = 400; Height = 560; WindowStyle = WindowStyle.None; AllowsTransparency = true; Background = Brushes.Transparent;
+        Width = 400; Height = Math.Min(560, SystemParameters.WorkArea.Height - 16); WindowStyle = WindowStyle.None; AllowsTransparency = true; Background = Brushes.Transparent;
         ResizeMode = ResizeMode.NoResize; WindowStartupLocation = WindowStartupLocation.CenterScreen; FontFamily = new FontFamily("Segoe UI");
         var allt = new DockPanel();
         var topp = new DockPanel { Margin = new Thickness(0, 0, 0, 10) };

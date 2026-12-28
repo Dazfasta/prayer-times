@@ -484,6 +484,9 @@ final class Meny: NSObject, NSWindowDelegate {
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         item.button?.target = self; item.button?.action = #selector(klick)
         item.button?.sendAction(on: [.leftMouseDown, .rightMouseDown])
+        #if compiler(>=6.4)
+        if #available(macOS 27.0, *) { item.button?.action = nil; item.button?.target = nil; item.expandedInterfaceDelegate = self }
+        #endif
         let img = NSImage(systemSymbolName: "moon.stars.fill", accessibilityDescription: "Prayer Times"); img?.isTemplate = true
         item.button?.image = img; item.button?.imagePosition = .imageLeading
         item.button?.font = NSFont.monospacedDigitSystemFont(ofSize: NSFont.systemFontSize, weight: .regular)
@@ -517,6 +520,7 @@ final class Meny: NSObject, NSWindowDelegate {
         panel.hasShadow = false
         panel.level = .popUpMenu; panel.delegate = self; panel.appearance = NSAppearance(named: .darkAqua)
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
+        panel.animationBehavior = .none                      // we glide it ourselves
     }
     @objc func klick() { visas ? stang() : visa() }
     func visa() {
@@ -533,7 +537,7 @@ final class Meny: NSObject, NSWindowDelegate {
         if !panel.isVisible { panel.alphaValue = 0; panel.setFrame(mal.offsetBy(dx: 0, dy: 10), display: true) }
         panel.contentView?.layer?.setAffineTransform(CGAffineTransform(scaleX: 0.97, y: 0.97))
         panel.makeKeyAndOrderFront(nil)
-        b.highlight(true)
+        if !agent { b.highlight(true) }
         NSAnimationContext.runAnimationGroup { c in
             c.duration = 0.22; c.timingFunction = CAMediaTimingFunction(controlPoints: 0.2, 0.9, 0.3, 1)
             panel.animator().alphaValue = 1
@@ -550,10 +554,21 @@ final class Meny: NSObject, NSWindowDelegate {
             }
         }
     }
+    /// From macOS 27 the menu bar belongs to the system: it says when the item is opened and must be told when the panel closes.
+    var agent: Bool {
+        #if compiler(>=6.4)
+        if #available(macOS 27.0, *) { return true }
+        #endif
+        return false
+    }
     func stang() {
         guard visas else { return }
+        #if compiler(>=6.4)
+        if #available(macOS 27.0, *), let s = item.expandedInterfaceSession { s.cancel() }          // comes back through didEnd, which closes it
+        #endif
+        guard visas else { return }
         visas = false
-        item.button?.highlight(false)
+        if !agent { item.button?.highlight(false) }
         Pulsar.shared.stoppa(); Tider.shared.plan()
         if let m = monitor { NSEvent.removeMonitor(m); monitor = nil }
         let fran = panel.frame
@@ -580,6 +595,14 @@ final class Meny: NSObject, NSWindowDelegate {
         storlek()
     }
 }
+
+#if compiler(>=6.4)
+@available(macOS 27.0, *)
+extension Meny: NSStatusItemExpandedInterfaceDelegate {
+    func statusItem(_ statusItem: NSStatusItem, didBegin session: NSStatusItemExpandedInterfaceSession) { visa() }
+    func statusItemDidEndExpandedInterfaceSession(_ statusItem: NSStatusItem, animated: Bool) { stang() }
+}
+#endif
 
 final class App: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ n: Notification) {
